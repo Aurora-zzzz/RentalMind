@@ -68,58 +68,32 @@ RentalMind 的 validation 快照也已转换为 `data/demo/rental_real_schema_v1
 
 阶段 8C 的租房知识 RAG 使用独立的 `rentalmindpy_knowledge_v1` collection。离线导入命令为 `python scripts/ingest_rental_knowledge.py`；`memory_mode=none` 的测试和演示使用内置确定性语料，不要求启动 Chroma。
 
-## 在 RentalMind 网络中复用现有 Docker 基础设施
+## Docker
 
-本项目不重新创建 Python 环境，也不重新构建镜像。`docker-compose.yml` 直接复用已有的 `echomind-echomind:latest` 依赖镜像，并加入现有 `rentalmind_rentalmind-network` 外部网络。容器内的 `redis` 和 `chromadb` 服务别名因此解析到 `rentalmind-redis` 和 `rentalmind-chromadb`，不会访问 EchoMind 的数据服务。模型目录通过挂载映射为容器内的 `/app/models/bge-base-zh-v1.5`。
-
-运行前提是现有 RentalMind Redis 和 Chroma 容器已经启动。执行一次 BGE 运行时检查：
-
-```powershell
-docker compose --env-file .env.docker.example run --rm rentalmind-agent-py
-```
-
-该命令只验证 Python、Sentence Transformers、Torch 和本地 BGE 模型，不创建新镜像、不迁移数据，也不启动第二套 Redis/Chroma。宿主机本地测试继续使用 `.env` 中的 Windows 模型路径；容器运行使用 `/app/models/...`。容器内的 Redis/Chroma 地址由 Compose 覆盖为 `redis:6379` 和 `chromadb:8000`，对应 RentalMind 网络中的两个服务。
-
-知识库导入也应在同一容器环境中执行，以确保写入 RentalMind 的 Chroma 服务：
+公共 Docker 路径只构建本项目自己的 API 镜像，默认使用 `memory_mode=none`、
+内存 Runtime Store 和 `hash-v1` Embedding，不依赖私有镜像、外部 Docker 网络、
+Redis、Chroma 或本地 BGE 权重。
 
 ```powershell
-docker compose --env-file .env.docker.example run --rm rentalmind-agent-py scripts/ingest_rental_knowledge.py
-```
-
-该命令只写入本项目独立的 `rentalmindpy_knowledge_v1` collection，不会迁移或删除旧集合。
-
-长期运行 HTTP Agent：
-
-```powershell
-docker compose --env-file .env.docker.example up -d rentalmind-api
+Copy-Item .env.docker.example .env
+# 编辑 .env，填写真实 DEEPSEEK_API_KEY
+docker compose up --build -d
 Invoke-RestMethod http://127.0.0.1:18020/health/live
 Invoke-RestMethod http://127.0.0.1:18020/health/ready
 ```
 
-源码更新后必须重新创建 API 容器以加载新模块：
+如果需要复用已有 RentalMind Redis/Chroma 和本地 BGE 模型，使用
+`docker-compose.local.example.yml`。它是本地环境示例，不是公共仓库的一键部署路径，
+需要自行配置 `RENTALMIND_BASE_IMAGE`、`RENTALMIND_MODEL_HOST_PATH`、`REDIS_URL` 和外部网络。
 
-```powershell
-docker compose --env-file .env.docker.example up -d --force-recreate rentalmind-api
-docker compose --profile verify --env-file .env.docker.example up `
-  --abort-on-container-exit --exit-code-from rentalmind-verify rentalmind-verify
-```
-
-`rentalmind-verify` 是容器方案的权威验收入口：它检查源码 build id、HTTP 路由、
-Redis/Chroma、真实 Embedding 读写和 S15 Memory 生命周期。它不依赖宿主机 FastAPI，
-也不会把外部服务故障标记为 skipped。
-
-Swagger 位于 `http://localhost:18020/docs`。轻量 Vue 前端在 `web/`，开发时运行 `npm install` 和 `npm run dev`；它只调用新的 `/v1/chat` 协议，不兼容旧 RentalMind 后端的 `/chat`、监控和评测接口。完整 HTTP 契约见 `docs/http-api-contract.md`，阶段说明见 `development/phase-9-development-guide.md`。
+Swagger 位于 `http://localhost:18020/docs`。轻量 Vue 前端在 `web/`，开发时运行
+`npm install` 和 `npm run dev`；它只调用新的 `/v1/chat` 协议，不兼容旧 RentalMind
+后端的 `/chat`、监控和评测接口。
 
 普通单目标请求不会调用独立请求理解模型。只有复杂度门控判定为多目标、多步骤或存在明显歧义时，Runtime 才运行一次有界的请求理解；理解结果仍由 Runtime 接收并放入下一轮上下文。
 
 设计契约见 `docs/`；当前验收台账见 `docs/goal-gates.md`，面试交付口径见
 `docs/interview-guide.md`；真实 DeepSeek smoke test 见 `scripts/run_deepseek.py`。
-
-API 的离线闭环验收（不会调用 DeepSeek）可以在复用镜像中运行：
-
-```powershell
-docker compose --env-file .env.docker.example run --rm --entrypoint python rentalmind-api scripts/check_http_api.py
-```
 
 ## Eval 与 Observability
 
