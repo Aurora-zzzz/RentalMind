@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import sys
 import time
 from collections import defaultdict
@@ -37,7 +38,10 @@ def _remote_environment(namespace: str) -> dict[str, str]:
         "RENTALMIND_LISTINGS_PATH": str(
             PROJECT_ROOT / "data" / "demo" / "rental_real_schema_v1_normalized.json"
         ),
-        "REDIS_URL": "redis://:echomind123@127.0.0.1:16379/1",
+        "REDIS_URL": os.environ.get(
+            "RENTALMIND_REMOTE_REDIS_URL",
+            "redis://127.0.0.1:16379/1",
+        ),
         "CHROMA_MODE": "remote",
         "CHROMA_HOST": "127.0.0.1",
         "CHROMA_PORT": "18001",
