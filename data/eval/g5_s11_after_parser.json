@@ -1,0 +1,292 @@
+{
+  "generated_at": "2026-10-26T04:24:36.030876+00:00",
+  "total": 1,
+  "passed": 1,
+  "pass_rate": 1.0,
+  "skipped": 0,
+  "average_scores": {
+    "task_completion": 1.0,
+    "tool_correctness": 1.0,
+    "groundedness": 1.0,
+    "fault_tolerance": 1.0,
+    "overall": 1.0
+  },
+  "results": [
+    {
+      "scenario_id": "S11_contract_ambiguous",
+      "name": "合同字段缺失与歧义",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=1, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        },
+        "ambiguous_not_invented": {
+          "name": "ambiguous_not_invented",
+          "passed": true,
+          "detail": "ambiguous contract fields remain explicit",
+          "applicable": true
+        },
+        "contract_source_text": {
+          "name": "contract_source_text",
+          "passed": true,
+          "detail": "contract source excerpts are retained",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "review_rental_contract"
+      ],
+      "requested_tool_names": [
+        "review_rental_contract"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "review_rental_contract",
+          "tool_call_id": "eval-S11_contract_ambiguous-1",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "review_rental_contract",
+            "listing_id": null,
+            "listing_ref": null,
+            "listing_resolution": "not_provided",
+            "contract_fields": {
+              "rent_monthly": {
+                "field": "rent_monthly",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "ambiguous",
+                "source_text": "月租金 3000 元；本合同租金 3200 元。；月租金 3000 元；本合同租金 3200 元。",
+                "notes": "合同中出现多个不一致候选值，需要人工核对",
+                "candidates": [
+                  {
+                    "value": "3000",
+                    "normalized_value": 3000.0,
+                    "source_text": "月租金 3000 元；本合同租金 3200 元。"
+                  },
+                  {
+                    "value": "3200",
+                    "normalized_value": 3200.0,
+                    "source_text": "月租金 3000 元；本合同租金 3200 元。"
+                  }
+                ]
+              },
+              "deposit_amount": {
+                "field": "deposit_amount",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "deposit_months": {
+                "field": "deposit_months",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "payment_cycle": {
+                "field": "payment_cycle",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "lease_start": {
+                "field": "lease_start",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "lease_end": {
+                "field": "lease_end",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "early_termination_notice": {
+                "field": "early_termination_notice",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "early_termination_penalty": {
+                "field": "early_termination_penalty",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              }
+            },
+            "clause_findings": [
+              {
+                "category": "rent_monthly",
+                "severity": "medium",
+                "status": "ambiguous",
+                "message": "合同中的月租金存在歧义，需要核对。",
+                "source_text": "月租金 3000 元；本合同租金 3200 元。；月租金 3000 元；本合同租金 3200 元。",
+                "knowledge_needed": true
+              },
+              {
+                "category": "deposit_months",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确押金月数。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "payment_cycle",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确付款周期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "lease_start",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确租期开始日期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "lease_end",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确租期结束日期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "early_termination",
+                "severity": "low",
+                "status": "missing",
+                "message": "未找到明确的提前退租处理条款。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "maintenance",
+                "severity": "medium",
+                "status": "missing",
+                "message": "未找到明确的维修责任条款。",
+                "source_text": null,
+                "knowledge_needed": false
+              }
+            ],
+            "listing_comparisons": [],
+            "missing_fields": [
+              "deposit_amount",
+              "deposit_months",
+              "payment_cycle",
+              "lease_start",
+              "lease_end"
+            ],
+            "ambiguous_fields": [
+              "rent_monthly"
+            ],
+            "knowledge_needed": false,
+            "knowledge_queries": [],
+            "contract_text_persisted": false,
+            "limitations": [
+              "只分析用户提供的纯文本合同，不代表已审阅附件或原件。",
+              "未核验签署方身份、房屋产权、地方政策或合同效力。",
+              "结果是结构化风险提示，不构成正式法律意见。"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "f282d733-c566-45f8-9ba3-2c8c95356eb3",
+      "latency_ms": 26.363,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established",
+  "execution_statistics": {
+    "model_requests": 2,
+    "model_calls_completed": 2,
+    "tool_requests": 1,
+    "tool_executed": 1,
+    "tool_successes": 1,
+    "parameter_validation_rejections": 0,
+    "tool_execution_failures": 0,
+    "provider_failures": 0,
+    "corrected_successes": 0,
+    "duplicate_rejections": 0,
+    "timeouts": 0,
+    "budget_rejections": 0
+  }
+}

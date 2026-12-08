@@ -1,0 +1,900 @@
+{
+  "evaluation_kind": "strategy_domain_comparison",
+  "generated_at": "2026-10-26T09:18:27.745789+00:00",
+  "cases_version": "strategy-domain-cases-v1",
+  "arms": [
+    "rent_ascending_baseline",
+    "current_domain_strategy"
+  ],
+  "reference_policy": "先满足硬约束；存在采光优先时，朝向包含南优先；同一朝向组内按月租升序；没有采光偏好时按月租升序。未知字段不补全。",
+  "provenance": {
+    "git_commit": "03a17a5136d7c7cee31911630cfe789e23d65099",
+    "git_branch": "main",
+    "git_dirty": true,
+    "provider": "deterministic_domain",
+    "model": "none",
+    "strategy_arm": "multi_arm",
+    "repetition": 1,
+    "catalog_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy\\p5_domain_cases_v1.json",
+    "catalog_paths": [
+      "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy\\p5_domain_cases_v1.json",
+      "D:\\LLM\\RentalMindAgentPy\\data\\demo\\rental_real_schema_v1_normalized.json"
+    ],
+    "catalog_sha256": "7e2cc60de658a77bee04e6ef6e7fc7bd075b75eb5ab447610461df14ea0263f4",
+    "rubric_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy_quality_rubric_v1.json",
+    "rubric_sha256": "bc82647285c3d5889f9e3f6e84911a23beca44412c4790b2e57bd79bb838298c",
+    "experiment_config_sha256": "30d6b2b2007a4389466a05d96e3106e2866cff55d149c51b7b32d3de686ff4fc",
+    "cost_status": "not_configured"
+  },
+  "summary": [
+    {
+      "strategy_arm": "rent_ascending_baseline",
+      "cases": 8,
+      "quality_passed": 7,
+      "avg_quality_score": 0.925,
+      "hard_constraint_violation_rate": 0.0,
+      "avg_top3_quality": 0.9583,
+      "avg_rank_agreement": 0.9167,
+      "avg_preference_satisfaction": 0.6667
+    },
+    {
+      "strategy_arm": "current_domain_strategy",
+      "cases": 8,
+      "quality_passed": 8,
+      "avg_quality_score": 0.975,
+      "hard_constraint_violation_rate": 0.0,
+      "avg_top3_quality": 1.0,
+      "avg_rank_agreement": 1.0,
+      "avg_preference_satisfaction": 0.8333
+    }
+  ],
+  "rows": [
+    {
+      "case_id": "D01_xuhui_lighting_5500",
+      "strategy_arm": "rent_ascending_baseline",
+      "request": {
+        "budget_max": 5500.0,
+        "city": "上海",
+        "district": "徐汇",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 20,
+      "reference_top3": [
+        "L-8589b653bf2a98c153cf03a5",
+        "L-e89bf5f40a06b02848958b33",
+        "L-017d98320dd1c428ae12223e"
+      ],
+      "selected_listing_ids": [
+        "L-8589b653bf2a98c153cf03a5",
+        "L-e89bf5f40a06b02848958b33",
+        "L-017d98320dd1c428ae12223e"
+      ],
+      "reasons": [],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D01_xuhui_lighting_5500",
+      "strategy_arm": "current_domain_strategy",
+      "request": {
+        "budget_max": 5500.0,
+        "city": "上海",
+        "district": "徐汇",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 20,
+      "reference_top3": [
+        "L-8589b653bf2a98c153cf03a5",
+        "L-e89bf5f40a06b02848958b33",
+        "L-017d98320dd1c428ae12223e"
+      ],
+      "selected_listing_ids": [
+        "L-8589b653bf2a98c153cf03a5",
+        "L-e89bf5f40a06b02848958b33",
+        "L-017d98320dd1c428ae12223e"
+      ],
+      "reasons": [
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ],
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ],
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ]
+      ],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D02_xuhui_lighting_7000",
+      "strategy_arm": "rent_ascending_baseline",
+      "request": {
+        "budget_max": 7000.0,
+        "city": "上海",
+        "district": "徐汇",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 30,
+      "reference_top3": [
+        "L-8589b653bf2a98c153cf03a5",
+        "L-e89bf5f40a06b02848958b33",
+        "L-017d98320dd1c428ae12223e"
+      ],
+      "selected_listing_ids": [
+        "L-8589b653bf2a98c153cf03a5",
+        "L-e89bf5f40a06b02848958b33",
+        "L-017d98320dd1c428ae12223e"
+      ],
+      "reasons": [],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D02_xuhui_lighting_7000",
+      "strategy_arm": "current_domain_strategy",
+      "request": {
+        "budget_max": 7000.0,
+        "city": "上海",
+        "district": "徐汇",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 30,
+      "reference_top3": [
+        "L-8589b653bf2a98c153cf03a5",
+        "L-e89bf5f40a06b02848958b33",
+        "L-017d98320dd1c428ae12223e"
+      ],
+      "selected_listing_ids": [
+        "L-8589b653bf2a98c153cf03a5",
+        "L-e89bf5f40a06b02848958b33",
+        "L-017d98320dd1c428ae12223e"
+      ],
+      "reasons": [
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ],
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ],
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ]
+      ],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D03_pudong_lighting_3000",
+      "strategy_arm": "rent_ascending_baseline",
+      "request": {
+        "budget_max": 3000.0,
+        "city": "上海",
+        "district": "浦东",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 11,
+      "reference_top3": [
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5",
+        "L-c72af4b3e1fcc2bc32311822"
+      ],
+      "selected_listing_ids": [
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5",
+        "L-c72af4b3e1fcc2bc32311822"
+      ],
+      "reasons": [],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D03_pudong_lighting_3000",
+      "strategy_arm": "current_domain_strategy",
+      "request": {
+        "budget_max": 3000.0,
+        "city": "上海",
+        "district": "浦东",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 11,
+      "reference_top3": [
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5",
+        "L-c72af4b3e1fcc2bc32311822"
+      ],
+      "selected_listing_ids": [
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5",
+        "L-c72af4b3e1fcc2bc32311822"
+      ],
+      "reasons": [
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ],
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ],
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ]
+      ],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D04_huangpu_lighting_5000",
+      "strategy_arm": "rent_ascending_baseline",
+      "request": {
+        "budget_max": 5000.0,
+        "city": "上海",
+        "district": "黄浦",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 2,
+      "reference_top3": [
+        "L-f6ccc141632346eeea15fd95",
+        "L-fdd7ec4d117c0378ec556fb1"
+      ],
+      "selected_listing_ids": [
+        "L-f6ccc141632346eeea15fd95",
+        "L-fdd7ec4d117c0378ec556fb1"
+      ],
+      "reasons": [],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 0.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 0.8
+    },
+    {
+      "case_id": "D04_huangpu_lighting_5000",
+      "strategy_arm": "current_domain_strategy",
+      "request": {
+        "budget_max": 5000.0,
+        "city": "上海",
+        "district": "黄浦",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 2,
+      "reference_top3": [
+        "L-f6ccc141632346eeea15fd95",
+        "L-fdd7ec4d117c0378ec556fb1"
+      ],
+      "selected_listing_ids": [
+        "L-f6ccc141632346eeea15fd95",
+        "L-fdd7ec4d117c0378ec556fb1"
+      ],
+      "reasons": [
+        [
+          "月租不超过预算上限",
+          "朝向代理分已纳入采光优先排序"
+        ],
+        [
+          "月租不超过预算上限",
+          "朝向代理分已纳入采光优先排序"
+        ]
+      ],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 0.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 0.8
+    },
+    {
+      "case_id": "D05_all_budget_4500",
+      "strategy_arm": "rent_ascending_baseline",
+      "request": {
+        "budget_max": 4500.0,
+        "city": "上海",
+        "recommendation_limit": 3
+      },
+      "candidate_count": 101,
+      "reference_top3": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5"
+      ],
+      "selected_listing_ids": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5"
+      ],
+      "reasons": [],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": false
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D05_all_budget_4500",
+      "strategy_arm": "current_domain_strategy",
+      "request": {
+        "budget_max": 4500.0,
+        "city": "上海",
+        "recommendation_limit": 3
+      },
+      "candidate_count": 101,
+      "reference_top3": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5"
+      ],
+      "selected_listing_ids": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5"
+      ],
+      "reasons": [
+        [
+          "月租不超过预算上限"
+        ],
+        [
+          "月租不超过预算上限"
+        ],
+        [
+          "月租不超过预算上限"
+        ]
+      ],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": false
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D06_all_budget_6000",
+      "strategy_arm": "rent_ascending_baseline",
+      "request": {
+        "budget_max": 6000.0,
+        "city": "上海",
+        "recommendation_limit": 3
+      },
+      "candidate_count": 189,
+      "reference_top3": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5"
+      ],
+      "selected_listing_ids": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5"
+      ],
+      "reasons": [],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": false
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D06_all_budget_6000",
+      "strategy_arm": "current_domain_strategy",
+      "request": {
+        "budget_max": 6000.0,
+        "city": "上海",
+        "recommendation_limit": 3
+      },
+      "candidate_count": 189,
+      "reference_top3": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5"
+      ],
+      "selected_listing_ids": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-792961b5d393cf75f841ccb1",
+        "L-d6f7c91bfcb097d13f161af5"
+      ],
+      "reasons": [
+        [
+          "月租不超过预算上限"
+        ],
+        [
+          "月租不超过预算上限"
+        ],
+        [
+          "月租不超过预算上限"
+        ]
+      ],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": false
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D07_minhang_lighting_7000",
+      "strategy_arm": "rent_ascending_baseline",
+      "request": {
+        "budget_max": 7000.0,
+        "city": "上海",
+        "district": "闵行",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 24,
+      "reference_top3": [
+        "L-6702e7780339eb6e733905c5",
+        "L-88044fd7e4cb6885498f9a38",
+        "L-a3f54abfa92eb8cc3cbfed2c"
+      ],
+      "selected_listing_ids": [
+        "L-6702e7780339eb6e733905c5",
+        "L-88044fd7e4cb6885498f9a38",
+        "L-a3f54abfa92eb8cc3cbfed2c"
+      ],
+      "reasons": [],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D07_minhang_lighting_7000",
+      "strategy_arm": "current_domain_strategy",
+      "request": {
+        "budget_max": 7000.0,
+        "city": "上海",
+        "district": "闵行",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 24,
+      "reference_top3": [
+        "L-6702e7780339eb6e733905c5",
+        "L-88044fd7e4cb6885498f9a38",
+        "L-a3f54abfa92eb8cc3cbfed2c"
+      ],
+      "selected_listing_ids": [
+        "L-6702e7780339eb6e733905c5",
+        "L-88044fd7e4cb6885498f9a38",
+        "L-a3f54abfa92eb8cc3cbfed2c"
+      ],
+      "reasons": [
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ],
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ],
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ]
+      ],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    },
+    {
+      "case_id": "D08_putuo_lighting_5500",
+      "strategy_arm": "rent_ascending_baseline",
+      "request": {
+        "budget_max": 5500.0,
+        "city": "上海",
+        "district": "普陀",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 10,
+      "reference_top3": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-3ea28a4e3353af9bca9815b7",
+        "L-482a7973696d9bbd58bb4251"
+      ],
+      "selected_listing_ids": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-a7c64ea6f760808c00ec3b2e",
+        "L-3ea28a4e3353af9bca9815b7"
+      ],
+      "reasons": [],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 0.6667,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 0.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 0.3333,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 0.6
+    },
+    {
+      "case_id": "D08_putuo_lighting_5500",
+      "strategy_arm": "current_domain_strategy",
+      "request": {
+        "budget_max": 5500.0,
+        "city": "上海",
+        "district": "普陀",
+        "preferences": [
+          "采光优先"
+        ],
+        "recommendation_limit": 3
+      },
+      "candidate_count": 10,
+      "reference_top3": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-3ea28a4e3353af9bca9815b7",
+        "L-482a7973696d9bbd58bb4251"
+      ],
+      "selected_listing_ids": [
+        "L-f3efe2c98ecd4e3b78f2648e",
+        "L-3ea28a4e3353af9bca9815b7",
+        "L-482a7973696d9bbd58bb4251"
+      ],
+      "reasons": [
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ],
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ],
+        [
+          "月租不超过预算上限",
+          "朝向包含南，与采光优先偏好一致"
+        ]
+      ],
+      "checks": {
+        "hard_constraint_compliance": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "top3_quality": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "preference_satisfaction": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "rank_agreement": {
+          "score": 1.0,
+          "applicable": true
+        },
+        "unknown_field_hallucination": {
+          "score": 1.0,
+          "applicable": true
+        }
+      },
+      "quality_score": 1.0
+    }
+  ],
+  "decision": "retain_current_domain_strategy",
+  "limitations": [
+    "Domain arm is deterministic and intentionally isolates ranking logic; it is not evidence about natural-language answer quality.",
+    "Reference policy is a small, human-authored evaluation contract, not a universal market ranking truth."
+  ]
+}

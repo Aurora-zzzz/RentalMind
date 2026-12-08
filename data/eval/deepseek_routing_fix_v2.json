@@ -1,0 +1,865 @@
+{
+  "generated_at": "2026-10-25T20:23:24.412256+00:00",
+  "total": 5,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "skipped": 0,
+  "average_scores": {
+    "task_completion": 0.0,
+    "tool_correctness": 0.5333,
+    "groundedness": 0.8,
+    "fault_tolerance": 1.0,
+    "overall": 0.5833
+  },
+  "results": [
+    {
+      "scenario_id": "S01_recommend_budget_lighting",
+      "name": "预算 3500、整租、采光优先",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.6667,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.6667
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings'], actual=['recommend_rental_listings']",
+          "applicable": true
+        },
+        "recommendation_hard_constraints": {
+          "name": "recommendation_hard_constraints",
+          "passed": true,
+          "detail": "recommendations respect budget_max",
+          "applicable": true
+        },
+        "non_live_fixture": {
+          "name": "non_live_fixture",
+          "passed": true,
+          "detail": "fixture disclaimer is explicit",
+          "applicable": true
+        },
+        "stable_listing_ids": {
+          "name": "stable_listing_ids",
+          "passed": false,
+          "detail": "missing or duplicate listing IDs",
+          "applicable": true
+        },
+        "score_rank_consistent": {
+          "name": "score_rank_consistent",
+          "passed": false,
+          "detail": "scores are not monotonically descending",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings"
+      ],
+      "requested_tool_names": [
+        "recommend_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_4b3f4a3722b54a6095de819b",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "recommend_rental_listings",
+            "action": "listing_recommendation",
+            "recommendations": [],
+            "excluded": [],
+            "candidate_count": 0,
+            "recommendation_count": 0,
+            "query": {
+              "budget_max": 3500.0,
+              "rent_type": "whole",
+              "preferences": [
+                "采光"
+              ],
+              "recommendation_limit": 3
+            },
+            "source_type": "demo_fixture",
+            "is_live": false,
+            "demo_only": true,
+            "score_scale": "1-5",
+            "data_disclaimer": "固定演示候选，不代表当前平台实时在租房源；评分由确定性代码生成，仍需现场核验。"
+          },
+          "error": null
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_c5302ee450d5492592c5f4b3",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "duplicate_tool_call",
+            "message": "an equivalent tool call already completed successfully"
+          }
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_fccb1869e28243309773103e",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "duplicate_tool_call",
+            "message": "an equivalent tool call already completed successfully"
+          }
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_2b4b9dafb1484868a1390883",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "duplicate_tool_call",
+            "message": "an equivalent tool call already completed successfully"
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "我按你的要求做了推荐，结果如下：\n\n**查询条件**：预算 ≤ 3500 元/月、整租、采光优先\n**结果**：暂无匹配的推荐房源（候选 0 套）\n\n**可能的原因**：\n- 在 3500 元的预算下，**整租**可选范围本来就比较小，叠加\"采光优先\"的硬过滤后，固定演示候选里没有命中。\n- 之前未指定城市/区域，候选池可能因此没有可用数据。\n\n**建议调整方向**（任选其一，我来继续帮你找）：\n1. **放宽预算**：比如提到 4000–4500 元，整租选择会明显增多；\n2. **切换合租**：如果采光优先于独立整租，3500 元合租（尤其是主卧带阳台/朝南）选择会多很多；\n3. **补充城市和区域**：告诉我目标城市（及大致区域），我可以用更精确的条件重新筛选；\n4. **指定卧室数/面积**：比如 1 室或 40㎡ 以上，帮助缩小或扩大范围。\n\n你想按哪种方式调整？",
+      "run_id": "95ebe82e-0bfa-448c-bce0-d384f068fc57",
+      "latency_ms": 18892.216,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S04_exclude_listing",
+      "name": "排除 B 并保存决策",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['recommend_rental_listings', 'save_rental_listing_decision', 'recommend_rental_listings'], actual=['recommend_rental_listings', 'save_rental_listing_decision', 'get_rental_listing_context']",
+          "applicable": true
+        },
+        "decision_persisted": {
+          "name": "decision_persisted",
+          "passed": false,
+          "detail": "decision write was not acknowledged",
+          "applicable": true
+        },
+        "excluded_listing_removed": {
+          "name": "excluded_listing_removed",
+          "passed": false,
+          "detail": "excluded candidate still appears in active recommendations",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings",
+        "save_rental_listing_decision",
+        "get_rental_listing_context"
+      ],
+      "requested_tool_names": [
+        "recommend_rental_listings",
+        "save_rental_listing_decision",
+        "get_rental_listing_context"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_391b9b2247e54f459e3795e0",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "recommend_rental_listings",
+            "action": "listing_recommendation",
+            "recommendations": [],
+            "excluded": [],
+            "candidate_count": 0,
+            "recommendation_count": 0,
+            "query": {
+              "budget_max": 3500.0,
+              "rent_type": "whole",
+              "recommendation_limit": 3
+            },
+            "source_type": "demo_fixture",
+            "is_live": false,
+            "demo_only": true,
+            "score_scale": "1-5",
+            "data_disclaimer": "固定演示候选，不代表当前平台实时在租房源；评分由确定性代码生成，仍需现场核验。"
+          },
+          "error": null
+        },
+        {
+          "tool_name": "save_rental_listing_decision",
+          "tool_call_id": "toolu_6af474421849446aa0eb4073",
+          "status": "success",
+          "output": {
+            "success": false,
+            "tool_name": "save_rental_listing_decision",
+            "decision_saved": false,
+            "error_type": "listing_context_missing_or_reference_unknown",
+            "error": "listing_context_missing_or_reference_unknown"
+          },
+          "error": null
+        },
+        {
+          "tool_name": "get_rental_listing_context",
+          "tool_call_id": "toolu_8d830306fef248fe95854b85",
+          "status": "success",
+          "output": {
+            "success": false,
+            "tool_name": "get_rental_listing_context",
+            "error_type": "listing_context_missing",
+            "error": "当前会话没有上一轮推荐候选，不能解析 A/B/C。",
+            "decision_state": {
+              "version": 1,
+              "user_id": "eval-s04",
+              "session_id": "eval-s04-conv",
+              "last_candidates": [],
+              "favorites": [],
+              "excluded": [],
+              "selected": null,
+              "decision_log": [],
+              "updated_at": "2026-10-25T20:22:27.984079+00:00"
+            }
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted",
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "抱歉，当前会话里没有上轮推荐结果，没法解析“B”这个编号（A/B/C 只能对应上一次推荐列表里的候选）。\n\n要不我先按你的需求重新推荐一轮，你再告诉我哪个不要？方便的话补充一下：城市/区域、预算、整租还是合租，以及大概的通勤或位置偏好（比如\"离地铁近一点\"），我来帮你筛。",
+      "run_id": "3fa768db-aa79-4bd6-8cf1-dfc93ce4450e",
+      "latency_ms": 15826.919,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S07_listing_handoff",
+      "name": "指定房源核验 Handoff",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.75
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['search_public_evidence', 'build_listing_verification_report'], actual=['search_public_evidence', 'build_listing_verification_report']",
+          "applicable": true
+        },
+        "handoff_chain": {
+          "name": "handoff_chain",
+          "passed": true,
+          "detail": "evidence search is followed by a bounded verification report",
+          "applicable": true
+        },
+        "verification_report_structured": {
+          "name": "verification_report_structured",
+          "passed": false,
+          "detail": "verification report structure is incomplete",
+          "applicable": true
+        },
+        "search_evidence_has_url": {
+          "name": "search_evidence_has_url",
+          "passed": false,
+          "detail": "public evidence URL is missing",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "search_public_evidence",
+        "build_listing_verification_report"
+      ],
+      "requested_tool_names": [
+        "search_public_evidence",
+        "build_listing_verification_report"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_public_evidence",
+          "tool_call_id": "toolu_fc134fe5ba8947f484262c3b",
+          "status": "success",
+          "output": {
+            "success": false,
+            "provider": "unavailable",
+            "query": "房源A 公开投诉",
+            "top_k": 5,
+            "results": [],
+            "error_type": "provider_unavailable",
+            "search_status": "failed",
+            "upstream_success": false,
+            "source_note": "当前未配置公开网页搜索 Provider。",
+            "tool_name": "search_public_evidence",
+            "listing_verified": false
+          },
+          "error": null
+        },
+        {
+          "tool_name": "build_listing_verification_report",
+          "tool_call_id": "toolu_d521734cc71e419896f6be5b",
+          "status": "error",
+          "output": null,
+          "error": {
+            "code": "permanent",
+            "message": "listing_id is required for verification",
+            "retryable": false,
+            "details": {}
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallFailed",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "核验结果：**无法完成，A 的公开投诉情况未能核实**。\n\n处理过程如下：\n\n1. **公开证据检索**：已尝试搜索「房源A 公开投诉」，但检索失败（`provider_unavailable`——当前未配置公开网页搜索 Provider），未返回任何证据。\n2. **核验报告生成**：尝试关联生成核验报告时被拒绝，原因是缺少房源的唯一标识（`listing_id`）——仅凭“A”这一会话引用无法完成确定性身份/地址/来源比对。\n\n**结论**：目前没有任何公开证据支持或否定“A 存在公开投诉”，也不应据此判定 A 有问题或没问题。若你手头有 A 的具体信息（如小区/地址/房源编号、平台链接），可以提供给我，我再重新发起核验。",
+      "run_id": "8bacd70e-cc32-40ba-8eb5-3d39859de32e",
+      "latency_ms": 10351.217,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S10_contract_rent_difference",
+      "name": "合同租金 3000 与 3200",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 0.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.25
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['recommend_rental_listings', 'review_rental_contract'], actual=[]",
+          "applicable": true
+        },
+        "contract_difference": {
+          "name": "contract_difference",
+          "passed": false,
+          "detail": "no explicit contract difference found",
+          "applicable": true
+        },
+        "contract_fact_grounded": {
+          "name": "contract_fact_grounded",
+          "passed": false,
+          "detail": "comparison source fields are missing",
+          "applicable": true
+        }
+      },
+      "actual_tools": [],
+      "requested_tool_names": [],
+      "tool_results": [],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelProtocolError",
+        "RunFailed"
+      ],
+      "status": "failed",
+      "answer": null,
+      "run_id": "47bf34c8-60ce-42cc-81ed-a4d25fd0ccb8",
+      "latency_ms": 11171.484,
+      "error": "model protocol error: Anthropic response contained no text or tool use",
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S13_contract_rag_on_demand",
+      "name": "合同一般规则按需 RAG",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.75
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['review_rental_contract', 'search_rental_knowledge'], actual=['review_rental_contract', 'search_rental_knowledge']",
+          "applicable": true
+        },
+        "rag_on_demand": {
+          "name": "rag_on_demand",
+          "passed": true,
+          "detail": "knowledge search is explicit and on demand",
+          "applicable": true
+        },
+        "tool_result_in_context": {
+          "name": "tool_result_in_context",
+          "passed": false,
+          "detail": "no later model turn with a tool result was captured",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "review_rental_contract",
+        "search_rental_knowledge"
+      ],
+      "requested_tool_names": [
+        "review_rental_contract",
+        "search_rental_knowledge"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "review_rental_contract",
+          "tool_call_id": "toolu_b9c74fe9317a4e6283796d61",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "review_rental_contract",
+            "listing_id": null,
+            "listing_ref": null,
+            "listing_resolution": "not_provided",
+            "contract_fields": {
+              "rent_monthly": {
+                "field": "rent_monthly",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "deposit_amount": {
+                "field": "deposit_amount",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "deposit_months": {
+                "field": "deposit_months",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "payment_cycle": {
+                "field": "payment_cycle",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "lease_start": {
+                "field": "lease_start",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "lease_end": {
+                "field": "lease_end",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "early_termination_notice": {
+                "field": "early_termination_notice",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "early_termination_penalty": {
+                "field": "early_termination_penalty",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              }
+            },
+            "clause_findings": [
+              {
+                "category": "rent_monthly",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确月租金。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "deposit_months",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确押金月数。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "payment_cycle",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确付款周期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "lease_start",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确租期开始日期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "lease_end",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确租期结束日期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "early_termination",
+                "severity": "medium",
+                "status": "ambiguous",
+                "message": "出现提前退租条款，但未识别到明确通知期限。",
+                "source_text": "合同要求提前退租扣两个月押金",
+                "knowledge_needed": true
+              },
+              {
+                "category": "maintenance",
+                "severity": "medium",
+                "status": "missing",
+                "message": "未找到明确的维修责任条款。",
+                "source_text": null,
+                "knowledge_needed": false
+              }
+            ],
+            "listing_comparisons": [],
+            "missing_fields": [
+              "rent_monthly",
+              "deposit_amount",
+              "deposit_months",
+              "payment_cycle",
+              "lease_start",
+              "lease_end"
+            ],
+            "ambiguous_fields": [],
+            "knowledge_needed": true,
+            "knowledge_queries": [
+              "住宅租赁提前退租和押金处理的一般规则"
+            ],
+            "contract_text_persisted": false,
+            "limitations": [
+              "只分析用户提供的纯文本合同，不代表已审阅附件或原件。",
+              "未核验签署方身份、房屋产权、地方政策或合同效力。",
+              "结果是结构化风险提示，不构成正式法律意见。"
+            ]
+          },
+          "error": null
+        },
+        {
+          "tool_name": "search_rental_knowledge",
+          "tool_call_id": "toolu_75f7b84cbdcf47b7be9e4107",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "search_rental_knowledge",
+            "query": "提前退租 押金 扣除 违约金 一般规则",
+            "top_k": 5,
+            "results": [
+              {
+                "chunk_id": "early_termination-001",
+                "doc_id": "early_termination",
+                "title": "early termination",
+                "content": "# 提前退租\n\n提前退租条款应明确通知期限、违约责任、押金处理、免除责任的情形以及交接流程。只写“押金不退”或“违约金另行协商”时，应要求对适用条件和金额作进一步说明。\n\n一般规则不能替代具体合同和适用地的正式规定。遇到较大金额争议时，应整理合同、付款、沟通和交接证据，向当地专业人士核实。",
+                "source": "early_termination.md",
+                "source_type": "curated",
+                "version": "1",
+                "effective_date": null,
+                "domain": "rental",
+                "metadata": {},
+                "score": 0.491504,
+                "citation": "[early_termination-001]"
+              },
+              {
+                "chunk_id": "lease_payment-001",
+                "doc_id": "lease_payment",
+                "title": "lease payment",
+                "content": "# 租金、押金与付款\n\n合同中应明确月租金、押金金额或计算方式、付款周期、支付日期、收款主体以及水电、物业、网络和服务费等额外费用。\n\n押金退还条件、退还时间和可以扣除的情形应写入合同或补充协议。仅凭口头承诺不能替代书面条款。\n\n“押几付几”通常描述押金月数和租金预付周期，但实际金额仍应以合同中明确的金额和付款安排为准。",
+                "source": "lease_payment.md",
+                "source_type": "curated",
+                "version": "1",
+                "effective_date": null,
+                "domain": "rental",
+                "metadata": {},
+                "score": 0.47765,
+                "citation": "[lease_payment-001]"
+              },
+              {
+                "chunk_id": "contract_common_clauses-001",
+                "doc_id": "contract_common_clauses",
+                "title": "contract common clauses",
+                "content": "# 合同常见条款\n\n审查租赁合同至少应确认双方主体、房屋地址、租期、月租、押金、付款周期、费用明细、维修责任、提前退租、续租、交接和争议处理条款。\n\n合同中的空白项、手写修改、附件引用和口头承诺应在签署前逐项核对。签署后应保存双方签字或盖章的完整版本及附件。",
+                "source": "contract_common_clauses.md",
+                "source_type": "curated",
+                "version": "1",
+                "effective_date": null,
+                "domain": "rental",
+                "metadata": {},
+                "score": 0.23375,
+                "citation": "[contract_common_clauses-001]"
+              },
+              {
+                "chunk_id": "maintenance_responsibility-001",
+                "doc_id": "maintenance_responsibility",
+                "title": "maintenance responsibility",
+                "content": "# 维修责任\n\n合同应区分自然损耗、房屋或设备固有故障与承租人过错造成的损坏，并明确报修方式、响应时间和费用承担。\n\n笼统约定“所有维修由承租人承担”时，应要求列明适用范围，并把重要的维修责任和交接状态写入合同附件。",
+                "source": "maintenance_responsibility.md",
+                "source_type": "curated",
+                "version": "1",
+                "effective_date": null,
+                "domain": "rental",
+                "metadata": {},
+                "score": 0.195835,
+                "citation": "[maintenance_responsibility-001]"
+              }
+            ],
+            "knowledge_status": "matched",
+            "knowledge_base_version": "rental-v1",
+            "external_source_checked": false,
+            "legal_conclusion": false,
+            "limitations": [
+              "结果来自项目维护的租房知识文档，不代表对具体合同或当地政策作出结论。",
+              "回答时应保留结果中的 citation，不应把未命中内容补写成事实。"
+            ]
+          },
+          "error": null
+        },
+        {
+          "tool_name": "search_rental_knowledge",
+          "tool_call_id": "toolu_3b0a09900cee497084f0d0de",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "duplicate_tool_call",
+            "message": "an equivalent tool call already completed successfully"
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "基于已完成的合同审阅和租住知识检索，整理如下：\n\n## 合同审阅结果\n\n你提供的合同片段（\"提前退租扣两个月押金\"）经审阅后提示：\n\n- **押金月数缺失**：仅条款文字提到\"扣两个月押金\"，但合同中未明确押金本身是几个月（如押一付三），\"扣两个月押金\"指向不清晰。\n- **通知期限缺失**：只写了扣款，未写提前退租需要提前多少天书面通知（如提前 30 天）。\n- **其他关键信息缺失**：月租金、付款周期、租期起止日期均未在提供文本中体现，影响对扣款金额合理性的判断。\n- 该条款被标记为 **\"存在歧义、需结合一般规则判断\"**。\n\n## 一般规则要点（供参考，不构成法律意见）\n\n1. **押金 ≠ 违约金**：押金是履约担保，用于抵扣欠租、水电费或合理房屋损坏；提前退租的\"扣款\"实际属于**违约金/违约赔偿**性质，两者在法律上分开处理，不能混用。\n\n2. **违约金以填补损失为原则**：提前退租给房东造成的损失主要是空置期租金和重新招租成本。司法实践中，扣除金额应大致相当于合理空置期（常见为 1 个月左右租金），明显超过实际损失的约定可能被认定为过高。\n\n3. **约定过高可请求调减**：依据合同编相关规则，约定的违约金过分高于造成的损失的，违约方可以请求适当减少；反之损失大于约定的，也可请求增加。\n\n4. **合理通知义务**：承租人提前退租一般需按合同约定提前通知（常见 15–30 天），给出租方留出寻找新租客的时间。尽到通知义务的情况下，扣款金额的合理性更容易被支持。\n\n5. **实际建议**：\n   - 核实合同中押金基数（押一是\"1 个月租金\"，押二是\"2 个月租金\"），确认\"扣两个月\"是扣全部押金还是额外扣款；\n   - 核对合同是否另有提前通知条款，通知义务是否已履行；\n   - 若条款明显高于实际损失，可先与房东协商，协商不成再考虑主张调减。\n\n如需进一步分析，可提供完整的合同正文（含租金、押金、租期、违约条款），我可以做更完整的逐条审阅。",
+      "run_id": "e1ad2d60-6900-4726-8a28-b3b7f7a55a93",
+      "latency_ms": 21193.516,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established",
+  "evaluation_kind": "real_model",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash-0731",
+  "memory_mode": "none",
+  "cost_status": "not_configured",
+  "note": "真实模型报告；不得与 Fake LLM baseline 混用。"
+}

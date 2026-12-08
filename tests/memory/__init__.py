@@ -1,0 +1,1 @@
+"""Memory contract tests."""

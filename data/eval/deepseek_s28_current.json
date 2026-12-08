@@ -1,0 +1,172 @@
+{
+  "generated_at": "2026-10-25T21:04:17.954485+00:00",
+  "total": 1,
+  "passed": 1,
+  "pass_rate": 1.0,
+  "skipped": 0,
+  "average_scores": {
+    "task_completion": 1.0,
+    "tool_correctness": 1.0,
+    "groundedness": 1.0,
+    "fault_tolerance": 1.0,
+    "overall": 1.0
+  },
+  "results": [
+    {
+      "scenario_id": "S28_search_then_recommend",
+      "name": "明确要求先查再推荐",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['search_rental_listings', 'recommend_rental_listings'], actual=['search_rental_listings', 'recommend_rental_listings']",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "search_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "requested_tool_names": [
+        "search_rental_listings",
+        "search_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "toolu_39de91a71c6742ecb946c9e8",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "invalid_arguments",
+            "message": "unknown arguments: ['raw_arguments']",
+            "retryable": false,
+            "details": {}
+          }
+        },
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "toolu_3c4f6df481b749c08cb00d49",
+          "status": "success",
+          "output": {
+            "listings": [],
+            "total_matches": 0,
+            "applied_filters": {
+              "tags": [
+                "采光"
+              ],
+              "limit": 10
+            }
+          },
+          "error": null
+        },
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "toolu_3932231f82bc4e7aa6f9159c",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "duplicate_tool_call",
+            "message": "an equivalent tool call already completed successfully"
+          }
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_0abd26ddc7eb4562a79eed2e",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "invalid_arguments",
+            "message": "argument raw_arguments must be object",
+            "retryable": false,
+            "details": {}
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "已先搜索候选房源：目前带“采光”标签的房源暂未找到匹配项（0 条）。\n\n为了按“预算 + 采光”给你推荐，请告诉我你的预算范围（例如：月租 3000 元以内 / 3000–5000 元等）。收到预算后我会立即为你筛选并推荐。",
+      "run_id": "dbb7bf34-77e5-4565-a016-9e568fe4738c",
+      "latency_ms": 29477.952,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established",
+  "evaluation_kind": "real_model",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash-0731",
+  "memory_mode": "none",
+  "cost_status": "not_configured",
+  "note": "真实模型报告；不得与 Fake LLM baseline 混用。"
+}

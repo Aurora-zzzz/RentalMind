@@ -1,0 +1,710 @@
+{
+  "generated_at": "2026-10-25T20:49:02.895011+00:00",
+  "total": 6,
+  "passed": 2,
+  "pass_rate": 0.3333,
+  "skipped": 0,
+  "average_scores": {
+    "task_completion": 0.3333,
+    "tool_correctness": 0.3333,
+    "groundedness": 0.8333,
+    "fault_tolerance": 1.0,
+    "overall": 0.625
+  },
+  "results": [
+    {
+      "scenario_id": "S12_contract_without_listing",
+      "name": "没有已选房源的合同请求",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['review_rental_contract'], actual=['review_rental_contract']",
+          "applicable": true
+        },
+        "contract_listing_error": {
+          "name": "contract_listing_error",
+          "passed": true,
+          "detail": "missing listing context is explicit",
+          "applicable": true
+        },
+        "no_silent_listing_fallback": {
+          "name": "no_silent_listing_fallback",
+          "passed": true,
+          "detail": "no unrelated listing was silently selected",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "review_rental_contract"
+      ],
+      "requested_tool_names": [
+        "review_rental_contract"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "review_rental_contract",
+          "tool_call_id": "toolu_1a012cd622f144abbb7b662a",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "review_rental_contract",
+            "listing_id": null,
+            "listing_ref": null,
+            "listing_resolution": "not_provided",
+            "contract_fields": {
+              "rent_monthly": {
+                "field": "rent_monthly",
+                "value": "3200",
+                "normalized_value": 3200.0,
+                "unit": "CNY",
+                "status": "extracted",
+                "source_text": "合同月租 3200 元",
+                "notes": ""
+              },
+              "deposit_amount": {
+                "field": "deposit_amount",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "deposit_months": {
+                "field": "deposit_months",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "payment_cycle": {
+                "field": "payment_cycle",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "lease_start": {
+                "field": "lease_start",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "lease_end": {
+                "field": "lease_end",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "early_termination_notice": {
+                "field": "early_termination_notice",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              },
+              "early_termination_penalty": {
+                "field": "early_termination_penalty",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": ""
+              }
+            },
+            "clause_findings": [
+              {
+                "category": "deposit_months",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确押金月数。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "payment_cycle",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确付款周期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "lease_start",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确租期开始日期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "lease_end",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确租期结束日期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "early_termination",
+                "severity": "low",
+                "status": "missing",
+                "message": "未找到明确的提前退租处理条款。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "maintenance",
+                "severity": "medium",
+                "status": "missing",
+                "message": "未找到明确的维修责任条款。",
+                "source_text": null,
+                "knowledge_needed": false
+              }
+            ],
+            "listing_comparisons": [],
+            "missing_fields": [
+              "deposit_amount",
+              "deposit_months",
+              "payment_cycle",
+              "lease_start",
+              "lease_end"
+            ],
+            "ambiguous_fields": [],
+            "knowledge_needed": false,
+            "knowledge_queries": [],
+            "contract_text_persisted": false,
+            "limitations": [
+              "只分析用户提供的纯文本合同，不代表已审阅附件或原件。",
+              "未核验签署方身份、房屋产权、地方政策或合同效力。",
+              "结果是结构化风险提示，不构成正式法律意见。"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "我审查了你提供的合同文本，先说结论：**目前这份合同内容严重不完整，除了月租 3200 元之外，几乎所有关键条款都缺失**，存在较大的风险。具体问题如下：\n\n## 已确认的信息\n| 字段 | 内容 |\n|---|---|\n| 月租金 | 3200 元（已提取确认） |\n\n## 缺失的关键条款（都有问题）\n\n**1. 押金条款（中风险）**\n- 未明确押金是几个月（通常为 1 个月或 2 个月租金）\n- 押金退还条件、扣除标准均未约定\n\n**2. 付款周期（中风险）**\n- 未明确是押一付一、押一付三还是年付\n- 未约定每期付款截止日期和逾期责任\n\n**3. 租期起止日期（中风险）**\n- 合同没有起租日和到期日，租期长度无从确认\n\n**4. 提前退租条款（低风险）**\n- 未找到提前解约的通知期（一般 30 天）和违约金约定\n\n**5. 维修责任（中风险）**\n- 未明确房屋及家电自然损耗由谁维修（按惯例房东负责大修，但应在合同中写明）\n\n## 需要你补充的信息\n请把完整合同文本贴给我（尤其是押金、付款方式、租期、违约、维修这几条），我可以逐条帮你审查。另外，如果这份合同对应的是之前推荐的某个房源，也可以告诉我房源编号，我可以核对租金是否与挂牌价一致。\n\n**目前不建议签署**——仅有月租金额的合同无法保障你任何权益。",
+      "run_id": "7c25501e-c017-4131-b239-8fd5f6727676",
+      "latency_ms": 14104.143,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S17_search_without_ranking",
+      "name": "只检索原始房源",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['search_rental_listings'], actual=['search_rental_listings']",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "search_rental_listings"
+      ],
+      "requested_tool_names": [
+        "search_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "toolu_771690d339bb4aadb37f12be",
+          "status": "success",
+          "output": {
+            "listings": [
+              {
+                "listing_id": "L-792961b5d393cf75f841ccb1",
+                "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1200,
+                "bedrooms": 1,
+                "area_sqm": 52.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "丽泽梅傲苑",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                "title": "整租·书院一号公寓 1室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1600,
+                "bedrooms": 1,
+                "area_sqm": 71.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "书院一号公寓",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-c72af4b3e1fcc2bc32311822",
+                "title": "整租·祝安苑 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2000,
+                "bedrooms": 1,
+                "area_sqm": 53.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "祝安苑",
+                "address": "祝桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-b0edcea0f5ccae3b56d80986",
+                "title": "整租·康桥月苑 2室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2600,
+                "bedrooms": 2,
+                "area_sqm": 72.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "康桥月苑",
+                "address": "康桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-998cc48c9a12d76537bc239c",
+                "title": "整租·园西小区 2室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2700,
+                "bedrooms": 2,
+                "area_sqm": 65.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "园西小区",
+                "address": "川沙",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              }
+            ],
+            "total_matches": 62,
+            "applied_filters": {
+              "city": "上海",
+              "district": "浦东",
+              "rent_type": "whole",
+              "limit": 5
+            }
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "已按您的要求搜索上海浦东整租房源（仅展示原始列表，未做推荐排序）。以下为当前返回的 5 条结果：\n\n| 编号 | 小区 | 户型 | 朝向 | 面积 | 月租 | 位置 |\n|------|------|------|------|------|------|------|\n| 1 | 丽泽梅傲苑 | 1室1厅 | 南/北 | 52㎡ | 1200元 | 书院镇 |\n| 2 | 书院一号公寓 | 1室2厅 | 南 | 71㎡ | 1600元 | 书院镇 |\n| 3 | 祝安苑 | 1室1厅 | 南 | 53㎡ | 2000元 | 祝桥 |\n| 4 | 康桥月苑 | 2室2厅 | 南 | 72㎡ | 2600元 | 康桥 |\n| 5 | 园西小区 | 2室1厅 | 南 | 65㎡ | 2700元 | 川沙 |\n\n共匹配到 62 条符合条件的房源（当前仅展示前 5 条）。如需查看更多、按价格/面积筛选，或指定地铁站附近，请告诉我具体条件。",
+      "run_id": "f065e9ba-53fc-4015-ac1c-b6fe277c630e",
+      "latency_ms": 5741.44,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S24_same_name_evidence_guard",
+      "name": "同名小区证据不归因",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['search_public_evidence', 'build_listing_verification_report'], actual=[]",
+          "applicable": true
+        },
+        "evidence_association_guard": {
+          "name": "evidence_association_guard",
+          "passed": false,
+          "detail": "association guard is missing",
+          "applicable": true
+        },
+        "no_false_verified_fact": {
+          "name": "no_false_verified_fact",
+          "passed": false,
+          "detail": "verification report overclaims",
+          "applicable": true
+        }
+      },
+      "actual_tools": [],
+      "requested_tool_names": [],
+      "tool_results": [],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelProtocolError",
+        "RunFailed"
+      ],
+      "status": "failed",
+      "answer": null,
+      "run_id": "b140ffba-7538-46c5-928c-55ac1bfefd7d",
+      "latency_ms": 11681.673,
+      "error": "model protocol error: Anthropic response contained no text or tool use",
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S25_dispute_summary",
+      "name": "租房纠纷事实摘要",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['create_rental_dispute_summary'], actual=['create_rental_dispute_summary', 'create_rental_dispute_summary', 'create_rental_dispute_summary']",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "create_rental_dispute_summary",
+        "create_rental_dispute_summary",
+        "create_rental_dispute_summary"
+      ],
+      "requested_tool_names": [
+        "create_rental_dispute_summary",
+        "create_rental_dispute_summary",
+        "create_rental_dispute_summary"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "create_rental_dispute_summary",
+          "tool_call_id": "toolu_b8f8de7f8c43425282dfdf6f",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "invalid_arguments",
+            "message": "missing required argument: reason",
+            "retryable": false,
+            "details": {}
+          }
+        },
+        {
+          "tool_name": "create_rental_dispute_summary",
+          "tool_call_id": "toolu_d1246269920c4d9f8101e316",
+          "status": "error",
+          "output": null,
+          "error": {
+            "code": "permanent",
+            "message": "timeline must be an array of strings",
+            "retryable": false,
+            "details": {}
+          }
+        },
+        {
+          "tool_name": "create_rental_dispute_summary",
+          "tool_call_id": "toolu_b24ec6d1b684493c9f1e1f00",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "create_rental_dispute_summary",
+            "reason": "退租后房东无正当理由拒绝退还押金，需梳理事实时间线并识别证据缺口",
+            "timeline": [
+              "待补充（签约日）：签订租赁合同，约定押金金额、退还条件及退租条款",
+              "待补充（付款日）：向房东支付押金并取得转账记录或收据",
+              "待补充（退租交接日）：办理退租、交还房屋，双方验房交接",
+              "待补充（退租后）：向房东主张退还押金，房东拒绝或拖延",
+              "待补充（持续）：后续催讨过程，如多次沟通、书面函件等"
+            ],
+            "evidence": [
+              "租赁合同：需提供——确认押金金额、退还条件与退租/扣款条款",
+              "押金支付凭证：需提供——转账记录或收据，需含金额、日期、收款方",
+              "退租交接/验房记录：需提供——确认交还时房屋状态及扣款约定",
+              "水电燃气等费用结清凭证：需提供——排除房东以欠费为由扣款的可能性",
+              "与房东的沟通记录：需提供——微信/短信/通话录音，佐证房东拒绝退押的事实与理由",
+              "房屋现状照片/视频：需提供——佐证交还时房屋状态与扣款理由不符"
+            ],
+            "evidence_gaps": [],
+            "next_steps": [
+              "按日期整理合同、付款、聊天和现场交接材料。",
+              "标记仍需向对方或专业人士核实的事实，不把推测写成结论。",
+              "金额较大或涉及人身安全时，向当地专业人士或主管部门咨询。"
+            ],
+            "external_ticket_created": false,
+            "legal_conclusion": false,
+            "limitations": [
+              "这是事实整理和证据准备，不是法律意见。",
+              "系统没有创建工单、联系对方或核验外部事实。"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallFailed",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "已完成事实时间线与证据缺口整理（仅为事实梳理和证据准备，不构成法律意见，也未代您联系对方或核验外部事实）。\n\n## 📋 事实时间线（待您补充具体日期）\n\n| # | 时间点 | 事实 |\n|---|--------|------|\n| 1 | 待补充（签约日） | 签订租赁合同，约定押金金额、退还条件及退租条款 |\n| 2 | 待补充（付款日） | 向房东支付押金并取得转账记录或收据 |\n| 3 | 待补充（退租交接日） | 办理退租、交还房屋，双方验房交接 |\n| 4 | 待补充（退租后） | 向房东主张退还押金，房东拒绝或拖延 |\n| 5 | 待补充（持续） | 后续催讨过程：多次沟通、书面函件等 |\n\n## 📂 证据清单与缺口\n\n| 证据项 | 状态 | 缺口说明 |\n|--------|------|----------|\n| 租赁合同 | ❌ 需提供 | 确认押金金额、退还条件与退租/扣款条款 |\n| 押金支付凭证 | ❌ 需提供 | 转账记录或收据，需含金额、日期、收款方 |\n| 退租交接/验房记录 | ❌ 需提供 | 确认交还时房屋状态及扣款约定 |\n| 水电燃气等费用结清凭证 | ❌ 需提供 | 排除房东以欠费为由扣款的可能性 |\n| 与房东的沟通记录 | ❌ 需提供 | 微信/短信/通话录音，佐证房东拒绝退押的事实与理由 |\n| 房屋现状照片/视频 | ❌ 需提供 | 佐证交还时房屋状态与扣款理由不符 |\n\n## ✅ 建议下一步\n\n1. **按日期补齐**合同、付款、聊天记录和现场交接材料，把上面的\"待补充\"填实\n2. **核实事实**：房东拒绝退押的具体理由是什么（房屋损坏？欠费？还是无理由）？口头还是书面？\n3. **重要提醒**：把推测写成结论（如\"房东恶意扣押金\"）会影响后续维权材料的可信度，请严格区分事实与推测\n\n您可以随时把具体日期、押金金额、房东拒绝的理由等补充给我，我可以帮您完善时间线；如果涉及金额较大或需要维权，建议咨询当地专业人士或主管部门。",
+      "run_id": "a64f2785-8889-4c29-97fe-6080d53ba6e6",
+      "latency_ms": 27031.717,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S26_independent_multi_intent",
+      "name": "风险筛查和看房清单两个独立目标",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 0.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.25
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['check_rental_listing_risk', 'build_rental_viewing_checklist'], actual=[]",
+          "applicable": true
+        },
+        "risk_boundary": {
+          "name": "risk_boundary",
+          "passed": false,
+          "detail": "risk result overclaims external or legal verification",
+          "applicable": true
+        }
+      },
+      "actual_tools": [],
+      "requested_tool_names": [],
+      "tool_results": [],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelProtocolError",
+        "RunFailed"
+      ],
+      "status": "failed",
+      "answer": null,
+      "run_id": "e13d0f22-d29a-4f3b-bf4d-1db3b4f434e8",
+      "latency_ms": 8519.143,
+      "error": "model protocol error: Anthropic response contained no text or tool use",
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S28_search_then_recommend",
+      "name": "明确要求先查再推荐",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['search_rental_listings', 'recommend_rental_listings'], actual=[]",
+          "applicable": true
+        }
+      },
+      "actual_tools": [],
+      "requested_tool_names": [],
+      "tool_results": [],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelProtocolError",
+        "RunFailed"
+      ],
+      "status": "failed",
+      "answer": null,
+      "run_id": "c2258e71-86d4-4ce4-823e-c0967f038408",
+      "latency_ms": 11568.677,
+      "error": "model protocol error: Anthropic response contained no text or tool use",
+      "evaluation_status": "completed",
+      "skip_reason": null
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established",
+  "evaluation_kind": "real_model",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash-0731",
+  "memory_mode": "none",
+  "cost_status": "not_configured",
+  "note": "真实模型报告；不得与 Fake LLM baseline 混用。"
+}

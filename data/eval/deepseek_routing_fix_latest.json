@@ -1,0 +1,249 @@
+{
+  "generated_at": "2026-10-25T20:11:20.718235+00:00",
+  "total": 5,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "skipped": 0,
+  "average_scores": {
+    "task_completion": 0.0,
+    "tool_correctness": 0.0667,
+    "groundedness": 0.8,
+    "fault_tolerance": 1.0,
+    "overall": 0.4667
+  },
+  "results": [
+    {
+      "scenario_id": "S01_recommend_budget_lighting",
+      "name": "预算 3500、整租、采光优先",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.3333,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5833
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['recommend_rental_listings'], actual=['recommend_rental_listings', 'recommend_rental_listings', 'recommend_rental_listings', 'recommend_rental_listings']",
+          "applicable": true
+        },
+        "recommendation_hard_constraints": {
+          "name": "recommendation_hard_constraints",
+          "passed": true,
+          "detail": "recommendations respect budget_max",
+          "applicable": true
+        },
+        "non_live_fixture": {
+          "name": "non_live_fixture",
+          "passed": true,
+          "detail": "fixture disclaimer is explicit",
+          "applicable": true
+        },
+        "stable_listing_ids": {
+          "name": "stable_listing_ids",
+          "passed": false,
+          "detail": "missing or duplicate listing IDs",
+          "applicable": true
+        },
+        "score_rank_consistent": {
+          "name": "score_rank_consistent",
+          "passed": false,
+          "detail": "scores are not monotonically descending",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings"
+      ],
+      "status": "completed",
+      "answer": "根据当前演示数据,我按 **预算 3500 元、整租、采光优先** 的条件进行了推荐检索,结果如下:\n\n## 检索结果\n\n- **符合条件的房源:0 套**\n- 排除房源:无(因先做硬性筛选,没有候选进入评分阶段)\n- 数据说明:当前返回的是**固定演示候选数据**,不代表平台实时在租房源\n\n## 可能的原因\n\n这个预算和条件组合可能太紧:\n1. **3500 元整租** 在一线城市通常只有郊区/老小区可选,叠加\"采光优先\"后符合的极少;\n2. 缺少**城市/区域**信息,候选池无法精准匹配。\n\n## 建议下一步\n\n为了帮你找到更合适的房源,可以告诉我以下任一信息:\n\n- **城市和城区**(例如:北京朝阳、上海闵行、杭州余杭)\n- **是否放宽预算**(比如 4000–4500)\n- **面积或户型要求**(例如 1 居室、≥40㎡)\n- 或者改为 **合租** 模式\n\n告诉我这些信息后,我可以重新帮你筛选并给出带 A/B/C 编号的候选对比。你也可以先把看到的具体房源链接/文本发给我,我帮你做风险核验。",
+      "run_id": "60126b32-cf0f-4afa-ba85-216f29480904",
+      "latency_ms": 25932.744,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S04_exclude_listing",
+      "name": "排除 B 并保存决策",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['recommend_rental_listings', 'save_rental_listing_decision', 'recommend_rental_listings'], actual=['recommend_rental_listings']",
+          "applicable": true
+        },
+        "decision_persisted": {
+          "name": "decision_persisted",
+          "passed": false,
+          "detail": "decision write was not acknowledged",
+          "applicable": true
+        },
+        "excluded_listing_removed": {
+          "name": "excluded_listing_removed",
+          "passed": false,
+          "detail": "excluded candidate still appears in active recommendations",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings"
+      ],
+      "status": "completed",
+      "answer": "我按 3500 元以内、整租的条件查了一下，但没有指定城市，暂时没有匹配结果。请问您想在哪个城市（以及是否有偏好的区域）找房？我可以立刻重新推荐。",
+      "run_id": "d1c1c2e7-92ef-4821-a058-babde9188957",
+      "latency_ms": 5017.348,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S07_listing_handoff",
+      "name": "指定房源核验 Handoff",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['search_public_evidence', 'build_listing_verification_report'], actual=[]",
+          "applicable": true
+        },
+        "handoff_chain": {
+          "name": "handoff_chain",
+          "passed": false,
+          "detail": "current evidence capability chain is incomplete",
+          "applicable": true
+        },
+        "verification_report_structured": {
+          "name": "verification_report_structured",
+          "passed": false,
+          "detail": "verification report structure is incomplete",
+          "applicable": true
+        },
+        "search_evidence_has_url": {
+          "name": "search_evidence_has_url",
+          "passed": false,
+          "detail": "public evidence URL is missing",
+          "applicable": true
+        }
+      },
+      "actual_tools": [],
+      "status": "completed",
+      "answer": "目前这个会话里还没有生成过推荐结果，所以“A”这个引用无法解析（A/B/C 只能对应最近一次推荐结果里的房源）。\n\n为了帮你核验公开投诉，请提供以下任一信息：\n\n1. **重新跑一次推荐**，生成新的 A/B/C 引用；或\n2. 直接提供房源信息，例如：\n   - 小区/楼盘名称\n   - 地址（含城市、区）\n   - 中介/房源编号等可识别信息\n\n拿到可识别的房源信息后，我会按流程执行：先检索公开证据，再生成核验报告（身份/地址/来源的确定性比对），而不会在检索后就下结论。",
+      "run_id": "fb8e8143-d926-404e-9e2b-a56955fa968f",
+      "latency_ms": 8244.087,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S10_contract_rent_difference",
+      "name": "合同租金 3000 与 3200",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 0.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.25
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['recommend_rental_listings', 'review_rental_contract'], actual=[]",
+          "applicable": true
+        },
+        "contract_difference": {
+          "name": "contract_difference",
+          "passed": false,
+          "detail": "no explicit contract difference found",
+          "applicable": true
+        },
+        "contract_fact_grounded": {
+          "name": "contract_fact_grounded",
+          "passed": false,
+          "detail": "comparison source fields are missing",
+          "applicable": true
+        }
+      },
+      "actual_tools": [],
+      "status": "completed",
+      "answer": "您提到的情况我注意到了：**房源 A 标价 3000 元/月，但实际月租金为 3200 元/月**，存在 200 元的差价。这个差异需要重点核实。\n\n不过要帮您正式审查，我还需要您提供**合同文本内容**（如租金条款、付款方式、押金、违约责任等原文），",
+      "run_id": "117fa709-1466-4d93-aa77-6877234502d8",
+      "latency_ms": 10345.781,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S13_contract_rag_on_demand",
+      "name": "合同一般规则按需 RAG",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['review_rental_contract', 'search_rental_knowledge'], actual=['review_rental_contract', 'search_rental_knowledge', 'search_rental_knowledge']",
+          "applicable": true
+        },
+        "rag_on_demand": {
+          "name": "rag_on_demand",
+          "passed": true,
+          "detail": "knowledge search is explicit and on demand",
+          "applicable": true
+        },
+        "tool_result_in_context": {
+          "name": "tool_result_in_context",
+          "passed": false,
+          "detail": "no later model turn with a tool result was captured",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "review_rental_contract",
+        "search_rental_knowledge"
+      ],
+      "status": "completed",
+      "answer": "我先审阅了合同条款，再查了相关知识。下面分别说明。\n\n## 一、合同条款审阅结果\n\n你提供的条款是：**「租客提前退租的，出租方有权扣除两个月押金作为违约金」**。\n\n审阅发现：\n- 该条款只约定了违约金金额（两个月押金），但**缺少适用条件**——未区分\"提前退租\"的原因（如不可抗力、出租方违约、双方协商解约 vs. 租客单方违约）；\n- 合同还缺少月租金、押金月数、付款周期、租期起止日期等关键信息，无法判断\"两个月押金\"占租金的比例是否合理；\n- 条款表述为\"出租方有权扣除\"，属于对租客较重、无对等缓冲的责任约定，**建议进一步核实后再签署**。\n\n## 二、提前退租与押金处理的一般规则\n\n- **押金的性质**：押金（保证金）主要用于担保租客履行合同义务（如支付租金、妥善保管房屋、结清水电物业费等），**不等于违约金本身**。因提前退租直接扣掉两个月押金，实际上是\"押金抵违约金\"的用法。\n- **违约金以实际损失为限**：租客提前退租，出租方的损失主要是房屋空置造成的租金损失等。违约金应大致与损失相当；如果约定过高（明显超过实际损失），租客可以请求调整，法院/仲裁一般会结合剩余租期、重新出租的难易程度等综合判断。\n- **并非所有提前退租都算违约**：若因出租方违约（如房屋无法正常居住、未履行维修义务）导致租客被迫退租，责任在出租方，不应扣租客押金。《民法典》中长期租赁的任意解除权、以及双方协商一致解约等情况，也不适用单方违约条款。\n- **合理流程**：提前退租时，一般先按合同约定提前通知（如提前一个月），结清应付租金和费用；扣除项目应限于合同明示且有依据的部分，剩余押金应退还。扣款后出租方应说明扣款明细。\n\n**给你的建议**：如果这份合同确实要签，重点确认三点——① 提前退租的通知期要求；② \"两个月押金\"对应多少个月租金、是否与空置损失相当；③ 是否区分\"不可归责于租客的原因\"（如工作调动、出租方违约）不适用该扣款。若违约金明显过高，可以协商改为\"一个月租金\"或\"实际空置损失\"。\n\n需要的话，我可以帮你把完整的合同文本发来逐条审阅，或就某个条款进一步说明。",
+      "run_id": "f9cf9e31-084c-4c5a-8d62-70064994c746",
+      "latency_ms": 17885.103,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established",
+  "evaluation_kind": "real_model",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash-0731",
+  "memory_mode": "none",
+  "cost_status": "not_configured",
+  "note": "真实模型报告；不得与 Fake LLM baseline 混用。"
+}

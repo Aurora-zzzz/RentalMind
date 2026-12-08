@@ -1,0 +1,139 @@
+from __future__ import annotations
+
+import asyncio
+
+from rentalmind.runtime.messages import ToolCall
+from rentalmind.tools.executor import ToolExecutor
+from rentalmind.tools.registry import ToolRegistry
+from rentalmind.tools.spec import ToolSpec
+
+
+def test_tool_output_schema_is_validated_before_reaching_runtime() -> None:
+    registry = ToolRegistry()
+
+    def malformed(arguments, context):
+        return {"ok": "yes"}
+
+    registry.register(
+        ToolSpec(
+            name="malformed",
+            description="test output validation",
+            input_schema={"type": "object"},
+            output_schema={
+                "type": "object",
+                "required": ["ok"],
+                "properties": {"ok": {"type": "boolean"}},
+            },
+            handler=malformed,
+        )
+    )
+
+    result, started = asyncio.run(
+        ToolExecutor(registry).execute(
+            run_id="run-1",
+            call=ToolCall(id="call-1", name="malformed", arguments={}),
+            timeout_seconds=1.0,
+        )
+    )
+
+    assert started is True
+    assert result.status == "error"
+    assert result.output is None
+    assert result.error is not None
+    assert result.error.code == "invalid_output"
+
+
+def test_tool_output_schema_allows_declared_optional_fields() -> None:
+    registry = ToolRegistry()
+    registry.register(
+        ToolSpec(
+            name="valid",
+            description="test output validation",
+            input_schema={"type": "object"},
+            output_schema={
+                "type": "object",
+                "required": ["items"],
+                "properties": {
+                    "items": {"type": "array", "items": {"type": "string"}},
+                    "next": {"type": "string"},
+                },
+            },
+            handler=lambda arguments, context: {"items": ["A", "B"]},
+        )
+    )
+
+    result, _ = asyncio.run(
+        ToolExecutor(registry).execute(
+            run_id="run-1",
+            call=ToolCall(id="call-1", name="valid", arguments={}),
+            timeout_seconds=1.0,
+        )
+    )
+
+    assert result.status == "success"
+    assert result.output == {"items": ["A", "B"]}
+
+
+def test_tool_executor_rejects_output_over_maximum_bytes() -> None:
+    async def handler(arguments, context):
+        del arguments, context
+        return {"payload": "x" * 128}
+
+    registry = ToolRegistry()
+    registry.register(
+        ToolSpec(
+            name="large",
+            version="1",
+            description="large output fixture",
+            input_schema={"type": "object"},
+            output_schema={"type": "object"},
+            handler=handler,
+            max_output_bytes=32,
+        )
+    )
+    executor = ToolExecutor(registry)
+
+    result, started = asyncio.run(
+        executor.execute(
+            run_id="run-large",
+            call=ToolCall(id="call-large", name="large", arguments={}),
+            timeout_seconds=1,
+        )
+    )
+
+    assert started is True
+    assert result.status == "error"
+    assert result.error is not None
+    assert result.error.code == "output_too_large"
+    assert result.error.details == {"output_bytes": 143, "max_output_bytes": 32}
+
+
+def test_public_evidence_provider_failure_is_non_retryable_but_preserves_output() -> None:
+    registry = ToolRegistry()
+    registry.register(
+        ToolSpec(
+            name="search_public_evidence",
+            description="evidence",
+            input_schema={"type": "object"},
+            output_schema={"type": "object", "required": ["success", "search_status"]},
+            handler=lambda arguments, context: {
+                "success": False,
+                "search_status": "timeout",
+                "error_type": "upstream_timeout",
+                "results": [],
+            },
+        )
+    )
+    result, started = asyncio.run(
+        ToolExecutor(registry).execute(
+            run_id="run-evidence",
+            call=ToolCall(id="call-evidence", name="search_public_evidence", arguments={}),
+            timeout_seconds=1.0,
+        )
+    )
+    assert started is True
+    assert result.status == "error"
+    assert result.output["search_status"] == "timeout"
+    assert result.error is not None
+    assert result.error.code == "provider_failure"
+    assert result.error.retryable is False

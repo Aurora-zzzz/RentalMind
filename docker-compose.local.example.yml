@@ -1,0 +1,38 @@
+# Local-only example for reusing an existing RentalMind Redis/Chroma network.
+# This file is intentionally not the default public deployment path.
+# It requires a local image, local model weights and pre-existing containers.
+
+services:
+  rentalmind-api:
+    image: ${RENTALMIND_BASE_IMAGE:?Set a local image name}
+    working_dir: /app
+    command: ["uvicorn", "rentalmind.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file:
+      - ${RENTALMIND_SHARED_ENV_FILE:-.env}
+    environment:
+      PYTHONPATH: /app/src
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-bge}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-bge-base-zh-v1.5}
+      EMBEDDING_MODEL_PATH: ${EMBEDDING_MODEL_PATH:-/app/models/bge-base-zh-v1.5}
+      EMBEDDING_DIMENSION: ${EMBEDDING_DIMENSION:-768}
+      MEMORY_NAMESPACE: ${MEMORY_NAMESPACE:-rentalmindpy}
+      CHROMA_MODE: remote
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: "8000"
+      REDIS_URL: ${REDIS_URL:?Set REDIS_URL with the local Redis password}
+      RENTALMIND_MEMORY_MODE: ${RENTALMIND_MEMORY_MODE:-remote}
+      RENTALMIND_RUNTIME_PERSISTENCE: ${RENTALMIND_RUNTIME_PERSISTENCE:-redis}
+      RENTALMIND_ALLOWED_ORIGINS: ${RENTALMIND_ALLOWED_ORIGINS:-http://localhost:5173}
+    ports:
+      - "${RENTALMIND_API_PORT:-18020}:8000"
+    volumes:
+      - ./:/app
+      - ${RENTALMIND_MODEL_HOST_PATH:?Set local model path}:/app/models:ro
+    restart: unless-stopped
+    networks:
+      - rentalmind-shared
+
+networks:
+  rentalmind-shared:
+    external: true
+    name: ${RENTALMIND_DOCKER_NETWORK:-rentalmind_rentalmind-network}

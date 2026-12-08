@@ -1,0 +1,169 @@
+{
+  "generated_at": "2026-10-26T04:10:58.507123+00:00",
+  "total": 1,
+  "passed": 1,
+  "pass_rate": 1.0,
+  "skipped": 0,
+  "average_scores": {
+    "task_completion": 1.0,
+    "tool_correctness": 1.0,
+    "groundedness": 1.0,
+    "fault_tolerance": 1.0,
+    "overall": 1.0
+  },
+  "results": [
+    {
+      "scenario_id": "S20_viewing_checklist",
+      "name": "看房核验清单",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=1, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "build_rental_viewing_checklist"
+      ],
+      "requested_tool_names": [
+        "build_rental_viewing_checklist"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "build_rental_viewing_checklist",
+          "tool_call_id": "toolu_f6ecbc666c874f55a4b03286",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "build_rental_viewing_checklist",
+            "focus": "合同和费用核验",
+            "property_type": "普通住宅",
+            "listing_reference": null,
+            "checklist": [
+              {
+                "category": "位置与主体",
+                "items": [
+                  "确认实际地址、楼栋、房号与房源描述一致",
+                  "核对出租主体、合同主体和收款主体是否一致",
+                  "确认看房联系人身份和联系方式，保留沟通凭证"
+                ]
+              },
+              {
+                "category": "房屋与设备",
+                "items": [
+                  "检查漏水、墙面、门锁、窗户、采光和通风",
+                  "测试水电、燃气、空调、热水器和家具家电",
+                  "记录已有损坏并拍照，确认维修责任和交接方式"
+                ]
+              },
+              {
+                "category": "费用与合同",
+                "items": [
+                  "核对月租、押金、服务费、杂费和支付对象",
+                  "确认租期、付款周期、维修责任、退租和续租条款",
+                  "要求取得书面合同、费用明细和所有附件"
+                ]
+              },
+              {
+                "category": "证据与下一步",
+                "items": [
+                  "保存房源页面、聊天记录、合同版本和付款凭证",
+                  "把口头承诺整理成待写入合同的条款清单",
+                  "未完成主体、费用和合同核验前，不支付不可追回的大额费用"
+                ]
+              },
+              {
+                "category": "风险优先",
+                "items": [
+                  "大额预付前完成身份、合同、地址和费用核验",
+                  "拒绝提交密码、验证码或超出必要范围的完整身份证件",
+                  "核对收款主体与合同主体，不使用他人账户代收作为默认合理"
+                ]
+              },
+              {
+                "category": "签约前",
+                "items": [
+                  "逐条确认空白项、附加收费、维修责任和退租条件",
+                  "确认双方签字盖章版本和附件清单均已保存",
+                  "不要仅依据口头承诺，重要约定写入合同或补充协议"
+                ]
+              }
+            ],
+            "external_source_checked": false,
+            "inspection_completed": false,
+            "disclaimer": "这是通用核验清单，不代表已经实地检查房屋、核验身份或确认合同效力。"
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "已为你生成「合同和费用核验」看房清单，重点包括：\n\n**费用与合同**\n- 核对月租、押金、服务费、杂费及支付对象\n- 确认租期、付款周期、维修责任、退租和续租条款\n- 要求取得书面合同、费用明细和全部附件\n\n**主体与收款**\n- 核对出租主体、合同主体、收款主体三者一致\n- 大额预付前完成身份、合同、地址核验\n- 不用他人账户代收作为默认，拒绝超出必要范围的证件提交\n\n**签约前**\n- 逐条确认空白项、附加收费、维修责任、退租条件\n- 口头承诺整理成条款清单并写入合同或补充协议\n- 保存房源页面、聊天记录、合同版本和付款凭证\n\n⚠️ 提示：这是通用核验清单，不代表房屋已实地检查、身份已核验或合同效力已确认。如果你有具体的房源或合同文本，可以发给我，我帮你进一步核查。",
+      "run_id": "1c322555-3903-47b6-9350-b8d67ba7be89",
+      "latency_ms": 5953.263,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established",
+  "execution_statistics": {
+    "model_requests": 2,
+    "model_calls_completed": 2,
+    "tool_requests": 1,
+    "tool_executed": 1,
+    "tool_successes": 1,
+    "parameter_validation_rejections": 0,
+    "tool_execution_failures": 0,
+    "provider_failures": 0,
+    "corrected_successes": 0,
+    "duplicate_rejections": 0,
+    "timeouts": 0,
+    "budget_rejections": 0
+  },
+  "evaluation_kind": "real_model",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash-0731",
+  "memory_mode": "none",
+  "cost_status": "not_configured",
+  "note": "真实模型报告；不得与 Fake LLM baseline 混用。"
+}

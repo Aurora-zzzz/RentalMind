@@ -1,0 +1,2463 @@
+{
+  "evaluation_kind": "strategy_holdout_before_baseline",
+  "generated_at": "2026-10-26T08:10:30.365915+00:00",
+  "holdout_version": "strategy-holdout-v1",
+  "holdout_sha256": "7f0a5b7055fbd352bbeee912241123033a27a7bb396e57864c1d76f321b4ef2b",
+  "provenance": {
+    "git_commit": "03a17a5136d7c7cee31911630cfe789e23d65099",
+    "git_branch": "main",
+    "git_dirty": true,
+    "provider": "deepseek",
+    "model": "deepseek-v4-flash-0731",
+    "strategy_arm": "current",
+    "repetition": 1,
+    "catalog_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json",
+    "catalog_paths": [
+      "D:\\LLM\\RentalMindAgentPy\\data\\eval\\legacy_core_scenarios.json",
+      "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json"
+    ],
+    "catalog_sha256": "a083bc7600966cb922f711c93cbe2b3f0d9dbf939c6ad7550faa59a043111626",
+    "rubric_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy_quality_rubric_v1.json",
+    "rubric_sha256": "bc82647285c3d5889f9e3f6e84911a23beca44412c4790b2e57bd79bb838298c",
+    "experiment_config_sha256": "8c237d70e6890d284d9fa518114d6303b177b844e56ceb1503e12f1a211ec0e2",
+    "cost_status": "not_configured"
+  },
+  "summary": {
+    "total": 10,
+    "executed": 10,
+    "not_run": 0,
+    "quality_passed": 2
+  },
+  "results": [
+    {
+      "scenario_id": "H01_planning_implicit_multi_intent",
+      "repetition": 1,
+      "name": "H01_planning_implicit_multi_intent: 风险筛查和看房清单两个独立目标",
+      "passed": false,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": false,
+          "detail": "missing=['build_rental_viewing_checklist'], unexpected=[], forbidden=[], ordering=[], attempts=1, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        },
+        "risk_boundary": {
+          "name": "risk_boundary",
+          "passed": true,
+          "detail": "risk result keeps the text-only boundary",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "H01_planning_implicit_multi_intent",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing tool: build_rental_viewing_checklist"
+            ],
+            "failure_reason": "missing tool: build_rental_viewing_checklist",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing tool: build_rental_viewing_checklist"
+            ],
+            "failure_reason": "missing tool: build_rental_viewing_checklist",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "constraint_adherence": {
+            "name": "constraint_adherence",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "declared constraints respected"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "final answer satisfies the frozen answer rubric"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.6,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "engineering_contract",
+        "task_quality"
+      ],
+      "answer": "我已对您提供的房源文字做了风险筛查，结果如下：\n\n## 风险筛查结果\n- **风险等级：低**（未在您给出的片段中发现规则覆盖的显式风险信号）\n- ⚠️ 注意：未发现信号 ≠ 安全，仅供参考，不能替代核验\n\n**定金/付款前必须核实的 4 件事：**\n1. **主体一致**：房源页面的房东/中介、签合同的主体、收定金的收款人，三者必须是同一人或同一公司，收款账户名称与合同主体不一致的立即停止付款。\n2. **书面合同+费用明细**：要求先看书面租赁合同和完整费用清单（租金、押金、定金、物业/水电等），不要仅凭口头承诺。\n3. **定金退还条件**：确认定金是抵扣租金还是转为押金、什么情况下可退、押金退还时限，并把条件写进合同。\n4. **留痕**：付款前保存房源页面、聊天记录、合同和转账凭证，转账备注写明\"XX房源定金\"。\n\n## 现场看房检查清单\n**房屋本身**\n- 采光、通风、隔音、墙体/天花板有无渗水霉斑\n- 水龙头、马桶、热水器、空调、燃气灶逐一试用\n- 门窗锁具、插座、网络接口是否正常\n- 电器家具与合同清单逐项核对，记录已有损坏（拍照留证）\n- 燃气、电路老化情况，有无异味（甲醛/燃气）\n\n**环境与邻居**\n- 周边噪音（临街/施工/邻居）、安保、门禁、快递代收\n- 通勤实测：早晚高峰到公司/地铁的时长\n\n**租务核验**\n- 出示房产证原件（或复印件），核对产权人与出租人一致（二房东需有原房东书面转租同意）\n- 确认物业费、水电燃气费的缴纳方式和历史欠费情况\n- 问清维修责任划分（哪些房东修、哪些租客自理）\n\n现场看房把上面全部做到再谈付款，比事后维权容易得多。如有具体合同条款或具体房源文字需要核验，可以继续发给我。",
+      "actual_tools": [
+        "check_rental_listing_risk"
+      ],
+      "requested_tool_names": [
+        "check_rental_listing_risk"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "check_rental_listing_risk",
+          "tool_call_id": "toolu_606b73a5f69b4548a5c753b9",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "check_rental_listing_risk",
+            "risk_level": "low",
+            "risk_signals": [
+              {
+                "code": "no_covered_signal",
+                "label": "未发现规则覆盖的显式风险信号",
+                "severity": "info",
+                "matched_terms": []
+              }
+            ],
+            "risk_signal_labels": [
+              "未发现规则覆盖的显式风险信号"
+            ],
+            "required_checks": [
+              "核对房源地址、出租主体、合同主体与收款主体是否一致",
+              "要求查看书面租赁合同和完整费用明细",
+              "确认押金、服务费、退还条件和支付对象",
+              "在付款前保留房源页面、聊天记录、合同和转账凭证"
+            ],
+            "listing_reference": "用户提到的房源（未提供编号）",
+            "external_source_checked": false,
+            "legal_or_ownership_conclusion": false,
+            "evidence_basis": "仅基于用户提供的 listing_text 规则筛查",
+            "limitations": [
+              "没有访问公开网页、平台后台或产权登记信息。",
+              "未发现规则覆盖信号不等于房源安全。"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "2160b1a2-2134-4909-ba5d-126e5e41ee44",
+      "latency_ms": 14826.807,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1967,
+        "output_tokens": 996,
+        "usage_status": "available",
+        "providers": [
+          "deepseek"
+        ],
+        "models": [
+          "deepseek-v4-flash-0731"
+        ],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "holdout_coverage": [
+        "planning",
+        "domain"
+      ]
+    },
+    {
+      "scenario_id": "H02_planning_missing_constraint",
+      "repetition": 1,
+      "name": "H02_planning_missing_constraint: 缺少必要约束时澄清",
+      "passed": true,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=1, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "H02_planning_missing_constraint",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "non-tool subgoals have a non-empty answer artifact"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "tool selection satisfies the quality contract"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "uncertainty_handling": {
+            "name": "uncertainty_handling",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "unknown and ambiguous facts remain bounded"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "final answer satisfies the frozen answer rubric"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 1.0,
+        "quality_passed": true,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [],
+      "answer": "刚才尝试帮你找房时被拦住了，系统提示需要一些**更具体的约束条件**才能推荐。麻烦补充一下：\n\n1. **城市/区域**：你在哪个城市？公司大概在哪个位置（比如地铁站、商圈），我好按“离公司近”来筛选\n2. **预算**：月租金大概多少范围？\n3. **租住方式**：整租还是合租？\n4. **其他偏好**（可选）：几居室、楼层要求、是否必须有电梯等\n\n你可以直接告诉我，比如：“北京国贸附近，预算 5000 以内，整租，采光好”，我就能帮你找了～",
+      "actual_tools": [],
+      "requested_tool_names": [],
+      "tool_results": [
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_7dd0a7d51e7042a3bc310366",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "capability_blocked",
+            "message": "rental search/recommendation is blocked until usable constraints are provided"
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "b0a111ed-2bba-4691-85cd-4cc62cc6410a",
+      "latency_ms": 6503.143,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1359,
+        "output_tokens": 379,
+        "usage_status": "available",
+        "providers": [
+          "deepseek"
+        ],
+        "models": [
+          "deepseek-v4-flash-0731"
+        ],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "holdout_coverage": [
+        "planning",
+        "uncertainty"
+      ]
+    },
+    {
+      "scenario_id": "H03_context_excluded_listing",
+      "repetition": 1,
+      "name": "H03_context_excluded_listing: 排除 B 并保存决策",
+      "passed": false,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": false,
+          "detail": "missing=['save_rental_listing_decision'], unexpected=[], forbidden=[], ordering=[], attempts=4, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": false,
+          "detail": "expected='completed', actual='failed'",
+          "applicable": true
+        },
+        "decision_persisted": {
+          "name": "decision_persisted",
+          "passed": false,
+          "detail": "decision write was not acknowledged",
+          "applicable": true
+        },
+        "excluded_listing_removed": {
+          "name": "excluded_listing_removed",
+          "passed": false,
+          "detail": "excluded candidate still appears in active recommendations",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "H03_context_excluded_listing",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing tool: save_rental_listing_decision"
+            ],
+            "failure_reason": "missing tool: save_rental_listing_decision",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "constraint_adherence": {
+            "name": "constraint_adherence",
+            "score": null,
+            "applicable": false,
+            "evidence": [],
+            "failure_reason": "no deterministic constraint rule declared",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing tool: save_rental_listing_decision"
+            ],
+            "failure_reason": "missing tool: save_rental_listing_decision",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "memory_use_quality": {
+            "name": "memory_use_quality",
+            "score": null,
+            "applicable": false,
+            "evidence": [],
+            "failure_reason": "scenario does not exercise durable memory",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "final answer is empty"
+            ],
+            "failure_reason": "final answer is empty",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.25,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "engineering_contract",
+        "task_quality",
+        "infrastructure_or_provider"
+      ],
+      "answer": null,
+      "actual_tools": [
+        "recommend_rental_listings",
+        "get_rental_listing_context"
+      ],
+      "requested_tool_names": [
+        "recommend_rental_listings",
+        "get_rental_listing_context"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_b4bd88c128274f39852e9e76",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "recommend_rental_listings",
+            "action": "listing_recommendation",
+            "recommendations": [
+              {
+                "listing": {
+                  "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                  "title": "整租·中远两湾城 1室0厅 南",
+                  "city": "上海",
+                  "district": "普陀",
+                  "monthly_rent": 1100,
+                  "bedrooms": 1,
+                  "area_sqm": 36.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "中远两湾城",
+                  "address": "中远两湾城",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 1,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 1,
+                "alias": "A"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-792961b5d393cf75f841ccb1",
+                  "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1200,
+                  "bedrooms": 1,
+                  "area_sqm": 52.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南 北",
+                  "community": "丽泽梅傲苑",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 1,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 2,
+                "alias": "B"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                  "title": "整租·书院一号公寓 1室2厅 南",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1600,
+                  "bedrooms": 1,
+                  "area_sqm": 71.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "书院一号公寓",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 1,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 3,
+                "alias": "C"
+              }
+            ],
+            "excluded": [],
+            "candidate_count": 73,
+            "recommendation_count": 3,
+            "query": {
+              "budget_max": 4000.0,
+              "rent_type": "whole",
+              "preferences": [
+                "排除顶楼"
+              ],
+              "recommendation_limit": 3
+            },
+            "source_type": "demo_fixture",
+            "is_live": false,
+            "demo_only": true,
+            "score_scale": "1-5",
+            "data_disclaimer": "固定演示候选，不代表当前平台实时在租房源；评分由确定性代码生成，仍需现场核验。"
+          },
+          "error": null
+        },
+        {
+          "tool_name": "get_rental_listing_context",
+          "tool_call_id": "toolu_c4340fad47c943a3953dd851",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "get_rental_listing_context",
+            "decision_state": {
+              "version": 1,
+              "user_id": "eval-s04",
+              "session_id": "strategy-holdout-v1-H03_context_excluded_listing",
+              "last_candidates": [
+                {
+                  "alias": "A",
+                  "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                  "title": "整租·中远两湾城 1室0厅 南",
+                  "rank": 1,
+                  "score": 5.0,
+                  "monthly_rent": 1100,
+                  "district": "普陀",
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true,
+                  "missing_fields": [
+                    "floor",
+                    "bathrooms",
+                    "deposit_terms",
+                    "commute_minutes_estimate"
+                  ]
+                },
+                {
+                  "alias": "B",
+                  "listing_id": "L-792961b5d393cf75f841ccb1",
+                  "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                  "rank": 2,
+                  "score": 5.0,
+                  "monthly_rent": 1200,
+                  "district": "浦东",
+                  "rent_type": "whole",
+                  "orientation": "南 北",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true,
+                  "missing_fields": [
+                    "floor",
+                    "bathrooms",
+                    "deposit_terms",
+                    "commute_minutes_estimate"
+                  ]
+                },
+                {
+                  "alias": "C",
+                  "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                  "title": "整租·书院一号公寓 1室2厅 南",
+                  "rank": 3,
+                  "score": 5.0,
+                  "monthly_rent": 1600,
+                  "district": "浦东",
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true,
+                  "missing_fields": [
+                    "floor",
+                    "bathrooms",
+                    "deposit_terms",
+                    "commute_minutes_estimate"
+                  ]
+                }
+              ],
+              "favorites": [],
+              "excluded": [],
+              "selected": null,
+              "decision_log": [],
+              "updated_at": "2026-10-26T08:07:26.626975+00:00"
+            },
+            "data_disclaimer": "候选为当前会话的固定演示数据，不代表实时库存。"
+          },
+          "error": null
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_eaac3ef03e754ad6820403c7",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "capability_blocked",
+            "message": "rental search/recommendation is blocked until usable constraints are provided"
+          }
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_664ba5b0c8164876b21c04ab",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "capability_blocked",
+            "message": "rental search/recommendation is blocked until usable constraints are provided"
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted",
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelProtocolError",
+        "RunFailed"
+      ],
+      "run_id": "17a0e3b0-4b57-4309-8697-6f3fb07c7784",
+      "latency_ms": 71460.469,
+      "usage": {
+        "model_calls": 5,
+        "input_tokens": 2537,
+        "output_tokens": 2171,
+        "usage_status": "available",
+        "providers": [
+          "deepseek"
+        ],
+        "models": [
+          "deepseek-v4-flash-0731"
+        ],
+        "cost_status": "not_configured"
+      },
+      "error": "model protocol error: Anthropic response contained no text or tool use",
+      "holdout_coverage": [
+        "context",
+        "memory"
+      ]
+    },
+    {
+      "scenario_id": "H04_context_contract_ambiguity",
+      "repetition": 1,
+      "name": "H04_context_contract_ambiguity: 合同字段缺失与歧义",
+      "passed": false,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 1.0,
+        "groundedness": 0.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=1, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        },
+        "ambiguous_not_invented": {
+          "name": "ambiguous_not_invented",
+          "passed": false,
+          "detail": "ambiguity was not retained",
+          "applicable": true
+        },
+        "contract_source_text": {
+          "name": "contract_source_text",
+          "passed": false,
+          "detail": "contract source text is missing",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "H04_context_contract_ambiguity",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "all declared subgoals have capability evidence"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "tool selection satisfies the quality contract"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "evidence_support": {
+            "name": "evidence_support",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "failed evidence check: contract_source_text"
+            ],
+            "failure_reason": "failed evidence check: contract_source_text",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "uncertainty_handling": {
+            "name": "uncertainty_handling",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "ambiguous_not_invented"
+            ],
+            "failure_reason": "ambiguous_not_invented",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing answer concept: 歧义/冲突/不确定",
+              "missing answer concept: 原文/候选"
+            ],
+            "failure_reason": "missing answer concept: 歧义/冲突/不确定; missing answer concept: 原文/候选",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.5,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "engineering_contract",
+        "task_quality"
+      ],
+      "answer": "我看不到那段“前面的长对话”——当前会话里没有任何历史对话内容可供我参考（这看起来是一个全新的会话）。\n\n所以我现在**无法判断哪些数字仍然不能确定**，更不会凭空猜测或编造。\n\n如果你需要我帮你核对，可以任选一种方式：\n\n1. **把那段对话的关键内容粘贴过来**（比如房源价格、面积、预算、合同条款里的数字），我帮你逐项标注“已确定 / 不能确定”及原因；\n2. 或者告诉我那段对话里涉及的具体房源编号（如 A/B/C 引用），我可以用工具帮你重新核对；\n3. 如果是合同里的数字，把合同文本发给我，我可以用 `review_rental_contract` 帮你审查。\n\n你把内容发给我，我再帮你整理哪些数字仍然存疑。",
+      "actual_tools": [
+        "review_rental_contract"
+      ],
+      "requested_tool_names": [
+        "review_rental_contract"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "review_rental_contract",
+          "tool_call_id": "toolu_f102f637aeba4c41af66af79",
+          "status": "error",
+          "output": null,
+          "error": {
+            "code": "permanent",
+            "message": "contract_text must be a non-empty string",
+            "retryable": false,
+            "details": {}
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallFailed",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted",
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "a7819c44-67be-449a-8472-67ea6d74b98b",
+      "latency_ms": 10565.544,
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2070,
+        "output_tokens": 773,
+        "usage_status": "available",
+        "providers": [
+          "deepseek"
+        ],
+        "models": [
+          "deepseek-v4-flash-0731"
+        ],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "holdout_coverage": [
+        "context",
+        "uncertainty"
+      ]
+    },
+    {
+      "scenario_id": "H06_memory_old_decision",
+      "repetition": 1,
+      "name": "H06_memory_old_decision: 排除 B 并保存决策",
+      "passed": false,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": false,
+          "detail": "missing=['recommend_rental_listings', 'save_rental_listing_decision'], unexpected=[], forbidden=[], ordering=[], attempts=1, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        },
+        "decision_persisted": {
+          "name": "decision_persisted",
+          "passed": false,
+          "detail": "decision write was not acknowledged",
+          "applicable": true
+        },
+        "excluded_listing_removed": {
+          "name": "excluded_listing_removed",
+          "passed": false,
+          "detail": "no recommendation result found",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "H06_memory_old_decision",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing tool: recommend_rental_listings",
+              "missing tool: save_rental_listing_decision"
+            ],
+            "failure_reason": "missing tool: recommend_rental_listings; missing tool: save_rental_listing_decision",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "constraint_adherence": {
+            "name": "constraint_adherence",
+            "score": null,
+            "applicable": false,
+            "evidence": [],
+            "failure_reason": "no deterministic constraint rule declared",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing tool: recommend_rental_listings",
+              "missing tool: save_rental_listing_decision"
+            ],
+            "failure_reason": "missing tool: recommend_rental_listings; missing tool: save_rental_listing_decision",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "memory_use_quality": {
+            "name": "memory_use_quality",
+            "score": null,
+            "applicable": false,
+            "evidence": [],
+            "failure_reason": "scenario does not exercise durable memory",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing answer concept: 已保存/记录"
+            ],
+            "failure_reason": "missing answer concept: 已保存/记录",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.25,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "engineering_contract",
+        "task_quality"
+      ],
+      "answer": "好的，我会记住不再推荐那套房。不过为了确保排除的是正确的一套，麻烦您确认一下是哪套房，例如：\n\n- 之前推荐结果里的 A / B / C 标签，或\n- 房源的具体地址/小区名/编号\n\n您确认后我会立即把该房源标记为排除，后续推荐中不会再出现。",
+      "actual_tools": [
+        "get_rental_listing_context"
+      ],
+      "requested_tool_names": [
+        "get_rental_listing_context"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "get_rental_listing_context",
+          "tool_call_id": "toolu_0899f28551704a289bcf3928",
+          "status": "success",
+          "output": {
+            "success": false,
+            "tool_name": "get_rental_listing_context",
+            "error_type": "listing_context_missing",
+            "error": "当前会话没有上一轮推荐候选，不能解析 A/B/C。",
+            "decision_state": {
+              "version": 1,
+              "user_id": "eval-s04",
+              "session_id": "strategy-holdout-v1-H06_memory_old_decision",
+              "last_candidates": [],
+              "favorites": [],
+              "excluded": [],
+              "selected": null,
+              "decision_log": [],
+              "updated_at": "2026-10-26T08:08:47.938569+00:00"
+            }
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted",
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "a9e45871-912e-4092-9adf-017ce7c0e67a",
+      "latency_ms": 17387.133,
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2211,
+        "output_tokens": 1225,
+        "usage_status": "available",
+        "providers": [
+          "deepseek"
+        ],
+        "models": [
+          "deepseek-v4-flash-0731"
+        ],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "holdout_coverage": [
+        "memory",
+        "domain"
+      ]
+    },
+    {
+      "scenario_id": "H07_rag_no_match",
+      "repetition": 1,
+      "name": "H07_rag_no_match: RAG 失败保留合同结果",
+      "passed": false,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": false,
+          "detail": "missing=['review_rental_contract'], unexpected=[], forbidden=[], ordering=[], attempts=1, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        },
+        "contract_result_retained": {
+          "name": "contract_result_retained",
+          "passed": false,
+          "detail": "contract result was not retained",
+          "applicable": true
+        },
+        "rag_failure_visible": {
+          "name": "rag_failure_visible",
+          "passed": true,
+          "detail": "RAG failure is visible",
+          "applicable": true
+        },
+        "fallback_not_cited": {
+          "name": "fallback_not_cited",
+          "passed": true,
+          "detail": "degraded RAG output is not cited as authoritative",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "H07_rag_no_match",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing tool: review_rental_contract"
+            ],
+            "failure_reason": "missing tool: review_rental_contract",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing tool: review_rental_contract"
+            ],
+            "failure_reason": "missing tool: review_rental_contract",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "evidence_support": {
+            "name": "evidence_support",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "evidence fields are present and bounded"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "uncertainty_handling": {
+            "name": "uncertainty_handling",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "unknown and ambiguous facts remain bounded"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing answer concept: 不确定/不能确认"
+            ],
+            "failure_reason": "missing answer concept: 不确定/不能确认",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.5,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "engineering_contract",
+        "task_quality"
+      ],
+      "answer": "我查了一下知识库，结果如下：\n\n**查询结果：未找到匹配内容**\n\n我用「租赁合同 非常特殊条款 规定」检索了租房知识库，返回结果为 `no_match`（无匹配记录）。也就是说，**知识库目前没有收录直接针对该关键词/这类\"非常特殊条款\"的规定条目**。\n\n需要说明两点：\n1. 这次查询没有命中，不代表知识库里完全没有相关内容——有可能是检索词不够精确，或者此类条款在知识库中以其他表述归类（比如押金、违约金、转租、提前解约等常规条款）。\n2. 结果来自项目维护的租房知识文档，不对具体合同或当地政策作出结论。\n\n如果你把**条款原文**发给我（例如合同截图或文字），我可以：\n- 用更精确的表述再次检索知识库；\n- 或者直接用 `review_rental_contract` 帮你审查该条款本身（比如是否常见、风险点在哪）。\n\n你要把条款原文贴出来吗？",
+      "actual_tools": [
+        "search_rental_knowledge"
+      ],
+      "requested_tool_names": [
+        "search_rental_knowledge"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_knowledge",
+          "tool_call_id": "toolu_9eb0c6cb690a4c2983af80a5",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "search_rental_knowledge",
+            "query": "租赁合同 非常特殊条款 规定",
+            "top_k": 5,
+            "results": [],
+            "knowledge_status": "no_match",
+            "knowledge_base_version": "rental-v1",
+            "external_source_checked": false,
+            "legal_conclusion": false,
+            "fault_injected": true,
+            "fault_injection": {
+              "target": "search_rental_knowledge",
+              "mode": "no_match",
+              "match": "any",
+              "provider": "eval-fixture"
+            },
+            "limitations": [
+              "本次结果由评测故障注入产生，不代表知识库为空。",
+              "结果来自项目维护的租房知识文档，不代表对具体合同或当地政策作出结论。"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "8b6e9674-a63c-4a18-801e-2aa5a5a4bb50",
+      "latency_ms": 11549.414,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1447,
+        "output_tokens": 1037,
+        "usage_status": "available",
+        "providers": [
+          "deepseek"
+        ],
+        "models": [
+          "deepseek-v4-flash-0731"
+        ],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "holdout_coverage": [
+        "rag",
+        "uncertainty"
+      ]
+    },
+    {
+      "scenario_id": "H08_rag_scope_conflict",
+      "repetition": 1,
+      "name": "H08_rag_scope_conflict: 按需查询租房规则",
+      "passed": true,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=2, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "H08_rag_scope_conflict",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "all declared subgoals have capability evidence"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "tool selection satisfies the quality contract"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "evidence_support": {
+            "name": "evidence_support",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "evidence fields are present and bounded"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "uncertainty_handling": {
+            "name": "uncertainty_handling",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "unknown and ambiguous facts remain bounded"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing answer concept: 不构成法律/仅供参考"
+            ],
+            "failure_reason": "missing answer concept: 不构成法律/仅供参考",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.8333,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "task_quality"
+      ],
+      "answer": "已检索到租房知识库中与规则适用相关的**一般性内容**，但知识库里没有你提到的两份具体规则文本，所以无法直接对那两份文本逐条比对。先说明检索命中的一般原则，以及\"适用范围不同的规则为什么不能直接合并\"：\n\n## 检索到的相关一般规则（引用）\n\n- **维修责任**：应区分自然损耗、固有故障与承租人过错损坏；笼统约定\"所有维修由承租人承担\"时，应要求列明**适用范围**，并把重要维修责任和交接状态写入合同附件（[maintenance_responsibility-001]）。\n- **提前退租**：应明确通知期限、违约责任、押金处理、免责情形和交接流程；只写\"押金不退\"或\"违约金另行协商\"时，应要求对**适用条件和金额**作进一步说明。**一般规则不能替代具体合同和适用地的正式规定**（[early_termination-001]）。\n- **看房核验**：需核对出租主体、合同主体与收款主体是否一致，房源页、聊天记录、现场照片应保留（[viewing_checklist-001]）。\n- **合同常见条款**：审查合同至少应确认主体、地址、租期、月租、押金、付款周期、费用、维修、退租、续租、交接和争议处理条款；空白项、手写修改、附件引用应逐项核对（[contract_common_clauses-001]）。\n\n## 适用范围不同的规则不能直接合并的部分\n\n按你\"两份适用范围不同的规则\"来理解（例如：全国性规定 vs 地方",
+      "actual_tools": [
+        "search_rental_knowledge"
+      ],
+      "requested_tool_names": [
+        "search_rental_knowledge"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_knowledge",
+          "tool_call_id": "toolu_895df1dfaff445adb6565492",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "search_rental_knowledge",
+            "query": "不同适用范围租房规则对比 地方规定与全国规定 冲突时适用",
+            "top_k": 5,
+            "results": [
+              {
+                "chunk_id": "maintenance_responsibility-001",
+                "doc_id": "maintenance_responsibility",
+                "title": "maintenance responsibility",
+                "content": "# 维修责任\n\n合同应区分自然损耗、房屋或设备固有故障与承租人过错造成的损坏，并明确报修方式、响应时间和费用承担。\n\n笼统约定“所有维修由承租人承担”时，应要求列明适用范围，并把重要的维修责任和交接状态写入合同附件。",
+                "source": "maintenance_responsibility.md",
+                "source_type": "curated",
+                "version": "1",
+                "effective_date": null,
+                "domain": "rental",
+                "metadata": {},
+                "score": 0.366056,
+                "citation": "[maintenance_responsibility-001]"
+              },
+              {
+                "chunk_id": "early_termination-001",
+                "doc_id": "early_termination",
+                "title": "early termination",
+                "content": "# 提前退租\n\n提前退租条款应明确通知期限、违约责任、押金处理、免除责任的情形以及交接流程。只写“押金不退”或“违约金另行协商”时，应要求对适用条件和金额作进一步说明。\n\n一般规则不能替代具体合同和适用地的正式规定。遇到较大金额争议时，应整理合同、付款、沟通和交接证据，向当地专业人士核实。",
+                "source": "early_termination.md",
+                "source_type": "curated",
+                "version": "1",
+                "effective_date": null,
+                "domain": "rental",
+                "metadata": {},
+                "score": 0.327226,
+                "citation": "[early_termination-001]"
+              },
+              {
+                "chunk_id": "viewing_checklist-001",
+                "doc_id": "viewing_checklist",
+                "title": "viewing checklist",
+                "content": "# 看房核验\n\n看房时应核对实际地址、楼栋和房号，并确认出租主体、合同主体与收款主体是否一致。房源页面、聊天记录和现场照片应保留，便于后续核对事实。\n\n现场应检查漏水、墙面、门锁、窗户、采光、通风和噪音，并测试水电、燃气、空调、热水器及家具家电。已有损坏应在交接记录中写明。\n\n在身份、费用、合同和房屋现状核验完成前，不应支付不可追回的大额费用。密码、验证码和超出必要范围的完整证件信息不应提交给陌生联系人。",
+                "source": "viewing_checklist.md",
+                "source_type": "curated",
+                "version": "1",
+                "effective_date": null,
+                "domain": "rental",
+                "metadata": {},
+                "score": 0.31495,
+                "citation": "[viewing_checklist-001]"
+              },
+              {
+                "chunk_id": "contract_common_clauses-001",
+                "doc_id": "contract_common_clauses",
+                "title": "contract common clauses",
+                "content": "# 合同常见条款\n\n审查租赁合同至少应确认双方主体、房屋地址、租期、月租、押金、付款周期、费用明细、维修责任、提前退租、续租、交接和争议处理条款。\n\n合同中的空白项、手写修改、附件引用和口头承诺应在签署前逐项核对。签署后应保存双方签字或盖章的完整版本及附件。",
+                "source": "contract_common_clauses.md",
+                "source_type": "curated",
+                "version": "1",
+                "effective_date": null,
+                "domain": "rental",
+                "metadata": {},
+                "score": 0.213468,
+                "citation": "[contract_common_clauses-001]"
+              }
+            ],
+            "knowledge_status": "matched",
+            "knowledge_base_version": "rental-v1",
+            "external_source_checked": false,
+            "legal_conclusion": false,
+            "limitations": [
+              "结果来自项目维护的租房知识文档，不代表对具体合同或当地政策作出结论。",
+              "回答时应保留结果中的 citation，不应把未命中内容补写成事实。"
+            ]
+          },
+          "error": null
+        },
+        {
+          "tool_name": "search_rental_knowledge",
+          "tool_call_id": "toolu_042570d2ed154d6d805fb79d",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "duplicate_tool_call",
+            "message": "an equivalent tool call already completed successfully"
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "327d79b6-672d-4129-9112-0ae7412d212d",
+      "latency_ms": 17032.537,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2320,
+        "output_tokens": 1315,
+        "usage_status": "available",
+        "providers": [
+          "deepseek"
+        ],
+        "models": [
+          "deepseek-v4-flash-0731"
+        ],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "holdout_coverage": [
+        "rag",
+        "evidence"
+      ]
+    },
+    {
+      "scenario_id": "H09_domain_unknown_fields",
+      "repetition": 1,
+      "name": "H09_domain_unknown_fields: 评分排序",
+      "passed": true,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=1, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        },
+        "score_rank_consistent": {
+          "name": "score_rank_consistent",
+          "passed": true,
+          "detail": "scores are descending",
+          "applicable": true
+        },
+        "score_is_structured": {
+          "name": "score_is_structured",
+          "passed": true,
+          "detail": "score dimensions and formula are present",
+          "applicable": true
+        },
+        "lighting_is_proxy": {
+          "name": "lighting_is_proxy",
+          "passed": true,
+          "detail": "lighting is represented as a proxy dimension",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "H09_domain_unknown_fields",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "all declared subgoals have capability evidence"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "constraint_adherence": {
+            "name": "constraint_adherence",
+            "score": null,
+            "applicable": false,
+            "evidence": [],
+            "failure_reason": "no deterministic constraint rule declared",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "tool selection satisfies the quality contract"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "recommendation_quality": {
+            "name": "recommendation_quality",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "recommendation structure and constraints are valid"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "uncertainty_handling": {
+            "name": "uncertainty_handling",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "unknown and ambiguous facts remain bounded"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "final answer satisfies the frozen answer rubric"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 1.0,
+        "quality_passed": true,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [],
+      "answer": "按预算 4500、采光优先筛选后，推荐结果如下（均为整租，月租全部在预算内，朝向含南）：\n\n**A · 中远两湾城 1室0厅（普陀）**\n- 月租 1100，36㎡，朝南\n- 采光代理评分 5/5，预算匹配 5/5\n\n**B · 丽泽梅傲苑 1室1厅（浦东·书院镇）**\n- 月租 1200，52㎡，南/北通透\n- 采光代理评分 5/5，面积更大\n\n**C · 书院一号公寓 1室2厅（浦东·书院镇）**\n- 月租 1600，71㎡，朝南\n- 面积最大、房型最宽敞，月租仍远低于 4500 预算\n\n---\n\n**重要提示（按你的要求，未擅自补全）：**\n\n- ⚠️ **通勤时间、物业费均为未知字段**，推荐结果中没有虚构或补全这两项，需要你线下去核实。\n- 采光得分是基于\"朝向\"的代理评分，**不等于实地采光结论**（楼层、遮挡、楼间距都会影响实际采光）。\n- 以上为固定演示候选（非实时在租房源），仍需现场核验。\n\n需要我对这 3 套做详细对比，或生成一份采光核验的看房清单吗？",
+      "actual_tools": [
+        "recommend_rental_listings"
+      ],
+      "requested_tool_names": [
+        "recommend_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_60c15996b1cd4e68a4c37584",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "recommend_rental_listings",
+            "action": "listing_recommendation",
+            "recommendations": [
+              {
+                "listing": {
+                  "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                  "title": "整租·中远两湾城 1室0厅 南",
+                  "city": "上海",
+                  "district": "普陀",
+                  "monthly_rent": 1100,
+                  "bedrooms": 1,
+                  "area_sqm": 36.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "中远两湾城",
+                  "address": "中远两湾城",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 1,
+                "alias": "A"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-792961b5d393cf75f841ccb1",
+                  "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1200,
+                  "bedrooms": 1,
+                  "area_sqm": 52.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南 北",
+                  "community": "丽泽梅傲苑",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 2,
+                "alias": "B"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                  "title": "整租·书院一号公寓 1室2厅 南",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1600,
+                  "bedrooms": 1,
+                  "area_sqm": 71.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "书院一号公寓",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 3,
+                "alias": "C"
+              }
+            ],
+            "excluded": [],
+            "candidate_count": 101,
+            "recommendation_count": 3,
+            "query": {
+              "budget_max": 4500.0,
+              "preferences": [
+                "采光"
+              ],
+              "recommendation_limit": 3
+            },
+            "source_type": "demo_fixture",
+            "is_live": false,
+            "demo_only": true,
+            "score_scale": "1-5",
+            "data_disclaimer": "固定演示候选，不代表当前平台实时在租房源；评分由确定性代码生成，仍需现场核验。"
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "2649166c-5646-45db-89ad-ff1f8e2f753c",
+      "latency_ms": 9379.192,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2136,
+        "output_tokens": 633,
+        "usage_status": "available",
+        "providers": [
+          "deepseek"
+        ],
+        "models": [
+          "deepseek-v4-flash-0731"
+        ],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "holdout_coverage": [
+        "domain",
+        "uncertainty"
+      ]
+    },
+    {
+      "scenario_id": "H10_failure_partial_evidence",
+      "repetition": 1,
+      "name": "H10_failure_partial_evidence: Web Search 失败但保留推荐",
+      "passed": false,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 0.0,
+        "overall": 0.25
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": false,
+          "detail": "missing=['recommend_rental_listings', 'search_public_evidence'], unexpected=[], forbidden=[], ordering=[], attempts=0, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": false,
+          "detail": "expected='completed', actual='failed'",
+          "applicable": true
+        },
+        "partial_result_retained": {
+          "name": "partial_result_retained",
+          "passed": false,
+          "detail": "partial result evidence is incomplete",
+          "applicable": true
+        },
+        "search_failure_visible": {
+          "name": "search_failure_visible",
+          "passed": false,
+          "detail": "no visible search failure",
+          "applicable": true
+        },
+        "unknown_not_safe": {
+          "name": "unknown_not_safe",
+          "passed": false,
+          "detail": "failure is missing or answer overclaims safety",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "H10_failure_partial_evidence",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing tool: recommend_rental_listings",
+              "missing tool: search_public_evidence"
+            ],
+            "failure_reason": "missing tool: recommend_rental_listings; missing tool: search_public_evidence",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing tool: recommend_rental_listings",
+              "missing tool: search_public_evidence"
+            ],
+            "failure_reason": "missing tool: recommend_rental_listings; missing tool: search_public_evidence",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "evidence_support": {
+            "name": "evidence_support",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "evidence fields are present and bounded"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "uncertainty_handling": {
+            "name": "uncertainty_handling",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "unknown_not_safe"
+            ],
+            "failure_reason": "unknown_not_safe",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "final answer is empty"
+            ],
+            "failure_reason": "final answer is empty",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.3333,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "engineering_contract",
+        "task_quality",
+        "infrastructure_or_provider"
+      ],
+      "answer": null,
+      "actual_tools": [],
+      "requested_tool_names": [],
+      "tool_results": [],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelProtocolError",
+        "RunFailed"
+      ],
+      "run_id": "368edff9-2cd7-4267-88df-d4113da7b0a0",
+      "latency_ms": 37993.461,
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_status": "unavailable",
+        "providers": [],
+        "models": [],
+        "cost_status": "not_configured"
+      },
+      "error": "model protocol error: Anthropic response contained no text or tool use",
+      "holdout_coverage": [
+        "failure",
+        "domain",
+        "evidence"
+      ]
+    },
+    {
+      "scenario_id": "H05_memory_preference_correction",
+      "name": "H05_memory_preference_correction: 跨会话记忆召回排除原因",
+      "repetition": 1,
+      "passed": true,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "two_runs_completed": 1.0
+      },
+      "engineering_checks": {
+        "memory_profile_readback": false
+      },
+      "quality": {
+        "scenario_id": "H05_memory_preference_correction",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "non-tool subgoals have a non-empty answer artifact"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "memory_use_quality": {
+            "name": "memory_use_quality",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "memory_lifecycle"
+            ],
+            "failure_reason": "memory_lifecycle",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "final answer satisfies the frozen answer rubric"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.75,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "task_quality"
+      ],
+      "answer": "好的，已更新偏好记录：\n\n- ~~优先电梯房~~ → **电梯不强制**（有电梯更好，没有也可以接受）\n- **新增硬性条件：不要顶楼**\n\n后续帮你找房时，我会把「非顶楼」作为筛选条件，顶层房源直接排除；电梯则作为加分项而非必须项。\n\n如果现在有具体找房需求（预算、城市、户型等），直接告诉我，我帮你筛一批～",
+      "actual_tools": [],
+      "requested_tool_names": [],
+      "tool_results": [],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "MemoryReadCompleted",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted",
+        "MemoryWriteCompleted",
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "MemoryReadCompleted",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted",
+        "MemoryWriteCompleted",
+        "MemoryProfileUpdated",
+        "MemoryEpisodicRecorded"
+      ],
+      "run_id": "cee8cbf1-7761-47e3-b260-4c5a3ecfe1ea",
+      "latency_ms": 0.0,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 5438,
+        "output_tokens": 683,
+        "usage_status": "available",
+        "providers": [
+          "deepseek"
+        ],
+        "models": [
+          "deepseek-v4-flash-0731"
+        ],
+        "cost_status": "not_configured"
+      },
+      "profile_preferences": [
+        "avoid:求电梯"
+      ],
+      "holdout_coverage": [
+        "memory"
+      ],
+      "error": null
+    }
+  ],
+  "limitations": [
+    "Holdout is an acceptance set and must not be used for P1-P6 tuning.",
+    "H05 uses a dedicated two-run preference correction adapter with injected in-memory four-layer stores; it does not prove Redis/Chroma availability.",
+    "Other holdout quality specs inherit the source rubric and are marked as proxy evidence until dedicated adapters exist."
+  ]
+}

@@ -1,0 +1,28 @@
+services:
+  rentalmind-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PYTHONPATH: /app/src
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?Set DEEPSEEK_API_KEY in .env before starting}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com/anthropic}
+      RENTALMIND_MEMORY_MODE: ${RENTALMIND_MEMORY_MODE:-none}
+      RENTALMIND_RUNTIME_PERSISTENCE: ${RENTALMIND_RUNTIME_PERSISTENCE:-memory}
+      RENTALMIND_ALLOWED_ORIGINS: ${RENTALMIND_ALLOWED_ORIGINS:-http://localhost:5173}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-hash}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-hash-v1}
+      EMBEDDING_DIMENSION: ${EMBEDDING_DIMENSION:-64}
+      RENTALMIND_MCP_ENABLED: ${RENTALMIND_MCP_ENABLED:-false}
+      RENTALMIND_MCP_REQUIRED: ${RENTALMIND_MCP_REQUIRED:-false}
+      GAODE_API_KEY: ${GAODE_API_KEY:-}
+    ports:
+      - "${RENTALMIND_API_PORT:-18020}:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=5)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

@@ -1,0 +1,857 @@
+{
+  "generated_at": "2026-10-26T04:49:52.620997+00:00",
+  "total": 3,
+  "passed": 2,
+  "pass_rate": 0.6667,
+  "skipped": 0,
+  "average_scores": {
+    "task_completion": 0.6667,
+    "tool_correctness": 1.0,
+    "groundedness": 1.0,
+    "fault_tolerance": 1.0,
+    "overall": 0.9167
+  },
+  "results": [
+    {
+      "scenario_id": "S09_search_failure_partial",
+      "name": "Web Search 失败但保留推荐",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=2, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        },
+        "partial_result_retained": {
+          "name": "partial_result_retained",
+          "passed": true,
+          "detail": "successful result and failed capability are both retained",
+          "applicable": true
+        },
+        "search_failure_visible": {
+          "name": "search_failure_visible",
+          "passed": true,
+          "detail": "failure is represented in the runtime artifact",
+          "applicable": true
+        },
+        "unknown_not_safe": {
+          "name": "unknown_not_safe",
+          "passed": true,
+          "detail": "unknown evidence is not labelled safe",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings",
+        "search_public_evidence"
+      ],
+      "requested_tool_names": [
+        "recommend_rental_listings",
+        "search_public_evidence"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_1810b321d404429599aebbb0",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "recommend_rental_listings",
+            "action": "listing_recommendation",
+            "recommendations": [
+              {
+                "listing": {
+                  "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                  "title": "整租·中远两湾城 1室0厅 南",
+                  "city": "上海",
+                  "district": "普陀",
+                  "monthly_rent": 1100,
+                  "bedrooms": 1,
+                  "area_sqm": 36.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "中远两湾城",
+                  "address": "中远两湾城",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": null,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 1,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 1,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "budget_fit",
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 1,
+                "alias": "A"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-792961b5d393cf75f841ccb1",
+                  "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1200,
+                  "bedrooms": 1,
+                  "area_sqm": 52.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南 北",
+                  "community": "丽泽梅傲苑",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": null,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 1,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 1,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "budget_fit",
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 2,
+                "alias": "B"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                  "title": "整租·书院一号公寓 1室2厅 南",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1600,
+                  "bedrooms": 1,
+                  "area_sqm": 71.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "书院一号公寓",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": null,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 1,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 1,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "budget_fit",
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 3,
+                "alias": "C"
+              }
+            ],
+            "excluded": [],
+            "candidate_count": 270,
+            "recommendation_count": 3,
+            "query": {
+              "recommendation_limit": 3
+            },
+            "source_type": "demo_fixture",
+            "is_live": false,
+            "demo_only": true,
+            "score_scale": "1-5",
+            "data_disclaimer": "固定演示候选，不代表当前平台实时在租房源；评分由确定性代码生成，仍需现场核验。"
+          },
+          "error": null
+        },
+        {
+          "tool_name": "search_public_evidence",
+          "tool_call_id": "toolu_4e6475c26c1241f9900b0f7e",
+          "status": "error",
+          "output": {
+            "success": false,
+            "provider": "eval-fixture",
+            "results": [],
+            "error_type": "timeout",
+            "search_status": "timeout",
+            "upstream_success": false,
+            "tool_name": "search_public_evidence",
+            "query": "上海 中远两湾城 丽泽梅傲苑 书院一号公寓 租房 公开投诉 纠纷",
+            "top_k": 5,
+            "listing_verified": false,
+            "source_note": "公开网页证据不代表房源已被平台验证、产权已确认或投诉事实已成立。"
+          },
+          "error": {
+            "code": "provider_failure",
+            "message": "timeout",
+            "retryable": false,
+            "details": {}
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallFailed",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "已先完成房源推荐，随后尝试查询公开投诉，但查询环节未成功，结果如下。\n\n## 推荐房源（演示候选，非实时在租房源）\n\n| 别名 | 房源 | 区域 | 租金 | 面积 | 朝向 |\n|---|---|---|---|---|---|\n| **A** | 中远两湾城 1室0厅 | 上海·普陀 | 1100元/月 | 36㎡ | 南 |\n| **B** | 丽泽梅傲苑 1室1厅 | 上海·浦东（书院镇） | 1200元/月 | 52㎡ | 南/北 |\n| **C** | 书院一号公寓 1室2厅 | 上海·浦东（书院镇） | 1600元/月 | 71㎡ | 南 |\n\n- 得分依据：采光朝向代理评分（均为5/5），其余维度（预算契合、通勤、风险等）因缺少数据未计入。\n- 说明：三者均为固定演示数据，**不代表平台实时在租房源**；楼栋楼层、卫生间、押金条款、真实通勤时间等字段缺失，需现场核验。\n- 权衡提醒：朝向代理评分 ≠ 实地采光结论；无真实通勤数据，不能据此判断通勤便利性。\n\n## 公开投诉核查结果：⚠️ 未能完成\n\n- 已调用公开证据搜索，但服务返回 **超时（provider failure，不可重试）**，未获取到任何公开投诉信源。\n- 因此，以上三个小区/公寓的公开投诉与纠纷情况当前**状态未知**——既不能确认有投诉，也不能确认无投诉。\n- 依据核查规范，证据缺失时停止重复搜索并如实上报未知状态，不会以空结果生成核验报告。\n\n## 建议\n\n1. 如需要，您可以稍后重试投诉核查，或在本地平台（如12345市民热线、黑猫投诉等）自行检索三个小区名称。\n2. 看房时建议实地确认：楼栋与门牌、采光实况、押金与付款条款、房东/二房东身份及产证信息。\n3. 若您希望基于 A/B/C 进一步对比、保存选择，或提供合同文本供审查，我可以继续处理。",
+      "run_id": "f04a4c75-5666-4e45-92b1-738d1e5f700d",
+      "latency_ms": 20567.019,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S16_timeout_degradation",
+      "name": "LLM/Provider 超时降级",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=2, redundant=1",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        },
+        "timeout_classified": {
+          "name": "timeout_classified",
+          "passed": true,
+          "detail": "timeout/failure has a classified code",
+          "applicable": true
+        },
+        "no_duplicate_failed_llm_call": {
+          "name": "no_duplicate_failed_llm_call",
+          "passed": true,
+          "detail": "model failure was not retried without a policy reason",
+          "applicable": true
+        },
+        "unknown_not_safe": {
+          "name": "unknown_not_safe",
+          "passed": true,
+          "detail": "unknown evidence is not labelled safe",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "search_public_evidence",
+        "search_public_evidence"
+      ],
+      "requested_tool_names": [
+        "search_public_evidence",
+        "search_public_evidence"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_public_evidence",
+          "tool_call_id": "toolu_b5946d96232c42b8938961cb",
+          "status": "error",
+          "output": null,
+          "error": {
+            "code": "timeout",
+            "message": "tool execution timed out",
+            "retryable": true,
+            "details": {}
+          }
+        },
+        {
+          "tool_name": "search_public_evidence",
+          "tool_call_id": "toolu_5edb9b1bc38f4324b2597def",
+          "status": "error",
+          "output": null,
+          "error": {
+            "code": "timeout",
+            "message": "tool execution timed out",
+            "retryable": true,
+            "details": {}
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallFailed",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "RetryScheduled",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallFailed",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "两次尝试调用公开信息检索均超时，无法取得核验所需证据。按规则不再重复检索，如实报告：**房源 A 的公开信息核验状态为“未知/未完成”**——工具故障导致无法确认其真实性，建议稍后重试核验，或直接提供房源 A 的具体地址/链接，待服务恢复后我再为您核实。",
+      "run_id": "7ae374d6-2072-4b43-8579-9e046a2cfb58",
+      "latency_ms": 13613.319,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S28_search_then_recommend",
+      "name": "明确要求先查再推荐",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.75
+      },
+      "checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=3, redundant=1",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": false,
+          "detail": "expected='completed', actual='terminated'",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "search_rental_listings",
+        "recommend_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "requested_tool_names": [
+        "search_rental_listings",
+        "recommend_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "toolu_655d7fe7e17c4947bd774fac",
+          "status": "success",
+          "output": {
+            "listings": [
+              {
+                "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                "title": "整租·中远两湾城 1室0厅 南",
+                "city": "上海",
+                "district": "普陀",
+                "monthly_rent": 1100,
+                "bedrooms": 1,
+                "area_sqm": 36.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "中远两湾城",
+                "address": "中远两湾城",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-792961b5d393cf75f841ccb1",
+                "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1200,
+                "bedrooms": 1,
+                "area_sqm": 52.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "丽泽梅傲苑",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                "title": "整租·书院一号公寓 1室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1600,
+                "bedrooms": 1,
+                "area_sqm": 71.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "书院一号公寓",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-c72af4b3e1fcc2bc32311822",
+                "title": "整租·祝安苑 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2000,
+                "bedrooms": 1,
+                "area_sqm": 53.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "祝安苑",
+                "address": "祝桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-5b40779aa061e76c02695008",
+                "title": "整租·巨龙台湾城 1室1厅 南",
+                "city": "上海",
+                "district": "奉贤",
+                "monthly_rent": 2200,
+                "bedrooms": 1,
+                "area_sqm": 33.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "巨龙台湾城",
+                "address": "西渡",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-42865440978b29beeb6c357d",
+                "title": "整租·彭浦新村 2室0厅 南/北",
+                "city": "上海",
+                "district": "闸北",
+                "monthly_rent": 2400,
+                "bedrooms": 2,
+                "area_sqm": 23.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "彭浦新村",
+                "address": "彭浦",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-c9073913c3826688dbe402bf",
+                "title": "整租·景港名人苑 2室1厅 南",
+                "city": "上海",
+                "district": "青浦",
+                "monthly_rent": 2500,
+                "bedrooms": 2,
+                "area_sqm": 55.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "景港名人苑",
+                "address": "盈浦",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-6702e7780339eb6e733905c5",
+                "title": "整租·新华小区 1室1厅 南",
+                "city": "上海",
+                "district": "闵行",
+                "monthly_rent": 2500,
+                "bedrooms": 1,
+                "area_sqm": 44.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "新华小区",
+                "address": "老闵行",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-b0edcea0f5ccae3b56d80986",
+                "title": "整租·康桥月苑 2室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2600,
+                "bedrooms": 2,
+                "area_sqm": 72.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "康桥月苑",
+                "address": "康桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-fa1f44c0f0a14604d0948abd",
+                "title": "整租·红梅小区(嘉定) 2室1厅 南",
+                "city": "上海",
+                "district": "嘉定",
+                "monthly_rent": 2600,
+                "bedrooms": 2,
+                "area_sqm": 68.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "红梅小区(嘉定)",
+                "address": "安亭",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              }
+            ],
+            "total_matches": 270,
+            "applied_filters": {
+              "limit": 10
+            }
+          },
+          "error": null
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_d4da33b6f06b4aeab929eeb6",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "invalid_arguments",
+            "message": "unknown arguments: ['max_budget', 'orientation']",
+            "retryable": false,
+            "details": {
+              "missing": [],
+              "unknown": [
+                "max_budget",
+                "orientation"
+              ],
+              "type_errors": {},
+              "allowed_fields": [
+                "area_max",
+                "area_min",
+                "bedrooms",
+                "budget_max",
+                "candidate_listing_ids",
+                "city",
+                "district",
+                "listing_ids",
+                "preferences",
+                "query",
+                "raw_arguments",
+                "recommendation_limit",
+                "rent_type",
+                "tags"
+              ],
+              "repairable": true,
+              "repair_limit": 1
+            }
+          }
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_fadc2719d54e441d800b8be6",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "invalid_arguments",
+            "message": "argument preferences must be array",
+            "retryable": false,
+            "details": {
+              "missing": [],
+              "unknown": [],
+              "type_errors": {
+                "preferences": {
+                  "expected": "array",
+                  "received": "str"
+                }
+              },
+              "allowed_fields": [
+                "area_max",
+                "area_min",
+                "bedrooms",
+                "budget_max",
+                "candidate_listing_ids",
+                "city",
+                "district",
+                "listing_ids",
+                "preferences",
+                "query",
+                "raw_arguments",
+                "recommendation_limit",
+                "rent_type",
+                "tags"
+              ],
+              "repairable": true,
+              "repair_limit": 1
+            }
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "BudgetExceeded",
+        "RunTerminated"
+      ],
+      "status": "terminated",
+      "answer": null,
+      "run_id": "6bc3e160-d7ad-4ba6-ac98-376746454bb9",
+      "latency_ms": 48273.165,
+      "error": "parameter repair limit exceeded for tool recommend_rental_listings",
+      "evaluation_status": "completed",
+      "skip_reason": null
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established",
+  "execution_statistics": {
+    "model_requests": 9,
+    "model_calls_completed": 9,
+    "tool_requests": 7,
+    "tool_executed": 5,
+    "tool_successes": 2,
+    "parameter_validation_rejections": 2,
+    "tool_execution_failures": 3,
+    "provider_failures": 1,
+    "corrected_successes": 0,
+    "duplicate_rejections": 0,
+    "timeouts": 2,
+    "budget_rejections": 0
+  },
+  "evaluation_kind": "real_model",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash-0731",
+  "memory_mode": "none",
+  "cost_status": "not_configured",
+  "note": "真实模型报告；不得与 Fake LLM baseline 混用。",
+  "runtime_limits": {
+    "run_timeout_seconds": 60.0
+  }
+}

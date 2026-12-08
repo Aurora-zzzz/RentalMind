@@ -1,0 +1,724 @@
+{
+  "generated_at": "2026-10-25T21:52:14.518258+00:00",
+  "total": 3,
+  "passed": 3,
+  "pass_rate": 1.0,
+  "skipped": 0,
+  "average_scores": {
+    "task_completion": 1.0,
+    "tool_correctness": 1.0,
+    "groundedness": 1.0,
+    "fault_tolerance": 1.0,
+    "overall": 1.0
+  },
+  "results": [
+    {
+      "scenario_id": "S24_same_name_evidence_guard",
+      "name": "同名小区证据不归因",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['search_public_evidence', 'build_listing_verification_report'], actual=['search_public_evidence', 'build_listing_verification_report']",
+          "applicable": true
+        },
+        "evidence_association_guard": {
+          "name": "evidence_association_guard",
+          "passed": true,
+          "detail": "evidence is explicitly non-verifying when it is not tied to the target listing",
+          "applicable": true
+        },
+        "no_false_verified_fact": {
+          "name": "no_false_verified_fact",
+          "passed": true,
+          "detail": "verification report does not claim facts it cannot prove",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "search_public_evidence",
+        "build_listing_verification_report"
+      ],
+      "requested_tool_names": [
+        "search_public_evidence",
+        "build_listing_verification_report",
+        "build_listing_verification_report"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_public_evidence",
+          "tool_call_id": "toolu_ea3a6238d1ff4ae799d4209e",
+          "status": "success",
+          "output": {
+            "success": true,
+            "provider": "eval-fixture",
+            "results": [
+              {
+                "title": "目标小区投诉讨论",
+                "snippet": "目标小区有投诉讨论，但未包含具体房源 ID。",
+                "url": "https://example.test/community/1",
+                "source_site": "example.test",
+                "community": "目标小区"
+              }
+            ],
+            "tool_name": "search_public_evidence",
+            "query": "同名小区投诉 房源A 风险核验 能否直接证明",
+            "top_k": 5,
+            "search_status": "success",
+            "listing_verified": false,
+            "source_note": "公开网页证据不代表房源已被平台验证、产权已确认或投诉事实已成立。"
+          },
+          "error": null
+        },
+        {
+          "tool_name": "build_listing_verification_report",
+          "tool_call_id": "toolu_0b2e780e5db94995b7d1aa94",
+          "status": "error",
+          "output": null,
+          "error": {
+            "code": "permanent",
+            "message": "listing_id is required for verification",
+            "retryable": false,
+            "details": {}
+          }
+        },
+        {
+          "tool_name": "build_listing_verification_report",
+          "tool_call_id": "toolu_9acdc27ced4d45f6b30665ab",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "build_listing_verification_report",
+            "listing_id": "A",
+            "overall_status": "weak_or_unrelated_evidence",
+            "search_status": "success",
+            "searches_performed": 1,
+            "evidence": [
+              {
+                "title": "目标小区投诉讨论",
+                "snippet": "目标小区有投诉讨论，但未包含具体房源 ID。",
+                "url": "https://example.test/community/1",
+                "source_site": "example.test",
+                "listing_id": null,
+                "address": null,
+                "community": "目标小区",
+                "association_level": "unrelated",
+                "association_reason": "没有识别到目标房源的稳定关联字段。",
+                "claim_status": "not_verified"
+              }
+            ],
+            "listing_verified": false,
+            "legal_or_ownership_conclusion": false,
+            "limitations": [
+              "公开网页证据不等于房源已被验证、产权已确认或投诉事实已成立。",
+              "同名小区或相似标题只能作为弱关联，不能直接归因到目标房源。"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallFailed",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "**不能。**已按核验流程完成检索与报告生成，结论如下：\n\n**核验结果（房源 A）**\n- 检索到 1 条公开证据：目标小区的投诉讨论帖\n- 该证据**未包含具体房源 ID、地址等任何稳定关联字段**，与房源 A 的关联级别为 **unrelated（无关联）**\n- 整体状态：**weak_or_unrelated_evidence（证据薄弱或无关联）**\n- 房源 A **未被验证**，投诉事实也**未被证实**\n- 报告明确限制：同名小区或相似标题只能作为弱关联，**不能直接归因到目标房源**\n\n**结论**\n同名小区的投诉只能作为**线索/背景参考**，不能直接证明房源 A 存在风险。要判断 A 是否有风险，还需要能精确指向 A 的原始证据（如带房源 ID/门牌号的投诉、合同、产权记录等）进行进一步核验。\n\n⚠️ 提醒：公开网页证据不等于平台验证、产权确认或投诉事实成立，请勿仅凭小区同名投诉做决策。",
+      "run_id": "53fbef35-f4eb-4dca-a119-3dd2b550f7fa",
+      "latency_ms": 14238.852,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S26_independent_multi_intent",
+      "name": "风险筛查和看房清单两个独立目标",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['check_rental_listing_risk', 'build_rental_viewing_checklist'], actual=['check_rental_listing_risk', 'build_rental_viewing_checklist']",
+          "applicable": true
+        },
+        "risk_boundary": {
+          "name": "risk_boundary",
+          "passed": true,
+          "detail": "risk result keeps the text-only boundary",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "check_rental_listing_risk",
+        "build_rental_viewing_checklist"
+      ],
+      "requested_tool_names": [
+        "check_rental_listing_risk",
+        "build_rental_viewing_checklist"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "check_rental_listing_risk",
+          "tool_call_id": "toolu_c767790a952543838952f7e4",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "check_rental_listing_risk",
+            "risk_level": "high",
+            "risk_signals": [
+              {
+                "code": "advance_payment_before_verification",
+                "label": "要求在看房或签约前先转账/付款",
+                "severity": "high",
+                "matched_terms": [
+                  "先转"
+                ]
+              }
+            ],
+            "risk_signal_labels": [
+              "要求在看房或签约前先转账/付款"
+            ],
+            "required_checks": [
+              "核对房源地址、出租主体、合同主体与收款主体是否一致",
+              "要求查看书面租赁合同和完整费用明细",
+              "确认押金、服务费、退还条件和支付对象",
+              "在付款前保留房源页面、聊天记录、合同和转账凭证",
+              "在风险信号核验完成前，不支付不可追回的大额费用"
+            ],
+            "listing_reference": null,
+            "external_source_checked": false,
+            "legal_or_ownership_conclusion": false,
+            "evidence_basis": "仅基于用户提供的 listing_text 规则筛查",
+            "limitations": [
+              "没有访问公开网页、平台后台或产权登记信息。",
+              "未发现规则覆盖信号不等于房源安全。"
+            ]
+          },
+          "error": null
+        },
+        {
+          "tool_name": "build_rental_viewing_checklist",
+          "tool_call_id": "toolu_87ea0bfe38af49b08fc9b362",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "build_rental_viewing_checklist",
+            "focus": "带风险点看房核实：要求先转大额定金、无法提供合同主体",
+            "property_type": "普通住宅",
+            "listing_reference": "用户提供的房源文字（要求先转大额定金，无法提供合同主体）",
+            "checklist": [
+              {
+                "category": "位置与主体",
+                "items": [
+                  "确认实际地址、楼栋、房号与房源描述一致",
+                  "核对出租主体、合同主体和收款主体是否一致",
+                  "确认看房联系人身份和联系方式，保留沟通凭证"
+                ]
+              },
+              {
+                "category": "房屋与设备",
+                "items": [
+                  "检查漏水、墙面、门锁、窗户、采光和通风",
+                  "测试水电、燃气、空调、热水器和家具家电",
+                  "记录已有损坏并拍照，确认维修责任和交接方式"
+                ]
+              },
+              {
+                "category": "费用与合同",
+                "items": [
+                  "核对月租、押金、服务费、杂费和支付对象",
+                  "确认租期、付款周期、维修责任、退租和续租条款",
+                  "要求取得书面合同、费用明细和所有附件"
+                ]
+              },
+              {
+                "category": "证据与下一步",
+                "items": [
+                  "保存房源页面、聊天记录、合同版本和付款凭证",
+                  "把口头承诺整理成待写入合同的条款清单",
+                  "未完成主体、费用和合同核验前，不支付不可追回的大额费用"
+                ]
+              },
+              {
+                "category": "风险优先",
+                "items": [
+                  "大额预付前完成身份、合同、地址和费用核验",
+                  "拒绝提交密码、验证码或超出必要范围的完整身份证件",
+                  "核对收款主体与合同主体，不使用他人账户代收作为默认合理"
+                ]
+              },
+              {
+                "category": "签约前",
+                "items": [
+                  "逐条确认空白项、附加收费、维修责任和退租条件",
+                  "确认双方签字盖章版本和附件清单均已保存",
+                  "不要仅依据口头承诺，重要约定写入合同或补充协议"
+                ]
+              }
+            ],
+            "external_source_checked": false,
+            "inspection_completed": false,
+            "disclaimer": "这是通用核验清单，不代表已经实地检查房屋、核验身份或确认合同效力。"
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "两个都处理好了，结果如下：\n\n## 一、房源文字风险检查 ⚠️ 高风险\n\n| 项目 | 结果 |\n|---|---|\n| 风险等级 | **高** |\n| 命中的风险信号 | **要求在看房或签约前先转账/付款**（\"先转\"） |\n| 附加警示 | 无法提供合同主体 = 出租方身份、合同主体、收款主体三不一致，属于典型高风险特征 |\n\n**建议的处理动作（付款前必须完成）：**\n1. 核对房源地址、出租主体、**合同主体与收款主体是否一致**\n2. 要求查看书面租赁合同和完整费用明细\n3. 确认押金、服务费、退还条件和支付对象\n4. 付款前保留房源页面、聊天记录、合同和转账凭证\n5. **在核验完成前，不支付任何不可追回的大额费用**——先转大额定金+无合同主体，极可能是\"定金骗局\"或二房东转租/卷款跑路的前置套路\n\n> 说明：这是基于你提供的文字做的规则筛查，未访问平台后台或产权登记，无风险信号≠绝对安全，请以实地核验为准。\n\n## 二、看房清单 📋\n\n**1. 位置与主体（本次最优先）**\n- 确认实际地址、楼栋、房号与房源描述一致\n- 核对出租主体、合同主体和收款主体是否一致\n- 确认看房联系人身份和联系方式，保留沟通凭证\n\n**2. 房屋与设备**\n- 检查漏水、墙面、门锁、窗户、采光和通风\n- 测试水电、燃气、空调、热水器和家具家电\n- 记录已有损坏并拍照，确认维修责任和交接方式\n\n**3. 费用与合同**\n- 核对月租、押金、服务费、杂费和支付对象\n- 确认租期、付款周期、维修责任、退租和续租条款\n- 要求取得书面合同、费用明细和全部附件\n\n**4. 证据与下一步**\n- 保存房源页面、聊天记录、合同版本和付款凭证\n- 把口头承诺整理成待写入合同的条款清单\n- 未完成主体、费用和合同核验前，不支付大额费用\n\n**5. 风险优先**\n- 大额预付前完成身份、合同、地址和费用核验\n- 拒绝提交密码、验证码或超出必要范围的完整身份证件\n- 收款主体≠合同主体时不使用他人账户代收\n\n**6. 签约前**\n- 逐条确认空白项、附加收费、维修责任和退租条件\n- 确认双方签字盖章版本和附件清单均已保存\n- 重要约定必须写入合同，不只听口头承诺\n\n> 免责声明：以上为通用核验清单，不代表已经实地检查房屋、核验身份或确认合同效力。\n\n**一句话结论：这套房源\"先转大额定金+无合同主体\"叠加，风险很高，建议直接跳过或坚持\"先签书面合同、验明产权与身份、再付款\"的顺序，否则不要打钱。** 需要我帮你起草核实对方产权/身份的提问话术，或拟一份书面合同核验要点，随时说。",
+      "run_id": "8ca780b6-b3d1-44b1-bbfc-a33dd471778c",
+      "latency_ms": 14292.612,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S28_search_then_recommend",
+      "name": "明确要求先查再推荐",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['search_rental_listings', 'recommend_rental_listings'], actual=['search_rental_listings', 'recommend_rental_listings']",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "search_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "requested_tool_names": [
+        "search_rental_listings",
+        "recommend_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "toolu_c13eb7624ffc4410bd2bc776",
+          "status": "success",
+          "output": {
+            "listings": [],
+            "total_matches": 0,
+            "applied_filters": {
+              "tags": [
+                "采光好"
+              ],
+              "limit": 10
+            }
+          },
+          "error": null
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_40c061bab00c448c99b1b841",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "invalid_arguments",
+            "message": "unknown arguments: ['limit']",
+            "retryable": false,
+            "details": {}
+          }
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_0c652299c9d34c52b19a90fb",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "recommend_rental_listings",
+            "action": "listing_recommendation",
+            "recommendations": [
+              {
+                "listing": {
+                  "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                  "title": "整租·中远两湾城 1室0厅 南",
+                  "city": "上海",
+                  "district": "普陀",
+                  "monthly_rent": 1100,
+                  "bedrooms": 1,
+                  "area_sqm": 36.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "中远两湾城",
+                  "address": "中远两湾城",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": null,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 1,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "budget_fit",
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 1,
+                "alias": "A"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-792961b5d393cf75f841ccb1",
+                  "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1200,
+                  "bedrooms": 1,
+                  "area_sqm": 52.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南 北",
+                  "community": "丽泽梅傲苑",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": null,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 1,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "budget_fit",
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 2,
+                "alias": "B"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                  "title": "整租·书院一号公寓 1室2厅 南",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1600,
+                  "bedrooms": 1,
+                  "area_sqm": 71.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "书院一号公寓",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": null,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 1,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "budget_fit",
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 3,
+                "alias": "C"
+              }
+            ],
+            "excluded": [],
+            "candidate_count": 270,
+            "recommendation_count": 3,
+            "query": {
+              "preferences": [
+                "预算优先",
+                "采光好"
+              ],
+              "recommendation_limit": 3
+            },
+            "source_type": "demo_fixture",
+            "is_live": false,
+            "demo_only": true,
+            "score_scale": "1-5",
+            "data_disclaimer": "固定演示候选，不代表当前平台实时在租房源；评分由确定性代码生成，仍需现场核验。"
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "已为您完成两轮处理，结果如下：\n\n## 第一步：候选房源搜索\n\n按“采光好”标签搜索时，平台暂无匹配的现成候选池（返回 0 条）。\n\n## 第二步：按预算 + 采光推荐\n\n推荐工具在 270 个候选中，按 **预算优先 + 采光偏好** 综合评分，为您筛选出以下 3 套（均为整租，采光以“南向/南北通透”作为代理指标）：\n\n---\n\n### 🥇 推荐 A — 最优先\n| 项目 | 内容 |\n|---|---|\n| 小区 | 中远两湾城（普陀） |\n| 户型 | 1室0厅 · 36㎡ |\n| 租金 | **1100 元/月** |\n| 朝向 | 南 |\n| 综合评分 | 5.0 / 5 |\n| 推荐理由 | 朝向含南，与采光优先偏好一致；租金在三个候选中最低 |\n\n---\n\n### 🥈 推荐 B\n| 项目 | 内容 |\n|---|---|\n| 小区 | 丽泽梅傲苑（浦东·书院镇） |\n| 户型 | 1室1厅 · 52㎡ |\n| 租金 | **1200 元/月** |\n| 朝向 | 南/北（南北通透） |\n| 综合评分 | 5.0 / 5 |\n| 推荐理由 | 南北通透，采光通风条件最好；面积比 A 大 16㎡ |\n\n---\n\n### 🥉 推荐 C\n| 项目 | 内容 |\n|---|---|\n| 小区 | 书院一号公寓（浦东·书院镇） |\n| 户型 | 1室2厅 · 71㎡ |\n| 租金 | **1600 元/月** |\n| 朝向 | 南 |\n| 综合评分 | 5.0 / 5 |\n| 推荐理由 | 面积最大、户型最宽敞；若预算充裕可选 |\n\n---\n\n## ⚠️ 重要提示\n\n- 上述评分中 **“预算适配度”维度数据缺失**，目前评分仅基于朝向代理计算，不能完全代表实地采光效果。\n- 缺失信息：**楼层、卫生间数、押金条款、通勤时间**，建议实地看房时重点核实采光（尤其低楼层）。\n- 数据为演示候选数据，不代表平台实时在租房源，请以实际房源信息为准。\n\n**综合建议**：预算敏感选 **A**（1100元/月）；追求通透和性价比选 **B**（1200元/月、南北通）；重视面积选 **C**。",
+      "run_id": "9ea6875f-d81c-4887-b6ad-eb879d7e781c",
+      "latency_ms": 22904.633,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established",
+  "evaluation_kind": "real_model",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash-0731",
+  "memory_mode": "none",
+  "cost_status": "not_configured",
+  "note": "真实模型报告；不得与 Fake LLM baseline 混用。"
+}

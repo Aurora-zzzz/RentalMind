@@ -1,0 +1,33 @@
+{
+  "experiment": "planning_complexity_gate_ab",
+  "scenario_count": 29,
+  "arms": [
+    {
+      "arm": "complexity_gate",
+      "total": 29,
+      "completed": 29,
+      "tool_trace_matches": 29,
+      "understanding_runs": 5,
+      "plan_created": 5,
+      "plan_skipped": 0,
+      "model_calls": 73,
+      "average_latency_ms": 17.779
+    },
+    {
+      "arm": "always_plan",
+      "total": 29,
+      "completed": 29,
+      "tool_trace_matches": 29,
+      "understanding_runs": 30,
+      "plan_created": 19,
+      "plan_skipped": 11,
+      "model_calls": 73,
+      "average_latency_ms": 18.707
+    }
+  ],
+  "interpretation": {
+    "correctness_invariant": "tool_trace_matches == total",
+    "overhead_metric": "understanding_runs and plan_created",
+    "token_cost": "Fake LLM has no provider usage; real token cost is unavailable in this offline experiment"
+  }
+}

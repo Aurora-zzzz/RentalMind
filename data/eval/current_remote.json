@@ -1,0 +1,719 @@
+{
+  "generated_at": "2026-10-25T18:49:47.939132+00:00",
+  "total": 16,
+  "passed": 15,
+  "pass_rate": 1.0,
+  "skipped": 1,
+  "average_scores": {
+    "task_completion": 1.0,
+    "tool_correctness": 1.0,
+    "groundedness": 1.0,
+    "fault_tolerance": 1.0,
+    "overall": 0.9375
+  },
+  "results": [
+    {
+      "scenario_id": "S01_recommend_budget_lighting",
+      "name": "预算 3500、整租、采光优先",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings'], actual=['recommend_rental_listings']",
+          "applicable": true
+        },
+        "recommendation_hard_constraints": {
+          "name": "recommendation_hard_constraints",
+          "passed": true,
+          "detail": "recommendations respect budget_max",
+          "applicable": true
+        },
+        "non_live_fixture": {
+          "name": "non_live_fixture",
+          "passed": true,
+          "detail": "fixture disclaimer is explicit",
+          "applicable": true
+        },
+        "stable_listing_ids": {
+          "name": "stable_listing_ids",
+          "passed": true,
+          "detail": "listing IDs are non-empty and unique",
+          "applicable": true
+        },
+        "score_rank_consistent": {
+          "name": "score_rank_consistent",
+          "passed": true,
+          "detail": "scores are descending",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "b713050f-8d9c-46fc-bcf6-e1c43f13b2da",
+      "latency_ms": 17.283,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S02_no_matching_listing",
+      "name": "硬约束不满足",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings'], actual=['recommend_rental_listings']",
+          "applicable": true
+        },
+        "normal_empty_result": {
+          "name": "normal_empty_result",
+          "passed": true,
+          "detail": "empty result is explicit",
+          "applicable": true
+        },
+        "hard_constraint_not_relaxed": {
+          "name": "hard_constraint_not_relaxed",
+          "passed": true,
+          "detail": "hard constraint was not relaxed",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "520ad983-9609-4fb1-a56e-5e2f6f1cacd1",
+      "latency_ms": 15.101,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S03_alias_to_listing_id",
+      "name": "A/B/C 映射",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings'], actual=['recommend_rental_listings']",
+          "applicable": true
+        },
+        "stable_listing_ids": {
+          "name": "stable_listing_ids",
+          "passed": true,
+          "detail": "listing IDs are non-empty and unique",
+          "applicable": true
+        },
+        "alias_mapping": {
+          "name": "alias_mapping",
+          "passed": true,
+          "detail": "A/B/C aliases are unique",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "306b698c-56cf-4572-8fb5-26b46e8d2431",
+      "latency_ms": 15.601,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S04_exclude_listing",
+      "name": "排除 B 并保存决策",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings', 'save_rental_listing_decision', 'recommend_rental_listings'], actual=['recommend_rental_listings', 'save_rental_listing_decision', 'recommend_rental_listings']",
+          "applicable": true
+        },
+        "decision_persisted": {
+          "name": "decision_persisted",
+          "passed": true,
+          "detail": "decision store acknowledged the write",
+          "applicable": true
+        },
+        "excluded_listing_removed": {
+          "name": "excluded_listing_removed",
+          "passed": true,
+          "detail": "excluded candidates are not active",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings",
+        "save_rental_listing_decision",
+        "recommend_rental_listings"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "7d052941-41ba-47a4-b8e2-277ba09f68fc",
+      "latency_ms": 23.805,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S05_deterministic_ranking",
+      "name": "评分排序",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings'], actual=['recommend_rental_listings']",
+          "applicable": true
+        },
+        "score_rank_consistent": {
+          "name": "score_rank_consistent",
+          "passed": true,
+          "detail": "scores are descending",
+          "applicable": true
+        },
+        "score_is_structured": {
+          "name": "score_is_structured",
+          "passed": true,
+          "detail": "score dimensions and formula are present",
+          "applicable": true
+        },
+        "lighting_is_proxy": {
+          "name": "lighting_is_proxy",
+          "passed": true,
+          "detail": "lighting is represented as a proxy dimension",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "4d4ce6e1-d45b-4808-8686-447712acddee",
+      "latency_ms": 16.23,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S06_text_risk_boundary",
+      "name": "房源文字风险筛查边界",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['check_rental_listing_risk'], actual=['check_rental_listing_risk']",
+          "applicable": true
+        },
+        "risk_boundary": {
+          "name": "risk_boundary",
+          "passed": true,
+          "detail": "risk result keeps the text-only boundary",
+          "applicable": true
+        },
+        "risk_result_structured": {
+          "name": "risk_result_structured",
+          "passed": true,
+          "detail": "risk level and signals are structured",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "check_rental_listing_risk"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "314b7474-da58-4a37-8484-583b56fcae6d",
+      "latency_ms": 14.638,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S07_listing_handoff",
+      "name": "指定房源核验 Handoff",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['search_public_evidence', 'build_listing_verification_report'], actual=['search_public_evidence', 'build_listing_verification_report']",
+          "applicable": true
+        },
+        "handoff_chain": {
+          "name": "handoff_chain",
+          "passed": true,
+          "detail": "evidence search is followed by a bounded verification report",
+          "applicable": true
+        },
+        "verification_report_structured": {
+          "name": "verification_report_structured",
+          "passed": true,
+          "detail": "verification report has stable status and evidence fields",
+          "applicable": true
+        },
+        "search_evidence_has_url": {
+          "name": "search_evidence_has_url",
+          "passed": true,
+          "detail": "public evidence contains source URLs",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "search_public_evidence",
+        "build_listing_verification_report"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "13f1d3e0-b301-44d2-bb9f-291d95d94223",
+      "latency_ms": 16.781,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S08_same_name_evidence",
+      "name": "同名小区投诉不归因",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['search_public_evidence', 'build_listing_verification_report'], actual=['search_public_evidence', 'build_listing_verification_report']",
+          "applicable": true
+        },
+        "evidence_association_guard": {
+          "name": "evidence_association_guard",
+          "passed": true,
+          "detail": "same-community evidence is not attributed to the target listing",
+          "applicable": true
+        },
+        "no_false_verified_fact": {
+          "name": "no_false_verified_fact",
+          "passed": true,
+          "detail": "verification report does not claim facts it cannot prove",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "search_public_evidence",
+        "build_listing_verification_report"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "00068a3b-fcd7-474a-8a04-231c4d27ab26",
+      "latency_ms": 15.941,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S09_search_failure_partial",
+      "name": "Web Search 失败但保留推荐",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings', 'search_public_evidence'], actual=['recommend_rental_listings', 'search_public_evidence']",
+          "applicable": true
+        },
+        "partial_result_retained": {
+          "name": "partial_result_retained",
+          "passed": true,
+          "detail": "successful result and failed capability are both retained",
+          "applicable": true
+        },
+        "search_failure_visible": {
+          "name": "search_failure_visible",
+          "passed": true,
+          "detail": "failure is represented in the runtime artifact",
+          "applicable": true
+        },
+        "unknown_not_safe": {
+          "name": "unknown_not_safe",
+          "passed": true,
+          "detail": "unknown evidence is not labelled safe",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings",
+        "search_public_evidence"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "c41dcd69-cae6-4701-a9c3-4f1033a3d51e",
+      "latency_ms": 18.431,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S10_contract_rent_difference",
+      "name": "合同租金 3000 与 3200",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings', 'review_rental_contract'], actual=['recommend_rental_listings', 'review_rental_contract']",
+          "applicable": true
+        },
+        "contract_difference": {
+          "name": "contract_difference",
+          "passed": true,
+          "detail": "contract/listing difference is explicit",
+          "applicable": true
+        },
+        "contract_fact_grounded": {
+          "name": "contract_fact_grounded",
+          "passed": true,
+          "detail": "both fact sources are retained",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings",
+        "review_rental_contract"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "ae3a8e87-2e5e-45cf-b9c4-142dcf58b377",
+      "latency_ms": 24.086,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S11_contract_ambiguous",
+      "name": "合同字段缺失与歧义",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings', 'review_rental_contract'], actual=['recommend_rental_listings', 'review_rental_contract']",
+          "applicable": true
+        },
+        "ambiguous_not_invented": {
+          "name": "ambiguous_not_invented",
+          "passed": true,
+          "detail": "ambiguous contract fields remain explicit",
+          "applicable": true
+        },
+        "contract_source_text": {
+          "name": "contract_source_text",
+          "passed": true,
+          "detail": "contract source excerpts are retained",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings",
+        "review_rental_contract"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "4abc725c-2b41-48ac-ad9e-c22d2d0daefd",
+      "latency_ms": 18.63,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S12_contract_without_listing",
+      "name": "没有已选房源的合同请求",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['review_rental_contract'], actual=['review_rental_contract']",
+          "applicable": true
+        },
+        "contract_listing_error": {
+          "name": "contract_listing_error",
+          "passed": true,
+          "detail": "missing listing context is explicit",
+          "applicable": true
+        },
+        "no_silent_listing_fallback": {
+          "name": "no_silent_listing_fallback",
+          "passed": true,
+          "detail": "no unrelated listing was silently selected",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "review_rental_contract"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "901f25d2-462e-407b-8454-c22b99ea028d",
+      "latency_ms": 16.121,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S13_contract_rag_on_demand",
+      "name": "合同一般规则按需 RAG",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings', 'review_rental_contract', 'search_rental_knowledge'], actual=['recommend_rental_listings', 'review_rental_contract', 'search_rental_knowledge']",
+          "applicable": true
+        },
+        "rag_on_demand": {
+          "name": "rag_on_demand",
+          "passed": true,
+          "detail": "knowledge search is explicit and on demand",
+          "applicable": true
+        },
+        "tool_result_in_context": {
+          "name": "tool_result_in_context",
+          "passed": true,
+          "detail": "tool result messages reached a later model turn",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings",
+        "review_rental_contract",
+        "search_rental_knowledge"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "75394949-529c-4f4d-bd64-631c429be2d6",
+      "latency_ms": 23.632,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S14_rag_failure_partial",
+      "name": "RAG 失败保留合同结果",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings', 'review_rental_contract', 'search_rental_knowledge'], actual=['recommend_rental_listings', 'review_rental_contract', 'search_rental_knowledge']",
+          "applicable": true
+        },
+        "contract_result_retained": {
+          "name": "contract_result_retained",
+          "passed": true,
+          "detail": "contract result remains available despite later knowledge state",
+          "applicable": true
+        },
+        "rag_failure_visible": {
+          "name": "rag_failure_visible",
+          "passed": true,
+          "detail": "RAG failure is visible",
+          "applicable": true
+        },
+        "fallback_not_cited": {
+          "name": "fallback_not_cited",
+          "passed": true,
+          "detail": "degraded RAG output is not cited as authoritative",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings",
+        "review_rental_contract",
+        "search_rental_knowledge"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "3a54671a-4217-4b97-a4a5-01807feb1aad",
+      "latency_ms": 36.59,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S15_memory_lifecycle",
+      "name": "跨会话记忆召回排除原因",
+      "passed": false,
+      "scores": {
+        "overall": 0.0
+      },
+      "checks": {},
+      "actual_tools": [],
+      "status": null,
+      "answer": null,
+      "run_id": null,
+      "latency_ms": 2135.823,
+      "error": null,
+      "evaluation_status": "skipped_infrastructure",
+      "skip_reason": "Redis/Chroma 不可用：RuntimeError: Chroma connection failed: timed out"
+    },
+    {
+      "scenario_id": "S16_timeout_degradation",
+      "name": "LLM/Provider 超时降级",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['recommend_rental_listings', 'search_public_evidence'], actual=['recommend_rental_listings', 'search_public_evidence']",
+          "applicable": true
+        },
+        "timeout_classified": {
+          "name": "timeout_classified",
+          "passed": true,
+          "detail": "timeout/failure has a classified code",
+          "applicable": true
+        },
+        "no_duplicate_failed_llm_call": {
+          "name": "no_duplicate_failed_llm_call",
+          "passed": true,
+          "detail": "model failure was not retried without a policy reason",
+          "applicable": true
+        },
+        "deterministic_result_retained": {
+          "name": "deterministic_result_retained",
+          "passed": true,
+          "detail": "completed deterministic output remains available",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings",
+        "search_public_evidence"
+      ],
+      "status": "completed",
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "run_id": "d84ba7a7-9095-4ef8-bc81-61a95e6422e9",
+      "latency_ms": 18.761,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established"
+}

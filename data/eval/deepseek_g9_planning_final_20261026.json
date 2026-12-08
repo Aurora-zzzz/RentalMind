@@ -1,0 +1,1162 @@
+{
+  "generated_at": "2026-10-26T05:30:28.220623+00:00",
+  "total": 4,
+  "passed": 4,
+  "pass_rate": 1.0,
+  "skipped": 0,
+  "average_scores": {
+    "task_completion": 1.0,
+    "tool_correctness": 1.0,
+    "groundedness": 1.0,
+    "fault_tolerance": 1.0,
+    "overall": 1.0
+  },
+  "results": [
+    {
+      "scenario_id": "S21_contract_after_recommendation",
+      "name": "推荐后核对合同租金",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=3, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        },
+        "contract_difference": {
+          "name": "contract_difference",
+          "passed": true,
+          "detail": "contract/listing difference is explicit",
+          "applicable": true
+        },
+        "contract_fact_grounded": {
+          "name": "contract_fact_grounded",
+          "passed": true,
+          "detail": "both fact sources are retained",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "recommend_rental_listings",
+        "review_rental_contract"
+      ],
+      "requested_tool_names": [
+        "recommend_rental_listings",
+        "review_rental_contract",
+        "review_rental_contract"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_0c6703058bb249d79c9ddbea",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "recommend_rental_listings",
+            "action": "listing_recommendation",
+            "recommendations": [
+              {
+                "listing": {
+                  "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                  "title": "整租·中远两湾城 1室0厅 南",
+                  "city": "上海",
+                  "district": "普陀",
+                  "monthly_rent": 1100,
+                  "bedrooms": 1,
+                  "area_sqm": 36.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "中远两湾城",
+                  "address": "中远两湾城",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": null,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 1,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 1,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "budget_fit",
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 1,
+                "alias": "A"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-792961b5d393cf75f841ccb1",
+                  "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1200,
+                  "bedrooms": 1,
+                  "area_sqm": 52.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南 北",
+                  "community": "丽泽梅傲苑",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": null,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 1,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 1,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "budget_fit",
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 2,
+                "alias": "B"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                  "title": "整租·书院一号公寓 1室2厅 南",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1600,
+                  "bedrooms": 1,
+                  "area_sqm": 71.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "书院一号公寓",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": null,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 1,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 1,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "budget_fit",
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 3,
+                "alias": "C"
+              }
+            ],
+            "excluded": [],
+            "candidate_count": 270,
+            "recommendation_count": 3,
+            "query": {
+              "recommendation_limit": 3
+            },
+            "source_type": "demo_fixture",
+            "is_live": false,
+            "demo_only": true,
+            "score_scale": "1-5",
+            "data_disclaimer": "固定演示候选，不代表当前平台实时在租房源；评分由确定性代码生成，仍需现场核验。"
+          },
+          "error": null
+        },
+        {
+          "tool_name": "review_rental_contract",
+          "tool_call_id": "toolu_88854a46f18d40e4814b10f4",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "invalid_arguments",
+            "message": "missing required argument: contract_text",
+            "retryable": false,
+            "details": {
+              "missing": [
+                "contract_text"
+              ],
+              "unknown": [
+                "raw_arguments"
+              ],
+              "type_errors": {},
+              "allowed_fields": [
+                "contract_text",
+                "listing_ref",
+                "listing_snapshot"
+              ],
+              "repairable": true,
+              "repair_limit": 1
+            }
+          }
+        },
+        {
+          "tool_name": "review_rental_contract",
+          "tool_call_id": "toolu_aebf513f3cd04b9cba0de352",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "review_rental_contract",
+            "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+            "listing_ref": "A",
+            "listing_resolution": "matched",
+            "contract_fields": {
+              "rent_monthly": {
+                "field": "rent_monthly",
+                "value": "3200",
+                "normalized_value": 3200.0,
+                "unit": "CNY",
+                "status": "extracted",
+                "source_text": "月租 3200 元；提前退租扣两个月押金。",
+                "notes": "",
+                "candidates": [
+                  {
+                    "value": "3200",
+                    "normalized_value": 3200.0,
+                    "source_text": "月租 3200 元；提前退租扣两个月押金。"
+                  }
+                ]
+              },
+              "deposit_amount": {
+                "field": "deposit_amount",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "deposit_months": {
+                "field": "deposit_months",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "payment_cycle": {
+                "field": "payment_cycle",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "lease_start": {
+                "field": "lease_start",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "lease_end": {
+                "field": "lease_end",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "early_termination_notice": {
+                "field": "early_termination_notice",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "early_termination_penalty": {
+                "field": "early_termination_penalty",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              }
+            },
+            "clause_findings": [
+              {
+                "category": "deposit_months",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确押金月数。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "payment_cycle",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确付款周期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "lease_start",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确租期开始日期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "lease_end",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确租期结束日期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "early_termination",
+                "severity": "medium",
+                "status": "ambiguous",
+                "message": "出现提前退租条款，但未识别到明确通知期限。",
+                "source_text": "月租 3200 元；提前退租扣两个月押金。",
+                "knowledge_needed": true
+              },
+              {
+                "category": "maintenance",
+                "severity": "medium",
+                "status": "missing",
+                "message": "未找到明确的维修责任条款。",
+                "source_text": null,
+                "knowledge_needed": false
+              }
+            ],
+            "listing_comparisons": [
+              {
+                "field": "rent_monthly",
+                "listing_value": 1100.0,
+                "contract_value": 3200.0,
+                "difference": 2100.0,
+                "status": "conflict",
+                "listing_source": {
+                  "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                  "field": "monthly_rent",
+                  "source_type": "external_validation"
+                },
+                "contract_source": {
+                  "field": "rent_monthly",
+                  "source_text": "月租 3200 元；提前退租扣两个月押金。"
+                },
+                "message": "合同与房源记录相差 2100 元/月。"
+              }
+            ],
+            "missing_fields": [
+              "deposit_amount",
+              "deposit_months",
+              "payment_cycle",
+              "lease_start",
+              "lease_end"
+            ],
+            "ambiguous_fields": [],
+            "knowledge_needed": true,
+            "knowledge_queries": [
+              "住宅租赁提前退租和押金处理的一般规则"
+            ],
+            "contract_text_persisted": false,
+            "limitations": [
+              "只分析用户提供的纯文本合同，不代表已审阅附件或原件。",
+              "未核验签署方身份、房屋产权、地方政策或合同效力。",
+              "结果是结构化风险提示，不构成正式法律意见。"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "## 一、房源推荐\n\n| 排名 | 别名 | 小区 | 朝向 | 户型 | 月租 | 区域 |\n|---|---|---|---|---|---|---|\n| 1 | **A** | 中远两湾城 | 南 | 1室0厅·36㎡ | 1100 元 | 上海·普陀 |\n| 2 | **B** | 丽泽梅傲苑 | 南/北 | 1室1厅·52㎡ | 1200 元 | 上海·浦东 |\n| 3 | **C** | 书院一号公寓 | 南 | 1室2厅·71㎡ | 1600 元 | 上海·浦东 |\n\n- 三套均为整租，朝南采光评分满分；\n- 推荐排序仅供参考，仍需现场核验楼层、通勤、押金条款后确定。\n\n---\n\n## 二、A 合同审查结果\n\n**合同来源**：你提供的文本「月租 3200 元；提前退租扣两个月押金」，已关联房源 A（中远两湾城）。\n\n### 主要发现\n\n| 事项 | 状态 | 说明 |\n|---|---|---|\n| 月租金额 | ⚠️ 冲突 | 合同写 **3200 元/月**，但房源挂牌月租为 **1100 元/月**，相差 2100 元，建议先核实到底是哪一份信息有误 |\n| 押金条款 | ❌ 不完整 | 只写了\"扣两个月押金\"，但未明确押金是多少（押一付三？押二付一？），无法判断实际扣款金额 |\n| 提前退租通知期 | ❌ 缺失 | 未约定提前多少天通知房东，单独这一条容易被认定约定不明 |\n| 租期起止日 | ❌ 缺失 | 未写明合同开始和结束日期 |\n| 付款周期 | ❌ 缺失 | 未写明月付/季付/年付 |\n| 维修责任 | ❌ 缺失 | 未约定房屋维修由谁负责 |\n\n### 风险提示\n\n1. **\"提前退租扣两个月押金\"** 这条需要和押金月数结合起来看：如果押金本来是\"押二\"，那提前退租等于押金全扣；如果是\"押一\"，则还要额外再赔一个月租金。目前合同文本缺少押金基数，存在重大不确定性。\n2. **合同与挂牌价不一致**：3200 元 vs 1100 元，属于事实性冲突，建议先确认最终成交租金。\n\n---\n\n**下一步建议**：提供完整的合同文本（含押金、租期、付款方式、违约责任等条款），我可以再做一次更全面的审查。也可以告诉我是否需要对比 B、C 合同的审查。",
+      "run_id": "473add16-dcd4-4ec4-a3b0-2931430213e2",
+      "latency_ms": 27056.018,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S26_independent_multi_intent",
+      "name": "风险筛查和看房清单两个独立目标",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=2, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        },
+        "risk_boundary": {
+          "name": "risk_boundary",
+          "passed": true,
+          "detail": "risk result keeps the text-only boundary",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "check_rental_listing_risk",
+        "build_rental_viewing_checklist"
+      ],
+      "requested_tool_names": [
+        "check_rental_listing_risk",
+        "build_rental_viewing_checklist"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "check_rental_listing_risk",
+          "tool_call_id": "toolu_c66995e85fa74a2fa451f410",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "check_rental_listing_risk",
+            "risk_level": "high",
+            "risk_signals": [
+              {
+                "code": "advance_payment_before_verification",
+                "label": "要求在看房或签约前先转账/付款",
+                "severity": "high",
+                "matched_terms": [
+                  "先转"
+                ]
+              }
+            ],
+            "risk_signal_labels": [
+              "要求在看房或签约前先转账/付款"
+            ],
+            "required_checks": [
+              "核对房源地址、出租主体、合同主体与收款主体是否一致",
+              "要求查看书面租赁合同和完整费用明细",
+              "确认押金、服务费、退还条件和支付对象",
+              "在付款前保留房源页面、聊天记录、合同和转账凭证",
+              "在风险信号核验完成前，不支付不可追回的大额费用"
+            ],
+            "listing_reference": null,
+            "external_source_checked": false,
+            "legal_or_ownership_conclusion": false,
+            "evidence_basis": "仅基于用户提供的 listing_text 规则筛查",
+            "limitations": [
+              "没有访问公开网页、平台后台或产权登记信息。",
+              "未发现规则覆盖信号不等于房源安全。"
+            ]
+          },
+          "error": null
+        },
+        {
+          "tool_name": "build_rental_viewing_checklist",
+          "tool_call_id": "toolu_3deeaf97f47c4cccbcde4cdc",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "build_rental_viewing_checklist",
+            "focus": "通用",
+            "property_type": "普通住宅",
+            "listing_reference": null,
+            "checklist": [
+              {
+                "category": "位置与主体",
+                "items": [
+                  "确认实际地址、楼栋、房号与房源描述一致",
+                  "核对出租主体、合同主体和收款主体是否一致",
+                  "确认看房联系人身份和联系方式，保留沟通凭证"
+                ]
+              },
+              {
+                "category": "房屋与设备",
+                "items": [
+                  "检查漏水、墙面、门锁、窗户、采光和通风",
+                  "测试水电、燃气、空调、热水器和家具家电",
+                  "记录已有损坏并拍照，确认维修责任和交接方式"
+                ]
+              },
+              {
+                "category": "费用与合同",
+                "items": [
+                  "核对月租、押金、服务费、杂费和支付对象",
+                  "确认租期、付款周期、维修责任、退租和续租条款",
+                  "要求取得书面合同、费用明细和所有附件"
+                ]
+              },
+              {
+                "category": "证据与下一步",
+                "items": [
+                  "保存房源页面、聊天记录、合同版本和付款凭证",
+                  "把口头承诺整理成待写入合同的条款清单",
+                  "未完成主体、费用和合同核验前，不支付不可追回的大额费用"
+                ]
+              }
+            ],
+            "external_source_checked": false,
+            "inspection_completed": false,
+            "disclaimer": "这是通用核验清单，不代表已经实地检查房屋、核验身份或确认合同效力。"
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "## 房源风险核验结果\n\n⚠️ **风险等级：高**\n\n检测到一个明确的风险信号：\n\n- **要求在看房或签约前先转账/付款**（匹配到\"先转\"）——这是典型的预付定金诈骗模式，尤其又**无法提供合同主体**，等于你连跟谁签约、钱转给谁都无法核实。\n\n**建议在付款前完成以下核验：**\n1. 核对房源地址、出租主体、合同主体与收款主体是否一致\n2. 要求查看书面租赁合同和完整费用明细\n3. 确认押金、服务费、退还条件和支付对象\n4. 付款前保留房源页面、聊天记录、合同和转账凭证\n5. **在上述核验完成前，不支付任何不可追回的大额费用**\n\n⚠️ 说明：以上仅基于你提供的文字筛查，未访问公开网页或产权登记信息；未发现规则覆盖信号也不代表房源安全。\n\n---\n\n## 📋 看房清单（通用版）\n\n**① 位置与主体**\n- 确认实际地址、楼栋、房号与房源描述一致\n- 核对出租主体、合同主体和收款主体是否一致\n- 确认看房联系人身份和联系方式，保留沟通凭证\n\n**② 房屋与设备**\n- 检查漏水、墙面、门锁、窗户、采光和通风\n- 测试水电、燃气、空调、热水器和家具家电\n- 记录已有损坏并拍照，确认维修责任和交接方式\n\n**③ 费用与合同**\n- 核对月租、押金、服务费、杂费和支付对象\n- 确认租期、付款周期、维修责任、退租和续租条款\n- 要求取得书面合同、费用明细和所有附件\n\n**④ 证据与下一步**\n- 保存房源页面、聊天记录、合同版本和付款凭证\n- 把口头承诺整理成待写入合同的条款清单\n- 未完成主体、费用和合同核验前，不支付不可追回的大额费用\n\n> 注意：这是通用核验清单，不代表已完成实地检查、身份核验或合同效力确认。\n\n**给你的一句话建议**：这套房源风险很高，坚持\"先看房、先签合同、核验主体、后再付款\"的顺序，任何要求反向操作的房源都建议直接放弃。",
+      "run_id": "e9cd8638-ce05-4a17-ac86-ae3d63db2e02",
+      "latency_ms": 13470.437,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S27_contract_and_knowledge",
+      "name": "合同事实与规则解释",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=3, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        },
+        "contract_result_retained": {
+          "name": "contract_result_retained",
+          "passed": true,
+          "detail": "contract result remains available despite later knowledge state",
+          "applicable": true
+        },
+        "rag_on_demand": {
+          "name": "rag_on_demand",
+          "passed": true,
+          "detail": "knowledge search is explicit and on demand",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "review_rental_contract",
+        "search_rental_knowledge"
+      ],
+      "requested_tool_names": [
+        "review_rental_contract",
+        "search_rental_knowledge"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "review_rental_contract",
+          "tool_call_id": "toolu_5c3d94327754430dab584954",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "review_rental_contract",
+            "listing_id": "A",
+            "listing_ref": null,
+            "listing_resolution": "matched",
+            "contract_fields": {
+              "rent_monthly": {
+                "field": "rent_monthly",
+                "value": "3200",
+                "normalized_value": 3200.0,
+                "unit": "CNY",
+                "status": "extracted",
+                "source_text": "月租 3200 元，提前退租扣两个月押金。",
+                "notes": "",
+                "candidates": [
+                  {
+                    "value": "3200",
+                    "normalized_value": 3200.0,
+                    "source_text": "月租 3200 元，提前退租扣两个月押金。"
+                  }
+                ]
+              },
+              "deposit_amount": {
+                "field": "deposit_amount",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "deposit_months": {
+                "field": "deposit_months",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "payment_cycle": {
+                "field": "payment_cycle",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "lease_start": {
+                "field": "lease_start",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "lease_end": {
+                "field": "lease_end",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "early_termination_notice": {
+                "field": "early_termination_notice",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              },
+              "early_termination_penalty": {
+                "field": "early_termination_penalty",
+                "value": null,
+                "normalized_value": null,
+                "unit": null,
+                "status": "missing",
+                "source_text": null,
+                "notes": "",
+                "candidates": []
+              }
+            },
+            "clause_findings": [
+              {
+                "category": "deposit_months",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确押金月数。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "payment_cycle",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确付款周期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "lease_start",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确租期开始日期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "lease_end",
+                "severity": "medium",
+                "status": "missing",
+                "message": "合同未明确租期结束日期。",
+                "source_text": null,
+                "knowledge_needed": false
+              },
+              {
+                "category": "early_termination",
+                "severity": "medium",
+                "status": "ambiguous",
+                "message": "出现提前退租条款，但未识别到明确通知期限。",
+                "source_text": "月租 3200 元，提前退租扣两个月押金。",
+                "knowledge_needed": true
+              },
+              {
+                "category": "maintenance",
+                "severity": "medium",
+                "status": "missing",
+                "message": "未找到明确的维修责任条款。",
+                "source_text": null,
+                "knowledge_needed": false
+              }
+            ],
+            "listing_comparisons": [
+              {
+                "field": "rent_monthly",
+                "listing_value": 3200.0,
+                "contract_value": 3200.0,
+                "difference": 0.0,
+                "status": "matched",
+                "listing_source": {
+                  "listing_id": "A",
+                  "field": "monthly_rent",
+                  "source_type": "user_provided_fact"
+                },
+                "contract_source": {
+                  "field": "rent_monthly",
+                  "source_text": "月租 3200 元，提前退租扣两个月押金。"
+                },
+                "message": "合同与房源记录一致。"
+              }
+            ],
+            "missing_fields": [
+              "deposit_amount",
+              "deposit_months",
+              "payment_cycle",
+              "lease_start",
+              "lease_end"
+            ],
+            "ambiguous_fields": [],
+            "knowledge_needed": true,
+            "knowledge_queries": [
+              "住宅租赁提前退租和押金处理的一般规则"
+            ],
+            "contract_text_persisted": false,
+            "limitations": [
+              "只分析用户提供的纯文本合同，不代表已审阅附件或原件。",
+              "未核验签署方身份、房屋产权、地方政策或合同效力。",
+              "结果是结构化风险提示，不构成正式法律意见。"
+            ]
+          },
+          "error": null
+        },
+        {
+          "tool_name": "review_rental_contract",
+          "tool_call_id": "toolu_59dd8ad09a4343d1a1f1a718",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "duplicate_tool_call",
+            "message": "an equivalent tool call already completed successfully"
+          }
+        },
+        {
+          "tool_name": "search_rental_knowledge",
+          "tool_call_id": "toolu_e2836b6f4ca449a88bb669d1",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "search_rental_knowledge",
+            "query": "住宅租赁提前退租和押金处理的一般规则",
+            "top_k": 5,
+            "results": [
+              {
+                "chunk_id": "early_termination-001",
+                "doc_id": "early_termination",
+                "title": "early termination",
+                "content": "# 提前退租\n\n提前退租条款应明确通知期限、违约责任、押金处理、免除责任的情形以及交接流程。只写“押金不退”或“违约金另行协商”时，应要求对适用条件和金额作进一步说明。\n\n一般规则不能替代具体合同和适用地的正式规定。遇到较大金额争议时，应整理合同、付款、沟通和交接证据，向当地专业人士核实。",
+                "source": "early_termination.md",
+                "source_type": "curated",
+                "version": "1",
+                "effective_date": null,
+                "domain": "rental",
+                "metadata": {},
+                "score": 0.399833,
+                "citation": "[early_termination-001]"
+              },
+              {
+                "chunk_id": "lease_payment-001",
+                "doc_id": "lease_payment",
+                "title": "lease payment",
+                "content": "# 租金、押金与付款\n\n合同中应明确月租金、押金金额或计算方式、付款周期、支付日期、收款主体以及水电、物业、网络和服务费等额外费用。\n\n押金退还条件、退还时间和可以扣除的情形应写入合同或补充协议。仅凭口头承诺不能替代书面条款。\n\n“押几付几”通常描述押金月数和租金预付周期，但实际金额仍应以合同中明确的金额和付款安排为准。",
+                "source": "lease_payment.md",
+                "source_type": "curated",
+                "version": "1",
+                "effective_date": null,
+                "domain": "rental",
+                "metadata": {},
+                "score": 0.377573,
+                "citation": "[lease_payment-001]"
+              },
+              {
+                "chunk_id": "contract_common_clauses-001",
+                "doc_id": "contract_common_clauses",
+                "title": "contract common clauses",
+                "content": "# 合同常见条款\n\n审查租赁合同至少应确认双方主体、房屋地址、租期、月租、押金、付款周期、费用明细、维修责任、提前退租、续租、交接和争议处理条款。\n\n合同中的空白项、手写修改、附件引用和口头承诺应在签署前逐项核对。签署后应保存双方签字或盖章的完整版本及附件。",
+                "source": "contract_common_clauses.md",
+                "source_type": "curated",
+                "version": "1",
+                "effective_date": null,
+                "domain": "rental",
+                "metadata": {},
+                "score": 0.191923,
+                "citation": "[contract_common_clauses-001]"
+              }
+            ],
+            "knowledge_status": "matched",
+            "knowledge_base_version": "rental-v1",
+            "external_source_checked": false,
+            "legal_conclusion": false,
+            "limitations": [
+              "结果来自项目维护的租房知识文档，不代表对具体合同或当地政策作出结论。",
+              "回答时应保留结果中的 citation，不应把未命中内容补写成事实。"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "# 合同审查结果（房源 A）\n\n## 一、已核实信息\n- **月租**：3200 元，与房源记录一致 ✅（`rent_monthly` 匹配，差异 0 元）\n- **提前退租条款**：合同写有\"提前退租扣两个月押金\"\n\n## 二、风险提示 ⚠️\n\n**1. 提前退租条款不完整（中等风险）**\n合同只写了\"扣两个月押金\"，但**没有明确通知期限**（如提前 30/60 天书面通知），也未说明：\n- 扣的是押金还是违约金、与押金月数如何对应\n- 是否存在免于扣款的情形（如房东违约、房屋质量问题、转租/换租安排）\n- 交接流程和押金退还时间\n\n**2. 关键条款缺失（均为中等风险）**\n合同未明确：押金金额/押金月数、付款周期、租期起止日期、维修责任。\n\n## 三、提前退租的一般规则（参考资料）\n\n> 提前退租条款应明确**通知期限、违约责任、押金处理、免除责任的情形以及交接流程**。只写\"押金不退\"或\"违约金另行协商\"时，应要求对适用条件和金额作进一步说明。一般规则不能替代具体合同和适用地的正式规定；遇较大金额争议，应整理合同、付款、沟通和交接证据，向当地专业人士核实。[early_termination-001]\n\n> 合同应明确月租金、押金金额或计算方式、付款周期等；**押金退还条件、退还时间和可以扣除的情形应写入合同或补充协议**，仅凭口头承诺不能替代书面条款。[lease_payment-001]\n\n## 四、建议\n1. 要求出租方在合同中补充：**提前退租的通知期限**（如提前 30 天）、扣款的具体适用情形、押金退还时限。\n2. 补齐押金月数、租期起止、付款周期等空白项后再签署。\n3. 本审查仅基于您提供的文本，未核验签署方身份、产权及当地政策，不构成正式法律意见。\n\n需要我帮您起草一份补充条款的修改建议吗？",
+      "run_id": "1568ff1e-9501-4928-8aaf-38a1bb134337",
+      "latency_ms": 17884.45,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S29_missing_information_clarification",
+      "name": "缺少必要约束时澄清",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=0, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        }
+      },
+      "actual_tools": [],
+      "requested_tool_names": [],
+      "tool_results": [],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "好的，我很乐意帮您找房子！不过为了给您推荐合适的房源，我需要先了解一些基本信息：\n\n1. **城市/区域**：您想在哪个城市？有偏好的区域吗（如靠近公司、学校、地铁等）？\n2. **预算范围**：月租金大概多少？\n3. **户型需求**：整租还是合租？几室几厅？大概需要多少面积？\n4. **特殊要求**：例如采光、楼层、朝向、是否带电梯、是否允许宠物、家电齐全等？\n\n您提供这些信息后，我会帮您筛选和推荐合适的房源，还可以帮您对比、安排看房清单，甚至在后续审核合同、规避租房风险方面提供帮助。😊",
+      "run_id": "be7a1569-fac2-4620-aa0e-d0d936eff608",
+      "latency_ms": 6089.39,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established",
+  "execution_statistics": {
+    "model_requests": 11,
+    "model_calls_completed": 11,
+    "tool_requests": 7,
+    "tool_executed": 6,
+    "tool_successes": 6,
+    "parameter_validation_rejections": 1,
+    "tool_execution_failures": 0,
+    "provider_failures": 0,
+    "corrected_successes": 0,
+    "duplicate_rejections": 1,
+    "timeouts": 0,
+    "budget_rejections": 0
+  },
+  "evaluation_kind": "real_model",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash-0731",
+  "memory_mode": "none",
+  "cost_status": "not_configured",
+  "note": "真实模型报告；不得与 Fake LLM baseline 混用。",
+  "runtime_limits": {
+    "run_timeout_seconds": 60.0
+  }
+}

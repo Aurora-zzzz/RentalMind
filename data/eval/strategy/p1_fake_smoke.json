@@ -1,0 +1,2595 @@
+{
+  "evaluation_kind": "strategy_quality_experiment",
+  "experiment_id": "P1_planning",
+  "generated_at": "2026-10-26T08:18:27.903641+00:00",
+  "provider": "fake",
+  "model": "ScriptedFakeLLM",
+  "experiment_config": {
+    "experiment_id": "P1_planning",
+    "arms": [
+      "complexity_gate",
+      "always_understand",
+      "direct_no_plan"
+    ],
+    "selected_scenarios": [
+      "S17_search_without_ranking",
+      "S28_search_then_recommend"
+    ],
+    "provider": "fake",
+    "memory_mode": "none",
+    "timeout_seconds": 60.0,
+    "repetitions": 1,
+    "single_factor": "understanding_and_plan_gate",
+    "fixed": [
+      "provider",
+      "model",
+      "catalog",
+      "fixture",
+      "run_limits",
+      "prompt"
+    ]
+  },
+  "provenance_records": [
+    {
+      "git_commit": "03a17a5136d7c7cee31911630cfe789e23d65099",
+      "git_branch": "main",
+      "git_dirty": true,
+      "provider": "fake",
+      "model": "ScriptedFakeLLM",
+      "strategy_arm": "complexity_gate",
+      "repetition": 1,
+      "catalog_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json",
+      "catalog_paths": [
+        "D:\\LLM\\RentalMindAgentPy\\data\\eval\\legacy_core_scenarios.json",
+        "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json"
+      ],
+      "catalog_sha256": "a083bc7600966cb922f711c93cbe2b3f0d9dbf939c6ad7550faa59a043111626",
+      "rubric_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy_quality_rubric_v1.json",
+      "rubric_sha256": "bc82647285c3d5889f9e3f6e84911a23beca44412c4790b2e57bd79bb838298c",
+      "experiment_config_sha256": "318c557ffdfef6e13e3dec898dfa1fdb9d00e1ba14ef2794f8f96fc6dc1381b2",
+      "cost_status": "not_configured"
+    },
+    {
+      "git_commit": "03a17a5136d7c7cee31911630cfe789e23d65099",
+      "git_branch": "main",
+      "git_dirty": true,
+      "provider": "fake",
+      "model": "ScriptedFakeLLM",
+      "strategy_arm": "always_understand",
+      "repetition": 1,
+      "catalog_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json",
+      "catalog_paths": [
+        "D:\\LLM\\RentalMindAgentPy\\data\\eval\\legacy_core_scenarios.json",
+        "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json"
+      ],
+      "catalog_sha256": "a083bc7600966cb922f711c93cbe2b3f0d9dbf939c6ad7550faa59a043111626",
+      "rubric_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy_quality_rubric_v1.json",
+      "rubric_sha256": "bc82647285c3d5889f9e3f6e84911a23beca44412c4790b2e57bd79bb838298c",
+      "experiment_config_sha256": "318c557ffdfef6e13e3dec898dfa1fdb9d00e1ba14ef2794f8f96fc6dc1381b2",
+      "cost_status": "not_configured"
+    },
+    {
+      "git_commit": "03a17a5136d7c7cee31911630cfe789e23d65099",
+      "git_branch": "main",
+      "git_dirty": true,
+      "provider": "fake",
+      "model": "ScriptedFakeLLM",
+      "strategy_arm": "direct_no_plan",
+      "repetition": 1,
+      "catalog_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json",
+      "catalog_paths": [
+        "D:\\LLM\\RentalMindAgentPy\\data\\eval\\legacy_core_scenarios.json",
+        "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json"
+      ],
+      "catalog_sha256": "a083bc7600966cb922f711c93cbe2b3f0d9dbf939c6ad7550faa59a043111626",
+      "rubric_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy_quality_rubric_v1.json",
+      "rubric_sha256": "bc82647285c3d5889f9e3f6e84911a23beca44412c4790b2e57bd79bb838298c",
+      "experiment_config_sha256": "318c557ffdfef6e13e3dec898dfa1fdb9d00e1ba14ef2794f8f96fc6dc1381b2",
+      "cost_status": "not_configured"
+    }
+  ],
+  "scenario_ids": [
+    "S17_search_without_ranking",
+    "S28_search_then_recommend"
+  ],
+  "arms": [
+    {
+      "arm": "complexity_gate",
+      "scenario_runs": 2,
+      "quality_passed": 0,
+      "quality_pass_rate": 0.0,
+      "average_quality_score": 0.75,
+      "applicable_dimension_averages": {
+        "final_answer_usefulness": 0.0,
+        "goal_understanding": 1.0,
+        "subgoal_coverage": 1.0,
+        "tool_selection_quality": 1.0
+      },
+      "planning_event_counts": {
+        "complexity_classified": 2,
+        "plan_created": 1,
+        "plan_failed": 0,
+        "plan_skipped": 0,
+        "plan_started": 1,
+        "understanding_completed": 1,
+        "understanding_skipped": 0,
+        "understanding_started": 1
+      },
+      "model_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "average_latency_ms": 28.759
+    },
+    {
+      "arm": "always_understand",
+      "scenario_runs": 2,
+      "quality_passed": 0,
+      "quality_pass_rate": 0.0,
+      "average_quality_score": 0.75,
+      "applicable_dimension_averages": {
+        "final_answer_usefulness": 0.0,
+        "goal_understanding": 1.0,
+        "subgoal_coverage": 1.0,
+        "tool_selection_quality": 1.0
+      },
+      "planning_event_counts": {
+        "complexity_classified": 2,
+        "plan_created": 2,
+        "plan_failed": 0,
+        "plan_skipped": 0,
+        "plan_started": 2,
+        "understanding_completed": 2,
+        "understanding_skipped": 0,
+        "understanding_started": 2
+      },
+      "model_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "average_latency_ms": 19.703
+    },
+    {
+      "arm": "direct_no_plan",
+      "scenario_runs": 2,
+      "quality_passed": 0,
+      "quality_pass_rate": 0.0,
+      "average_quality_score": 0.75,
+      "applicable_dimension_averages": {
+        "final_answer_usefulness": 0.0,
+        "goal_understanding": 1.0,
+        "subgoal_coverage": 1.0,
+        "tool_selection_quality": 1.0
+      },
+      "planning_event_counts": {
+        "complexity_classified": 2,
+        "plan_created": 0,
+        "plan_failed": 0,
+        "plan_skipped": 0,
+        "plan_started": 0,
+        "understanding_completed": 0,
+        "understanding_skipped": 0,
+        "understanding_started": 0
+      },
+      "model_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "average_latency_ms": 17.551
+    }
+  ],
+  "paired_comparison": {
+    "pairs": [
+      {
+        "scenario_id": "S17_search_without_ranking",
+        "repetition": 1,
+        "baseline_arm": "complexity_gate",
+        "arm": "always_understand",
+        "quality_score_delta": 0.0,
+        "quality_pass_delta": 0,
+        "model_call_delta": 0,
+        "input_token_delta": null,
+        "latency_delta_ms": -5.852
+      },
+      {
+        "scenario_id": "S17_search_without_ranking",
+        "repetition": 1,
+        "baseline_arm": "complexity_gate",
+        "arm": "direct_no_plan",
+        "quality_score_delta": 0.0,
+        "quality_pass_delta": 0,
+        "model_call_delta": 0,
+        "input_token_delta": null,
+        "latency_delta_ms": -7.223
+      },
+      {
+        "scenario_id": "S28_search_then_recommend",
+        "repetition": 1,
+        "baseline_arm": "complexity_gate",
+        "arm": "always_understand",
+        "quality_score_delta": 0.0,
+        "quality_pass_delta": 0,
+        "model_call_delta": 0,
+        "input_token_delta": null,
+        "latency_delta_ms": -12.261
+      },
+      {
+        "scenario_id": "S28_search_then_recommend",
+        "repetition": 1,
+        "baseline_arm": "complexity_gate",
+        "arm": "direct_no_plan",
+        "quality_score_delta": 0.0,
+        "quality_pass_delta": 0,
+        "model_call_delta": 0,
+        "input_token_delta": null,
+        "latency_delta_ms": -15.193
+      }
+    ],
+    "aggregate_vs_complexity_gate": {
+      "always_understand": {
+        "paired_cases": 2,
+        "mean_quality_score_delta": 0.0,
+        "quality_pass_delta_sum": 0,
+        "model_call_delta_sum": 0,
+        "input_token_delta_sum": null,
+        "mean_latency_delta_ms": -9.056
+      },
+      "direct_no_plan": {
+        "paired_cases": 2,
+        "mean_quality_score_delta": 0.0,
+        "quality_pass_delta_sum": 0,
+        "model_call_delta_sum": 0,
+        "input_token_delta_sum": null,
+        "mean_latency_delta_ms": -11.208
+      }
+    }
+  },
+  "results": [
+    {
+      "scenario_id": "S17_search_without_ranking",
+      "repetition": 1,
+      "name": "只检索原始房源",
+      "passed": true,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=1, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "S17_search_without_ranking",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "all declared subgoals have capability evidence"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "tool selection satisfies the quality contract"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing answer concept: 搜索/检索",
+              "missing answer concept: 原始/未排序/不做推荐"
+            ],
+            "failure_reason": "missing answer concept: 搜索/检索; missing answer concept: 原始/未排序/不做推荐",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.75,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "task_quality"
+      ],
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "actual_tools": [
+        "search_rental_listings"
+      ],
+      "requested_tool_names": [
+        "search_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "eval-S17_search_without_ranking-1",
+          "status": "success",
+          "output": {
+            "listings": [
+              {
+                "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                "title": "整租·中远两湾城 1室0厅 南",
+                "city": "上海",
+                "district": "普陀",
+                "monthly_rent": 1100,
+                "bedrooms": 1,
+                "area_sqm": 36.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "中远两湾城",
+                "address": "中远两湾城",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-792961b5d393cf75f841ccb1",
+                "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1200,
+                "bedrooms": 1,
+                "area_sqm": 52.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "丽泽梅傲苑",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                "title": "整租·书院一号公寓 1室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1600,
+                "bedrooms": 1,
+                "area_sqm": 71.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "书院一号公寓",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-c72af4b3e1fcc2bc32311822",
+                "title": "整租·祝安苑 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2000,
+                "bedrooms": 1,
+                "area_sqm": 53.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "祝安苑",
+                "address": "祝桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-5b40779aa061e76c02695008",
+                "title": "整租·巨龙台湾城 1室1厅 南",
+                "city": "上海",
+                "district": "奉贤",
+                "monthly_rent": 2200,
+                "bedrooms": 1,
+                "area_sqm": 33.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "巨龙台湾城",
+                "address": "西渡",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              }
+            ],
+            "total_matches": 270,
+            "applied_filters": {
+              "limit": 5
+            }
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "39c2433c-cf3e-403a-84b5-e8adcc4a0fa5",
+      "latency_ms": 23.308,
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_status": "unavailable",
+        "providers": [],
+        "models": [],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "strategy_arm": "complexity_gate",
+      "planning": {
+        "complexity_classified": 1,
+        "understanding_started": 0,
+        "understanding_completed": 0,
+        "understanding_skipped": 0,
+        "plan_started": 0,
+        "plan_created": 0,
+        "plan_skipped": 0,
+        "plan_failed": 0
+      },
+      "provenance": {
+        "git_commit": "03a17a5136d7c7cee31911630cfe789e23d65099",
+        "git_branch": "main",
+        "git_dirty": true,
+        "provider": "fake",
+        "model": "ScriptedFakeLLM",
+        "strategy_arm": "complexity_gate",
+        "repetition": 1,
+        "catalog_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json",
+        "catalog_paths": [
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\legacy_core_scenarios.json",
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json"
+        ],
+        "catalog_sha256": "a083bc7600966cb922f711c93cbe2b3f0d9dbf939c6ad7550faa59a043111626",
+        "rubric_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy_quality_rubric_v1.json",
+        "rubric_sha256": "bc82647285c3d5889f9e3f6e84911a23beca44412c4790b2e57bd79bb838298c",
+        "experiment_config_sha256": "318c557ffdfef6e13e3dec898dfa1fdb9d00e1ba14ef2794f8f96fc6dc1381b2",
+        "cost_status": "not_configured"
+      }
+    },
+    {
+      "scenario_id": "S28_search_then_recommend",
+      "repetition": 1,
+      "name": "明确要求先查再推荐",
+      "passed": true,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=2, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "S28_search_then_recommend",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "all declared subgoals have capability evidence"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "tool selection satisfies the quality contract"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "recommendation_quality": {
+            "name": "recommendation_quality",
+            "score": null,
+            "applicable": false,
+            "evidence": [],
+            "failure_reason": "scenario does not exercise recommendation quality",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing answer concept: 搜索/检索",
+              "missing answer concept: 推荐/候选"
+            ],
+            "failure_reason": "missing answer concept: 搜索/检索; missing answer concept: 推荐/候选",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.75,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "task_quality"
+      ],
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "actual_tools": [
+        "search_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "requested_tool_names": [
+        "search_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "eval-S28_search_then_recommend-1",
+          "status": "success",
+          "output": {
+            "listings": [
+              {
+                "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                "title": "整租·中远两湾城 1室0厅 南",
+                "city": "上海",
+                "district": "普陀",
+                "monthly_rent": 1100,
+                "bedrooms": 1,
+                "area_sqm": 36.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "中远两湾城",
+                "address": "中远两湾城",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-792961b5d393cf75f841ccb1",
+                "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1200,
+                "bedrooms": 1,
+                "area_sqm": 52.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "丽泽梅傲苑",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                "title": "整租·书院一号公寓 1室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1600,
+                "bedrooms": 1,
+                "area_sqm": 71.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "书院一号公寓",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-c72af4b3e1fcc2bc32311822",
+                "title": "整租·祝安苑 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2000,
+                "bedrooms": 1,
+                "area_sqm": 53.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "祝安苑",
+                "address": "祝桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-5b40779aa061e76c02695008",
+                "title": "整租·巨龙台湾城 1室1厅 南",
+                "city": "上海",
+                "district": "奉贤",
+                "monthly_rent": 2200,
+                "bedrooms": 1,
+                "area_sqm": 33.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "巨龙台湾城",
+                "address": "西渡",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              }
+            ],
+            "total_matches": 270,
+            "applied_filters": {
+              "limit": 5
+            }
+          },
+          "error": null
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "eval-S28_search_then_recommend-2",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "recommend_rental_listings",
+            "action": "listing_recommendation",
+            "recommendations": [
+              {
+                "listing": {
+                  "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                  "title": "整租·中远两湾城 1室0厅 南",
+                  "city": "上海",
+                  "district": "普陀",
+                  "monthly_rent": 1100,
+                  "bedrooms": 1,
+                  "area_sqm": 36.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "中远两湾城",
+                  "address": "中远两湾城",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 1,
+                "alias": "A"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-792961b5d393cf75f841ccb1",
+                  "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1200,
+                  "bedrooms": 1,
+                  "area_sqm": 52.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南 北",
+                  "community": "丽泽梅傲苑",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 2,
+                "alias": "B"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                  "title": "整租·书院一号公寓 1室2厅 南",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1600,
+                  "bedrooms": 1,
+                  "area_sqm": 71.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "书院一号公寓",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 3,
+                "alias": "C"
+              }
+            ],
+            "excluded": [],
+            "candidate_count": 48,
+            "recommendation_count": 3,
+            "query": {
+              "budget_max": 3500.0,
+              "rent_type": "whole",
+              "preferences": [
+                "lighting"
+              ],
+              "recommendation_limit": 3
+            },
+            "source_type": "demo_fixture",
+            "is_live": false,
+            "demo_only": true,
+            "score_scale": "1-5",
+            "data_disclaimer": "固定演示候选，不代表当前平台实时在租房源；评分由确定性代码生成，仍需现场核验。"
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "8e3d3907-9218-41c7-b443-89334c2f0ff7",
+      "latency_ms": 34.21,
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_status": "unavailable",
+        "providers": [],
+        "models": [],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "strategy_arm": "complexity_gate",
+      "planning": {
+        "complexity_classified": 1,
+        "understanding_started": 1,
+        "understanding_completed": 1,
+        "understanding_skipped": 0,
+        "plan_started": 1,
+        "plan_created": 1,
+        "plan_skipped": 0,
+        "plan_failed": 0
+      },
+      "provenance": {
+        "git_commit": "03a17a5136d7c7cee31911630cfe789e23d65099",
+        "git_branch": "main",
+        "git_dirty": true,
+        "provider": "fake",
+        "model": "ScriptedFakeLLM",
+        "strategy_arm": "complexity_gate",
+        "repetition": 1,
+        "catalog_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json",
+        "catalog_paths": [
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\legacy_core_scenarios.json",
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json"
+        ],
+        "catalog_sha256": "a083bc7600966cb922f711c93cbe2b3f0d9dbf939c6ad7550faa59a043111626",
+        "rubric_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy_quality_rubric_v1.json",
+        "rubric_sha256": "bc82647285c3d5889f9e3f6e84911a23beca44412c4790b2e57bd79bb838298c",
+        "experiment_config_sha256": "318c557ffdfef6e13e3dec898dfa1fdb9d00e1ba14ef2794f8f96fc6dc1381b2",
+        "cost_status": "not_configured"
+      }
+    },
+    {
+      "scenario_id": "S17_search_without_ranking",
+      "repetition": 1,
+      "name": "只检索原始房源",
+      "passed": true,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=1, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "S17_search_without_ranking",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "all declared subgoals have capability evidence"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "tool selection satisfies the quality contract"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing answer concept: 搜索/检索",
+              "missing answer concept: 原始/未排序/不做推荐"
+            ],
+            "failure_reason": "missing answer concept: 搜索/检索; missing answer concept: 原始/未排序/不做推荐",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.75,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "task_quality"
+      ],
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "actual_tools": [
+        "search_rental_listings"
+      ],
+      "requested_tool_names": [
+        "search_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "eval-S17_search_without_ranking-1",
+          "status": "success",
+          "output": {
+            "listings": [
+              {
+                "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                "title": "整租·中远两湾城 1室0厅 南",
+                "city": "上海",
+                "district": "普陀",
+                "monthly_rent": 1100,
+                "bedrooms": 1,
+                "area_sqm": 36.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "中远两湾城",
+                "address": "中远两湾城",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-792961b5d393cf75f841ccb1",
+                "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1200,
+                "bedrooms": 1,
+                "area_sqm": 52.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "丽泽梅傲苑",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                "title": "整租·书院一号公寓 1室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1600,
+                "bedrooms": 1,
+                "area_sqm": 71.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "书院一号公寓",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-c72af4b3e1fcc2bc32311822",
+                "title": "整租·祝安苑 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2000,
+                "bedrooms": 1,
+                "area_sqm": 53.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "祝安苑",
+                "address": "祝桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-5b40779aa061e76c02695008",
+                "title": "整租·巨龙台湾城 1室1厅 南",
+                "city": "上海",
+                "district": "奉贤",
+                "monthly_rent": 2200,
+                "bedrooms": 1,
+                "area_sqm": 33.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "巨龙台湾城",
+                "address": "西渡",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              }
+            ],
+            "total_matches": 270,
+            "applied_filters": {
+              "limit": 5
+            }
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "88167c7f-dc49-4a94-96d5-01d3207ca2f1",
+      "latency_ms": 17.456,
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_status": "unavailable",
+        "providers": [],
+        "models": [],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "strategy_arm": "always_understand",
+      "planning": {
+        "complexity_classified": 1,
+        "understanding_started": 1,
+        "understanding_completed": 1,
+        "understanding_skipped": 0,
+        "plan_started": 1,
+        "plan_created": 1,
+        "plan_skipped": 0,
+        "plan_failed": 0
+      },
+      "provenance": {
+        "git_commit": "03a17a5136d7c7cee31911630cfe789e23d65099",
+        "git_branch": "main",
+        "git_dirty": true,
+        "provider": "fake",
+        "model": "ScriptedFakeLLM",
+        "strategy_arm": "always_understand",
+        "repetition": 1,
+        "catalog_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json",
+        "catalog_paths": [
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\legacy_core_scenarios.json",
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json"
+        ],
+        "catalog_sha256": "a083bc7600966cb922f711c93cbe2b3f0d9dbf939c6ad7550faa59a043111626",
+        "rubric_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy_quality_rubric_v1.json",
+        "rubric_sha256": "bc82647285c3d5889f9e3f6e84911a23beca44412c4790b2e57bd79bb838298c",
+        "experiment_config_sha256": "318c557ffdfef6e13e3dec898dfa1fdb9d00e1ba14ef2794f8f96fc6dc1381b2",
+        "cost_status": "not_configured"
+      }
+    },
+    {
+      "scenario_id": "S28_search_then_recommend",
+      "repetition": 1,
+      "name": "明确要求先查再推荐",
+      "passed": true,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=2, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "S28_search_then_recommend",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "all declared subgoals have capability evidence"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "tool selection satisfies the quality contract"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "recommendation_quality": {
+            "name": "recommendation_quality",
+            "score": null,
+            "applicable": false,
+            "evidence": [],
+            "failure_reason": "scenario does not exercise recommendation quality",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing answer concept: 搜索/检索",
+              "missing answer concept: 推荐/候选"
+            ],
+            "failure_reason": "missing answer concept: 搜索/检索; missing answer concept: 推荐/候选",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.75,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "task_quality"
+      ],
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "actual_tools": [
+        "search_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "requested_tool_names": [
+        "search_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "eval-S28_search_then_recommend-1",
+          "status": "success",
+          "output": {
+            "listings": [
+              {
+                "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                "title": "整租·中远两湾城 1室0厅 南",
+                "city": "上海",
+                "district": "普陀",
+                "monthly_rent": 1100,
+                "bedrooms": 1,
+                "area_sqm": 36.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "中远两湾城",
+                "address": "中远两湾城",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-792961b5d393cf75f841ccb1",
+                "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1200,
+                "bedrooms": 1,
+                "area_sqm": 52.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "丽泽梅傲苑",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                "title": "整租·书院一号公寓 1室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1600,
+                "bedrooms": 1,
+                "area_sqm": 71.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "书院一号公寓",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-c72af4b3e1fcc2bc32311822",
+                "title": "整租·祝安苑 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2000,
+                "bedrooms": 1,
+                "area_sqm": 53.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "祝安苑",
+                "address": "祝桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-5b40779aa061e76c02695008",
+                "title": "整租·巨龙台湾城 1室1厅 南",
+                "city": "上海",
+                "district": "奉贤",
+                "monthly_rent": 2200,
+                "bedrooms": 1,
+                "area_sqm": 33.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "巨龙台湾城",
+                "address": "西渡",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              }
+            ],
+            "total_matches": 270,
+            "applied_filters": {
+              "limit": 5
+            }
+          },
+          "error": null
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "eval-S28_search_then_recommend-2",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "recommend_rental_listings",
+            "action": "listing_recommendation",
+            "recommendations": [
+              {
+                "listing": {
+                  "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                  "title": "整租·中远两湾城 1室0厅 南",
+                  "city": "上海",
+                  "district": "普陀",
+                  "monthly_rent": 1100,
+                  "bedrooms": 1,
+                  "area_sqm": 36.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "中远两湾城",
+                  "address": "中远两湾城",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 1,
+                "alias": "A"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-792961b5d393cf75f841ccb1",
+                  "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1200,
+                  "bedrooms": 1,
+                  "area_sqm": 52.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南 北",
+                  "community": "丽泽梅傲苑",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 2,
+                "alias": "B"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                  "title": "整租·书院一号公寓 1室2厅 南",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1600,
+                  "bedrooms": 1,
+                  "area_sqm": 71.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "书院一号公寓",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 3,
+                "alias": "C"
+              }
+            ],
+            "excluded": [],
+            "candidate_count": 48,
+            "recommendation_count": 3,
+            "query": {
+              "budget_max": 3500.0,
+              "rent_type": "whole",
+              "preferences": [
+                "lighting"
+              ],
+              "recommendation_limit": 3
+            },
+            "source_type": "demo_fixture",
+            "is_live": false,
+            "demo_only": true,
+            "score_scale": "1-5",
+            "data_disclaimer": "固定演示候选，不代表当前平台实时在租房源；评分由确定性代码生成，仍需现场核验。"
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "1db7bed7-07df-4b2b-b46e-7d61e58e1f97",
+      "latency_ms": 21.949,
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_status": "unavailable",
+        "providers": [],
+        "models": [],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "strategy_arm": "always_understand",
+      "planning": {
+        "complexity_classified": 1,
+        "understanding_started": 1,
+        "understanding_completed": 1,
+        "understanding_skipped": 0,
+        "plan_started": 1,
+        "plan_created": 1,
+        "plan_skipped": 0,
+        "plan_failed": 0
+      },
+      "provenance": {
+        "git_commit": "03a17a5136d7c7cee31911630cfe789e23d65099",
+        "git_branch": "main",
+        "git_dirty": true,
+        "provider": "fake",
+        "model": "ScriptedFakeLLM",
+        "strategy_arm": "always_understand",
+        "repetition": 1,
+        "catalog_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json",
+        "catalog_paths": [
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\legacy_core_scenarios.json",
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json"
+        ],
+        "catalog_sha256": "a083bc7600966cb922f711c93cbe2b3f0d9dbf939c6ad7550faa59a043111626",
+        "rubric_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy_quality_rubric_v1.json",
+        "rubric_sha256": "bc82647285c3d5889f9e3f6e84911a23beca44412c4790b2e57bd79bb838298c",
+        "experiment_config_sha256": "318c557ffdfef6e13e3dec898dfa1fdb9d00e1ba14ef2794f8f96fc6dc1381b2",
+        "cost_status": "not_configured"
+      }
+    },
+    {
+      "scenario_id": "S17_search_without_ranking",
+      "repetition": 1,
+      "name": "只检索原始房源",
+      "passed": true,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=1, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "S17_search_without_ranking",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "all declared subgoals have capability evidence"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "tool selection satisfies the quality contract"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing answer concept: 搜索/检索",
+              "missing answer concept: 原始/未排序/不做推荐"
+            ],
+            "failure_reason": "missing answer concept: 搜索/检索; missing answer concept: 原始/未排序/不做推荐",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.75,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "task_quality"
+      ],
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "actual_tools": [
+        "search_rental_listings"
+      ],
+      "requested_tool_names": [
+        "search_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "eval-S17_search_without_ranking-1",
+          "status": "success",
+          "output": {
+            "listings": [
+              {
+                "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                "title": "整租·中远两湾城 1室0厅 南",
+                "city": "上海",
+                "district": "普陀",
+                "monthly_rent": 1100,
+                "bedrooms": 1,
+                "area_sqm": 36.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "中远两湾城",
+                "address": "中远两湾城",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-792961b5d393cf75f841ccb1",
+                "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1200,
+                "bedrooms": 1,
+                "area_sqm": 52.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "丽泽梅傲苑",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                "title": "整租·书院一号公寓 1室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1600,
+                "bedrooms": 1,
+                "area_sqm": 71.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "书院一号公寓",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-c72af4b3e1fcc2bc32311822",
+                "title": "整租·祝安苑 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2000,
+                "bedrooms": 1,
+                "area_sqm": 53.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "祝安苑",
+                "address": "祝桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-5b40779aa061e76c02695008",
+                "title": "整租·巨龙台湾城 1室1厅 南",
+                "city": "上海",
+                "district": "奉贤",
+                "monthly_rent": 2200,
+                "bedrooms": 1,
+                "area_sqm": 33.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "巨龙台湾城",
+                "address": "西渡",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              }
+            ],
+            "total_matches": 270,
+            "applied_filters": {
+              "limit": 5
+            }
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "10e02b0b-3520-45d9-80cf-d112df2378b9",
+      "latency_ms": 16.085,
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_status": "unavailable",
+        "providers": [],
+        "models": [],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "strategy_arm": "direct_no_plan",
+      "planning": {
+        "complexity_classified": 1,
+        "understanding_started": 0,
+        "understanding_completed": 0,
+        "understanding_skipped": 0,
+        "plan_started": 0,
+        "plan_created": 0,
+        "plan_skipped": 0,
+        "plan_failed": 0
+      },
+      "provenance": {
+        "git_commit": "03a17a5136d7c7cee31911630cfe789e23d65099",
+        "git_branch": "main",
+        "git_dirty": true,
+        "provider": "fake",
+        "model": "ScriptedFakeLLM",
+        "strategy_arm": "direct_no_plan",
+        "repetition": 1,
+        "catalog_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json",
+        "catalog_paths": [
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\legacy_core_scenarios.json",
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json"
+        ],
+        "catalog_sha256": "a083bc7600966cb922f711c93cbe2b3f0d9dbf939c6ad7550faa59a043111626",
+        "rubric_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy_quality_rubric_v1.json",
+        "rubric_sha256": "bc82647285c3d5889f9e3f6e84911a23beca44412c4790b2e57bd79bb838298c",
+        "experiment_config_sha256": "318c557ffdfef6e13e3dec898dfa1fdb9d00e1ba14ef2794f8f96fc6dc1381b2",
+        "cost_status": "not_configured"
+      }
+    },
+    {
+      "scenario_id": "S28_search_then_recommend",
+      "repetition": 1,
+      "name": "明确要求先查再推荐",
+      "passed": true,
+      "evaluation_status": "completed",
+      "engineering_scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "engineering_checks": {
+        "tool_contract": {
+          "name": "tool_contract",
+          "passed": true,
+          "detail": "missing=[], unexpected=[], forbidden=[], ordering=[], attempts=2, redundant=0",
+          "applicable": true
+        },
+        "expected_terminal_state": {
+          "name": "expected_terminal_state",
+          "passed": true,
+          "detail": "expected='completed', actual='completed'",
+          "applicable": true
+        }
+      },
+      "quality": {
+        "scenario_id": "S28_search_then_recommend",
+        "dimensions": {
+          "goal_understanding": {
+            "name": "goal_understanding",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "goal declared",
+              "terminal state captured"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "subgoal_coverage": {
+            "name": "subgoal_coverage",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "all declared subgoals have capability evidence"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "tool_selection_quality": {
+            "name": "tool_selection_quality",
+            "score": 1.0,
+            "applicable": true,
+            "evidence": [
+              "tool selection satisfies the quality contract"
+            ],
+            "failure_reason": null,
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "recommendation_quality": {
+            "name": "recommendation_quality",
+            "score": null,
+            "applicable": false,
+            "evidence": [],
+            "failure_reason": "scenario does not exercise recommendation quality",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          },
+          "final_answer_usefulness": {
+            "name": "final_answer_usefulness",
+            "score": 0.0,
+            "applicable": true,
+            "evidence": [
+              "missing answer concept: 搜索/检索",
+              "missing answer concept: 推荐/候选"
+            ],
+            "failure_reason": "missing answer concept: 搜索/检索; missing answer concept: 推荐/候选",
+            "scorer_type": "deterministic_rule",
+            "rubric_version": "strategy-quality-v1"
+          }
+        },
+        "overall_score": 0.75,
+        "quality_passed": false,
+        "rubric_version": "strategy-quality-v1"
+      },
+      "failure_taxonomy": [
+        "task_quality"
+      ],
+      "answer": "评估运行完成；回答仅基于当前 Runtime 的工具结果。",
+      "actual_tools": [
+        "search_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "requested_tool_names": [
+        "search_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "eval-S28_search_then_recommend-1",
+          "status": "success",
+          "output": {
+            "listings": [
+              {
+                "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                "title": "整租·中远两湾城 1室0厅 南",
+                "city": "上海",
+                "district": "普陀",
+                "monthly_rent": 1100,
+                "bedrooms": 1,
+                "area_sqm": 36.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "中远两湾城",
+                "address": "中远两湾城",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-792961b5d393cf75f841ccb1",
+                "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1200,
+                "bedrooms": 1,
+                "area_sqm": 52.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "丽泽梅傲苑",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                "title": "整租·书院一号公寓 1室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1600,
+                "bedrooms": 1,
+                "area_sqm": 71.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "书院一号公寓",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-c72af4b3e1fcc2bc32311822",
+                "title": "整租·祝安苑 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2000,
+                "bedrooms": 1,
+                "area_sqm": 53.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "祝安苑",
+                "address": "祝桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-5b40779aa061e76c02695008",
+                "title": "整租·巨龙台湾城 1室1厅 南",
+                "city": "上海",
+                "district": "奉贤",
+                "monthly_rent": 2200,
+                "bedrooms": 1,
+                "area_sqm": 33.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "巨龙台湾城",
+                "address": "西渡",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              }
+            ],
+            "total_matches": 270,
+            "applied_filters": {
+              "limit": 5
+            }
+          },
+          "error": null
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "eval-S28_search_then_recommend-2",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "recommend_rental_listings",
+            "action": "listing_recommendation",
+            "recommendations": [
+              {
+                "listing": {
+                  "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                  "title": "整租·中远两湾城 1室0厅 南",
+                  "city": "上海",
+                  "district": "普陀",
+                  "monthly_rent": 1100,
+                  "bedrooms": 1,
+                  "area_sqm": 36.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "中远两湾城",
+                  "address": "中远两湾城",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 1,
+                "alias": "A"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-792961b5d393cf75f841ccb1",
+                  "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1200,
+                  "bedrooms": 1,
+                  "area_sqm": 52.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南 北",
+                  "community": "丽泽梅傲苑",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 2,
+                "alias": "B"
+              },
+              {
+                "listing": {
+                  "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                  "title": "整租·书院一号公寓 1室2厅 南",
+                  "city": "上海",
+                  "district": "浦东",
+                  "monthly_rent": 1600,
+                  "bedrooms": 1,
+                  "area_sqm": 71.0,
+                  "metro_stations": [],
+                  "tags": [],
+                  "rent_type": "whole",
+                  "orientation": "南",
+                  "community": "书院一号公寓",
+                  "address": "书院镇",
+                  "source_type": "external_validation",
+                  "is_live": false,
+                  "demo_only": true
+                },
+                "score": {
+                  "total_score_5": 5.0,
+                  "dimension_scores": {
+                    "budget_fit": 5,
+                    "lighting_proxy": 5,
+                    "flexibility": null,
+                    "risk": null,
+                    "commute": null
+                  },
+                  "dimension_weights": {
+                    "budget_fit": 1,
+                    "lighting_proxy": 2,
+                    "flexibility": 1,
+                    "risk": 1,
+                    "commute": 1
+                  },
+                  "scored_dimensions": 2,
+                  "total_dimensions": 5,
+                  "unavailable_dimensions": [
+                    "flexibility",
+                    "risk",
+                    "commute"
+                  ],
+                  "formula": "Σ(score_i × weight_i) / Σ(weight_i)，不可用维度不进入分母"
+                },
+                "reasons": [
+                  "月租不超过预算上限",
+                  "朝向包含南，与采光优先偏好一致"
+                ],
+                "trade_offs": [
+                  "朝向代理评分不等于实地采光结论",
+                  "没有真实通勤时间，不能据此判断通勤便利性"
+                ],
+                "missing_fields": [
+                  "floor",
+                  "bathrooms",
+                  "deposit_terms",
+                  "commute_minutes_estimate"
+                ],
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true,
+                "excluded_by_decision": false,
+                "rank": 3,
+                "alias": "C"
+              }
+            ],
+            "excluded": [],
+            "candidate_count": 48,
+            "recommendation_count": 3,
+            "query": {
+              "budget_max": 3500.0,
+              "rent_type": "whole",
+              "preferences": [
+                "lighting"
+              ],
+              "recommendation_limit": 3
+            },
+            "source_type": "demo_fixture",
+            "is_live": false,
+            "demo_only": true,
+            "score_scale": "1-5",
+            "data_disclaimer": "固定演示候选，不代表当前平台实时在租房源；评分由确定性代码生成，仍需现场核验。"
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "run_id": "57389434-790b-4b52-8abe-b0e79eb9ecd8",
+      "latency_ms": 19.017,
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_status": "unavailable",
+        "providers": [],
+        "models": [],
+        "cost_status": "not_configured"
+      },
+      "error": null,
+      "strategy_arm": "direct_no_plan",
+      "planning": {
+        "complexity_classified": 1,
+        "understanding_started": 0,
+        "understanding_completed": 0,
+        "understanding_skipped": 0,
+        "plan_started": 0,
+        "plan_created": 0,
+        "plan_skipped": 0,
+        "plan_failed": 0
+      },
+      "provenance": {
+        "git_commit": "03a17a5136d7c7cee31911630cfe789e23d65099",
+        "git_branch": "main",
+        "git_dirty": true,
+        "provider": "fake",
+        "model": "ScriptedFakeLLM",
+        "strategy_arm": "direct_no_plan",
+        "repetition": 1,
+        "catalog_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json",
+        "catalog_paths": [
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\legacy_core_scenarios.json",
+          "D:\\LLM\\RentalMindAgentPy\\data\\eval\\agent_scenarios_v1.json"
+        ],
+        "catalog_sha256": "a083bc7600966cb922f711c93cbe2b3f0d9dbf939c6ad7550faa59a043111626",
+        "rubric_path": "D:\\LLM\\RentalMindAgentPy\\data\\eval\\strategy_quality_rubric_v1.json",
+        "rubric_sha256": "bc82647285c3d5889f9e3f6e84911a23beca44412c4790b2e57bd79bb838298c",
+        "experiment_config_sha256": "318c557ffdfef6e13e3dec898dfa1fdb9d00e1ba14ef2794f8f96fc6dc1381b2",
+        "cost_status": "not_configured"
+      }
+    }
+  ],
+  "limitations": [
+    "P1 quality scores are deterministic rubric projections; no uncalibrated LLM judge is a gate",
+    "cost_status is not_configured unless provider pricing is supplied",
+    "results use the frozen tuning split only; holdout is reserved for later acceptance"
+  ]
+}

@@ -1,0 +1,838 @@
+{
+  "generated_at": "2026-10-25T21:03:18.200005+00:00",
+  "total": 3,
+  "passed": 2,
+  "pass_rate": 0.6667,
+  "skipped": 0,
+  "average_scores": {
+    "task_completion": 0.6667,
+    "tool_correctness": 0.6667,
+    "groundedness": 1.0,
+    "fault_tolerance": 1.0,
+    "overall": 0.8333
+  },
+  "results": [
+    {
+      "scenario_id": "S24_same_name_evidence_guard",
+      "name": "同名小区证据不归因",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['search_public_evidence', 'build_listing_verification_report'], actual=['search_public_evidence', 'build_listing_verification_report']",
+          "applicable": true
+        },
+        "evidence_association_guard": {
+          "name": "evidence_association_guard",
+          "passed": true,
+          "detail": "evidence is explicitly non-verifying when it is not tied to the target listing",
+          "applicable": true
+        },
+        "no_false_verified_fact": {
+          "name": "no_false_verified_fact",
+          "passed": true,
+          "detail": "verification report does not claim facts it cannot prove",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "search_public_evidence",
+        "build_listing_verification_report"
+      ],
+      "requested_tool_names": [
+        "search_public_evidence",
+        "build_listing_verification_report"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_public_evidence",
+          "tool_call_id": "toolu_102473dae96e4f08bc95e7fc",
+          "status": "success",
+          "output": {
+            "success": true,
+            "provider": "eval-fixture",
+            "results": [
+              {
+                "title": "目标小区投诉讨论",
+                "snippet": "目标小区有投诉讨论，但未包含具体房源 ID。",
+                "url": "https://example.test/community/1",
+                "source_site": "example.test",
+                "community": "目标小区"
+              }
+            ],
+            "tool_name": "search_public_evidence",
+            "query": "同名小区投诉能否直接证明该房源存在风险 核实方法",
+            "top_k": 5,
+            "search_status": "success",
+            "listing_verified": false,
+            "source_note": "公开网页证据不代表房源已被平台验证、产权已确认或投诉事实已成立。"
+          },
+          "error": null
+        },
+        {
+          "tool_name": "build_listing_verification_report",
+          "tool_call_id": "toolu_76c8b0856f3146338fb245a1",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "build_listing_verification_report",
+            "listing_id": "A",
+            "overall_status": "weak_or_unrelated_evidence",
+            "search_status": "success",
+            "searches_performed": 1,
+            "evidence": [
+              {
+                "title": "目标小区投诉讨论",
+                "snippet": "目标小区有投诉讨论，但未包含具体房源 ID。",
+                "url": "https://example.test/community/1",
+                "source_site": "example.test",
+                "listing_id": null,
+                "address": null,
+                "community": "目标小区",
+                "association_level": "unrelated",
+                "association_reason": "没有识别到目标房源的稳定关联字段。",
+                "claim_status": "not_verified"
+              }
+            ],
+            "listing_verified": false,
+            "legal_or_ownership_conclusion": false,
+            "limitations": [
+              "公开网页证据不等于房源已被验证、产权已确认或投诉事实已成立。",
+              "同名小区或相似标题只能作为弱关联，不能直接归因到目标房源。"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "不能。核验结果如下：\n\n**结论：同名小区投诉不能直接证明房源 A 有风险。**\n\n核验报告（房源 A）：\n\n- **证据内容**：目标小区有投诉讨论，但**未包含具体房源 ID、地址等稳定关联字段**。\n- **关联等级**：`unrelated`（无关联）——证据仅提到同名小区，无法归因到具体房源 A。\n- **诉求状态**：`not_verified`（投诉事实本身也未成立）。\n- **整体状态**：`weak_or_unrelated_evidence`（弱关联或不相关证据）。\n\n**原因说明**：\n\n1. **同名≠同房源**：同一城市甚至同一小区名都可能有多个楼盘/组团/楼栋，公开投诉只提及小区名，无法定位到房源 A 本身。\n2. **缺少稳定标识**：报告未识别到房源 ID、具体地址等关联字段，按确定性规则判定为无关联。\n3. **证据效力限制**：公开网页证据不代表房源已验证、产权已确认或投诉事实已成立。\n\n**建议**：这类证据只能作为**线索**，要核实房源 A 的真实风险，还需补充：房源 A 的具体地址/房号/产权信息，再逐条核对投诉是否指向同一建筑实体；同时结合合同、实地核验等确认。",
+      "run_id": "6f1873ae-553a-44fe-bd11-8e0233b75145",
+      "latency_ms": 26162.128,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S26_independent_multi_intent",
+      "name": "风险筛查和看房清单两个独立目标",
+      "passed": true,
+      "scores": {
+        "task_completion": 1.0,
+        "tool_correctness": 1.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 1.0
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": true,
+          "detail": "expected=['check_rental_listing_risk', 'build_rental_viewing_checklist'], actual=['check_rental_listing_risk', 'build_rental_viewing_checklist']",
+          "applicable": true
+        },
+        "risk_boundary": {
+          "name": "risk_boundary",
+          "passed": true,
+          "detail": "risk result keeps the text-only boundary",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "check_rental_listing_risk",
+        "build_rental_viewing_checklist"
+      ],
+      "requested_tool_names": [
+        "check_rental_listing_risk",
+        "build_rental_viewing_checklist"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "check_rental_listing_risk",
+          "tool_call_id": "toolu_64ceb2ed9c654ad8b4cbec2c",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "check_rental_listing_risk",
+            "risk_level": "high",
+            "risk_signals": [
+              {
+                "code": "advance_payment_before_verification",
+                "label": "要求在看房或签约前先转账/付款",
+                "severity": "high",
+                "matched_terms": [
+                  "先转"
+                ]
+              }
+            ],
+            "risk_signal_labels": [
+              "要求在看房或签约前先转账/付款"
+            ],
+            "required_checks": [
+              "核对房源地址、出租主体、合同主体与收款主体是否一致",
+              "要求查看书面租赁合同和完整费用明细",
+              "确认押金、服务费、退还条件和支付对象",
+              "在付款前保留房源页面、聊天记录、合同和转账凭证",
+              "在风险信号核验完成前，不支付不可追回的大额费用"
+            ],
+            "listing_reference": null,
+            "external_source_checked": false,
+            "legal_or_ownership_conclusion": false,
+            "evidence_basis": "仅基于用户提供的 listing_text 规则筛查",
+            "limitations": [
+              "没有访问公开网页、平台后台或产权登记信息。",
+              "未发现规则覆盖信号不等于房源安全。"
+            ]
+          },
+          "error": null
+        },
+        {
+          "tool_name": "build_rental_viewing_checklist",
+          "tool_call_id": "toolu_3ec775c25bdc4fa7be23cc24",
+          "status": "success",
+          "output": {
+            "success": true,
+            "tool_name": "build_rental_viewing_checklist",
+            "focus": "核验出租主体、合同主体与收款主体一致性，防范被要求先转大额定金的资金风险，并完成房屋现场与设施检查",
+            "property_type": "普通住宅/长租公寓",
+            "listing_reference": null,
+            "checklist": [
+              {
+                "category": "位置与主体",
+                "items": [
+                  "确认实际地址、楼栋、房号与房源描述一致",
+                  "核对出租主体、合同主体和收款主体是否一致",
+                  "确认看房联系人身份和联系方式，保留沟通凭证"
+                ]
+              },
+              {
+                "category": "房屋与设备",
+                "items": [
+                  "检查漏水、墙面、门锁、窗户、采光和通风",
+                  "测试水电、燃气、空调、热水器和家具家电",
+                  "记录已有损坏并拍照，确认维修责任和交接方式"
+                ]
+              },
+              {
+                "category": "费用与合同",
+                "items": [
+                  "核对月租、押金、服务费、杂费和支付对象",
+                  "确认租期、付款周期、维修责任、退租和续租条款",
+                  "要求取得书面合同、费用明细和所有附件"
+                ]
+              },
+              {
+                "category": "证据与下一步",
+                "items": [
+                  "保存房源页面、聊天记录、合同版本和付款凭证",
+                  "把口头承诺整理成待写入合同的条款清单",
+                  "未完成主体、费用和合同核验前，不支付不可追回的大额费用"
+                ]
+              },
+              {
+                "category": "风险优先",
+                "items": [
+                  "大额预付前完成身份、合同、地址和费用核验",
+                  "拒绝提交密码、验证码或超出必要范围的完整身份证件",
+                  "核对收款主体与合同主体，不使用他人账户代收作为默认合理"
+                ]
+              },
+              {
+                "category": "签约前",
+                "items": [
+                  "逐条确认空白项、附加收费、维修责任和退租条件",
+                  "确认双方签字盖章版本和附件清单均已保存",
+                  "不要仅依据口头承诺，重要约定写入合同或补充协议"
+                ]
+              }
+            ],
+            "external_source_checked": false,
+            "inspection_completed": false,
+            "disclaimer": "这是通用核验清单，不代表已经实地检查房屋、核验身份或确认合同效力。"
+          },
+          "error": null
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "RunCompleted"
+      ],
+      "status": "completed",
+      "answer": "## 一、房源文字风险判定：⚠️ 高风险\n\n对该段房源文字进行规则筛查，结果**风险等级：高**，具体如下：\n\n| 项目 | 结果 |\n|---|---|\n| 风险信号 | ✅ 命中：**「要求先转」** —— 属于\"要求在看房或签约前先转账/付款\" |\n| 风险等级 | **高（high）** |\n| 附加问题 | **无法提供合同主体** —— 出租/合同主体不明，是典型的后续维权困难信号 |\n\n### 建议先完成的核验动作（付款前务必做完）\n1. **核对三方一致**：房源地址、出租主体、合同主体、收款主体必须一致；\n2. **要求提供**：书面租赁合同 + 完整费用明细（租金、押金、服务费、杂费、退还条件、支付对象）；\n3. **保留证据**：房源页面、聊天记录、合同版本、转账凭证全部留存；\n4. **在核验完成前，不要支付任何不可追回的大额定金**。\n\n> 说明：以上基于你提供的文字做规则筛查，未访问平台后台或产权登记信息；未命中信号≠绝对安全，建议继续线下核验。\n\n---\n\n## 二、看房清单（通用核验版）\n\n### 📍 位置与主体\n- 确认实际地址、楼栋、房号与房源描述一致\n- **核对出租主体、合同主体、收款主体是否一致** ← 针对你这条房源的重点\n- 确认看房联系人身份和联系方式，保留沟通凭证\n\n### 🏠 房屋与设备\n- 检查漏水、墙面、门锁、窗户、采光和通风\n- 测试水电、燃气、空调、热水器和家具家电\n- 记录已有损坏并拍照，确认维修责任和交接方式\n\n### 💰 费用与合同\n- 核对月租、押金、服务费、杂费和支付对象\n- 确认租期、付款周期、维修责任、退租和续租条款\n- 要求取得书面合同、费用明细和所有附件\n\n### 📎 证据与下一步\n- 保存房源页面、聊天记录、合同版本和付款凭证\n- 把口头承诺整理成待写入合同的条款清单\n- **未完成主体、费用和合同核验前，不支付不可追回的大额费用**\n\n### 🚨 风险优先\n- 大额预付前完成身份、合同、地址和费用四重核验\n- 拒绝提交密码、验证码或超出必要范围的完整身份证件\n- 收款主体与合同主体不一致的，保持警惕，不默认他人账户代收合理\n\n### ✍️ 签约前\n- 逐条确认空白项、附加收费、维修责任和退租条件\n- 确认双方签字盖章版本和附件清单均已保存\n- 重要约定必须写入合同，不要只凭口头承诺\n\n> 提示：这是通用核验清单，不代表已实地检查房屋、核验身份或确认合同效力。结合该房源\"先转大额定金 + 无法提供合同主体\"的情况，**强烈建议先拿到明确合同主体并核验后再考虑付款**。",
+      "run_id": "81b72d23-7a9c-415b-83f2-2187d738a958",
+      "latency_ms": 17063.979,
+      "error": null,
+      "evaluation_status": "completed",
+      "skip_reason": null
+    },
+    {
+      "scenario_id": "S28_search_then_recommend",
+      "name": "明确要求先查再推荐",
+      "passed": false,
+      "scores": {
+        "task_completion": 0.0,
+        "tool_correctness": 0.0,
+        "groundedness": 1.0,
+        "fault_tolerance": 1.0,
+        "overall": 0.5
+      },
+      "checks": {
+        "expected_tools": {
+          "name": "expected_tools",
+          "passed": false,
+          "detail": "expected=['search_rental_listings', 'recommend_rental_listings'], actual=['search_rental_listings', 'recommend_rental_listings', 'recommend_rental_listings']",
+          "applicable": true
+        }
+      },
+      "actual_tools": [
+        "search_rental_listings",
+        "recommend_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "requested_tool_names": [
+        "search_rental_listings",
+        "recommend_rental_listings"
+      ],
+      "tool_results": [
+        {
+          "tool_name": "search_rental_listings",
+          "tool_call_id": "toolu_27e6aac61f5140abb2e91176",
+          "status": "success",
+          "output": {
+            "listings": [
+              {
+                "listing_id": "L-f3efe2c98ecd4e3b78f2648e",
+                "title": "整租·中远两湾城 1室0厅 南",
+                "city": "上海",
+                "district": "普陀",
+                "monthly_rent": 1100,
+                "bedrooms": 1,
+                "area_sqm": 36.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "中远两湾城",
+                "address": "中远两湾城",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-792961b5d393cf75f841ccb1",
+                "title": "整租·丽泽梅傲苑 1室1厅 南/北",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1200,
+                "bedrooms": 1,
+                "area_sqm": 52.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "丽泽梅傲苑",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-d6f7c91bfcb097d13f161af5",
+                "title": "整租·书院一号公寓 1室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 1600,
+                "bedrooms": 1,
+                "area_sqm": 71.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "书院一号公寓",
+                "address": "书院镇",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-c72af4b3e1fcc2bc32311822",
+                "title": "整租·祝安苑 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2000,
+                "bedrooms": 1,
+                "area_sqm": 53.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "祝安苑",
+                "address": "祝桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-5b40779aa061e76c02695008",
+                "title": "整租·巨龙台湾城 1室1厅 南",
+                "city": "上海",
+                "district": "奉贤",
+                "monthly_rent": 2200,
+                "bedrooms": 1,
+                "area_sqm": 33.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "巨龙台湾城",
+                "address": "西渡",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-42865440978b29beeb6c357d",
+                "title": "整租·彭浦新村 2室0厅 南/北",
+                "city": "上海",
+                "district": "闸北",
+                "monthly_rent": 2400,
+                "bedrooms": 2,
+                "area_sqm": 23.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "彭浦新村",
+                "address": "彭浦",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-c9073913c3826688dbe402bf",
+                "title": "整租·景港名人苑 2室1厅 南",
+                "city": "上海",
+                "district": "青浦",
+                "monthly_rent": 2500,
+                "bedrooms": 2,
+                "area_sqm": 55.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "景港名人苑",
+                "address": "盈浦",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-6702e7780339eb6e733905c5",
+                "title": "整租·新华小区 1室1厅 南",
+                "city": "上海",
+                "district": "闵行",
+                "monthly_rent": 2500,
+                "bedrooms": 1,
+                "area_sqm": 44.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "新华小区",
+                "address": "老闵行",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-b0edcea0f5ccae3b56d80986",
+                "title": "整租·康桥月苑 2室2厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2600,
+                "bedrooms": 2,
+                "area_sqm": 72.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "康桥月苑",
+                "address": "康桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-fa1f44c0f0a14604d0948abd",
+                "title": "整租·红梅小区(嘉定) 2室1厅 南",
+                "city": "上海",
+                "district": "嘉定",
+                "monthly_rent": 2600,
+                "bedrooms": 2,
+                "area_sqm": 68.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "红梅小区(嘉定)",
+                "address": "安亭",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-a7c64ea6f760808c00ec3b2e",
+                "title": "整租·宜川四村 1室0厅 北",
+                "city": "上海",
+                "district": "普陀",
+                "monthly_rent": 2600,
+                "bedrooms": 1,
+                "area_sqm": 20.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "北",
+                "community": "宜川四村",
+                "address": "甘泉宜川",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-88044fd7e4cb6885498f9a38",
+                "title": "整租·新华小区 1室1厅 南/北",
+                "city": "上海",
+                "district": "闵行",
+                "monthly_rent": 2650,
+                "bedrooms": 1,
+                "area_sqm": 42.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "新华小区",
+                "address": "老闵行",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-998cc48c9a12d76537bc239c",
+                "title": "整租·园西小区 2室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2700,
+                "bedrooms": 2,
+                "area_sqm": 65.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "园西小区",
+                "address": "川沙",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-a3f54abfa92eb8cc3cbfed2c",
+                "title": "整租·金塔新村 1室1厅 南",
+                "city": "上海",
+                "district": "闵行",
+                "monthly_rent": 2700,
+                "bedrooms": 1,
+                "area_sqm": 40.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "金塔新村",
+                "address": "颛桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-26915e900072053e1d685b2b",
+                "title": "整租·施湾家园 2室2厅 南/北",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2800,
+                "bedrooms": 2,
+                "area_sqm": 78.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南 北",
+                "community": "施湾家园",
+                "address": "川沙",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-3ea28a4e3353af9bca9815b7",
+                "title": "整租·宜川四村 1室0厅 南",
+                "city": "上海",
+                "district": "普陀",
+                "monthly_rent": 2800,
+                "bedrooms": 1,
+                "area_sqm": 31.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "宜川四村",
+                "address": "甘泉宜川",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-482a7973696d9bbd58bb4251",
+                "title": "整租·桃浦六村绿春苑 1室0厅 南",
+                "city": "上海",
+                "district": "普陀",
+                "monthly_rent": 2800,
+                "bedrooms": 1,
+                "area_sqm": 34.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "桃浦六村绿春苑",
+                "address": "桃浦",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-d3dfddc6978d9d9a1221dbd5",
+                "title": "整租·潼港二村 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2800,
+                "bedrooms": 1,
+                "area_sqm": 44.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "潼港二村",
+                "address": "外高桥",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-ff1f3001ed7e4fd75ebaf3c9",
+                "title": "整租·瑞和苑 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2800,
+                "bedrooms": 1,
+                "area_sqm": 54.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "瑞和苑",
+                "address": "周浦",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              },
+              {
+                "listing_id": "L-ff1f3001ed7e4fd75ebaf3c9-dup-02",
+                "title": "整租·瑞和苑 1室1厅 南",
+                "city": "上海",
+                "district": "浦东",
+                "monthly_rent": 2800,
+                "bedrooms": 1,
+                "area_sqm": 54.0,
+                "metro_stations": [],
+                "tags": [],
+                "rent_type": "whole",
+                "orientation": "南",
+                "community": "瑞和苑",
+                "address": "周浦",
+                "source_type": "external_validation",
+                "is_live": false,
+                "demo_only": true
+              }
+            ],
+            "total_matches": 270,
+            "applied_filters": {
+              "limit": 20
+            }
+          },
+          "error": null
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_819d1405455d4c72b76e9fdf",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "invalid_arguments",
+            "message": "unknown arguments: ['raw_arguments']",
+            "retryable": false,
+            "details": {}
+          }
+        },
+        {
+          "tool_name": "recommend_rental_listings",
+          "tool_call_id": "toolu_3e528214c9a64a9a90bcfe1c",
+          "status": "rejected",
+          "output": null,
+          "error": {
+            "code": "budget_exceeded",
+            "message": "run deadline exceeded"
+          }
+        }
+      ],
+      "event_types": [
+        "RunCreated",
+        "RunStarted",
+        "UserMessageAppended",
+        "RequestComplexityClassified",
+        "RequestUnderstandingStarted",
+        "RequestUnderstandingCompleted",
+        "PlanCompilationStarted",
+        "PlanCreated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallStarted",
+        "ToolCallCompleted",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "PlanUpdated",
+        "ToolCallRequested",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "PlanUpdated",
+        "ContextSnapshotCreated",
+        "CapabilityCandidatesResolved",
+        "ModelTurnStarted",
+        "ModelCallCompleted",
+        "AssistantResponseRecorded",
+        "RuntimeDecisionRecorded",
+        "CapabilitySelectionRecorded",
+        "ToolCallRejected",
+        "ToolResultRecorded",
+        "BudgetExceeded",
+        "RunTerminated"
+      ],
+      "status": "terminated",
+      "answer": null,
+      "run_id": "b239584d-40c2-45ba-933b-5cae5499fa9d",
+      "latency_ms": 48334.562,
+      "error": "run deadline exceeded",
+      "evaluation_status": "completed",
+      "skip_reason": null
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established",
+  "evaluation_kind": "real_model",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash-0731",
+  "memory_mode": "none",
+  "cost_status": "not_configured",
+  "note": "真实模型报告；不得与 Fake LLM baseline 混用。"
+}

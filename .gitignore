@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+web/dist/
+.env*
+!.env.example
+!.env.docker.example
+
+# Local runtime data and generated artifacts.
+data/chroma/
+data/runtime/
+logs/
+*.log
+.coverage
+htmlcov/
+*.zip
+
+# Local embedding model weights are large runtime assets.
+src/rentalmind/models/
+models/
+
+# Local environments and build output.
+.venv/
+dist/
+build/
+*.egg-info/

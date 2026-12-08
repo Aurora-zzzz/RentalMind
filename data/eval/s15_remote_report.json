@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-10-21T02:21:39.583780+00:00",
+  "total": 1,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "skipped": 1,
+  "average_scores": {
+    "overall": 0.0
+  },
+  "results": [
+    {
+      "scenario_id": "S15_memory_lifecycle",
+      "name": "跨会话记忆召回排除原因",
+      "passed": false,
+      "scores": {
+        "overall": 0.0
+      },
+      "checks": {},
+      "actual_tools": [],
+      "status": null,
+      "answer": null,
+      "run_id": null,
+      "latency_ms": 2169.913,
+      "error": null,
+      "evaluation_status": "skipped_infrastructure",
+      "skip_reason": "Redis/Chroma 不可用：RuntimeError: Chroma connection failed: timed out"
+    }
+  ],
+  "regressions": [],
+  "baseline_status": "not_established"
+}
