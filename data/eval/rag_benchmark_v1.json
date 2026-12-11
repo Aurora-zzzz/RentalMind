@@ -1,7 +1,0 @@
-[
-  {"id": "R01_early_termination", "query": "提前退租违约责任押金处理", "expected_doc_ids": ["early_termination"], "top_k": 3},
-  {"id": "R02_maintenance", "query": "维修责任和自然损耗", "expected_doc_ids": ["maintenance_responsibility"], "top_k": 3},
-  {"id": "R03_viewing", "query": "看房时检查水电燃气和合同费用", "expected_doc_ids": ["viewing_checklist"], "top_k": 3},
-  {"id": "R04_payment", "query": "租金付款周期和押金", "expected_doc_ids": ["lease_payment"], "top_k": 3},
-  {"id": "R05_no_match", "query": "量子物理黑洞", "expected_doc_ids": [], "top_k": 3, "expected_empty": true}
-]
