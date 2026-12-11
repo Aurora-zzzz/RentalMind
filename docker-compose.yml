@@ -1,0 +1,140 @@
+# RentalMindAgentPy 的轻量运行入口。
+#
+# 本项目包含一个长期运行的 HTTP API 服务和一个可重复使用的一次性脚本服务。
+# 两者共用已有依赖镜像和 RentalMind 基础设施，不重新构建或启动第二套 Redis/Chroma。
+
+services:
+  rentalmind-agent-py:
+    image: ${RENTALMIND_BASE_IMAGE:-echomind-echomind:latest}
+    working_dir: /app
+    entrypoint: ["python"]
+    command:
+      - -c
+      - >-
+        import asyncio;
+        from rentalmind.memory.config import MemoryConfig;
+        from rentalmind.memory.embeddings import build_embedding_provider;
+        config = MemoryConfig.from_env();
+        provider = build_embedding_provider(config);
+        vector = asyncio.run(provider.embed_query("上海浦东两室一厅租房"));
+        print(f"runtime=ok provider={provider.provider_name} model={provider.model_name} dimension={len(vector)}")
+    env_file:
+      # 默认读取本项目自己的 .env。需要外部注入配置时，可通过
+      # RENTALMIND_SHARED_ENV_FILE 显式覆盖，但不能依赖旧 EchoMind .env。
+      - ${RENTALMIND_SHARED_ENV_FILE:-.env}
+    environment:
+      PYTHONPATH: /app/src
+      EMBEDDING_PROVIDER: bge
+      EMBEDDING_MODEL: bge-base-zh-v1.5
+      EMBEDDING_MODEL_PATH: /app/models/bge-base-zh-v1.5
+      EMBEDDING_DIMENSION: "768"
+      MEMORY_NAMESPACE: ${MEMORY_NAMESPACE:-rentalmindpy}
+      CHROMA_MODE: remote
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: "8000"
+      CHROMA_PROFILE_COLLECTION: ${CHROMA_PROFILE_COLLECTION:-rentalmindpy_profile_v2}
+      CHROMA_EPISODIC_COLLECTION: ${CHROMA_EPISODIC_COLLECTION:-rentalmindpy_episodic_v2}
+      CHROMA_KNOWLEDGE_COLLECTION: ${CHROMA_KNOWLEDGE_COLLECTION:-rentalmindpy_knowledge_v1}
+      REDIS_URL: "${REDIS_URL:-redis://redis:6379/1}"
+    volumes:
+      - ./:/app
+      # 不复制模型；沿用旧项目约定，把新项目中的模型目录挂到容器 /app/models。
+      - ./src/rentalmind/models:/app/models:ro
+    networks:
+      - rentalmind-shared
+
+  # 长期运行的 HTTP Agent。它与一次性脚本服务共用镜像、源码挂载、模型
+  # 和 RentalMind Redis/Chroma，但拥有独立端口和 restart 策略。
+  rentalmind-api:
+    image: ${RENTALMIND_BASE_IMAGE:-echomind-echomind:latest}
+    working_dir: /app
+    command:
+      - uvicorn
+      - rentalmind.api.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    env_file:
+      - ${RENTALMIND_SHARED_ENV_FILE:-.env}
+    environment:
+      PYTHONPATH: /app/src
+      EMBEDDING_PROVIDER: bge
+      EMBEDDING_MODEL: bge-base-zh-v1.5
+      EMBEDDING_MODEL_PATH: /app/models/bge-base-zh-v1.5
+      EMBEDDING_DIMENSION: "768"
+      MEMORY_NAMESPACE: ${MEMORY_NAMESPACE:-rentalmindpy}
+      CHROMA_MODE: remote
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: "8000"
+      CHROMA_PROFILE_COLLECTION: ${CHROMA_PROFILE_COLLECTION:-rentalmindpy_profile_v2}
+      CHROMA_EPISODIC_COLLECTION: ${CHROMA_EPISODIC_COLLECTION:-rentalmindpy_episodic_v2}
+      CHROMA_KNOWLEDGE_COLLECTION: ${CHROMA_KNOWLEDGE_COLLECTION:-rentalmindpy_knowledge_v1}
+      REDIS_URL: "${REDIS_URL:-redis://redis:6379/1}"
+      RENTALMIND_MEMORY_MODE: ${RENTALMIND_MEMORY_MODE:-remote}
+      RENTALMIND_API_MAX_CONCURRENT_RUNS: ${RENTALMIND_API_MAX_CONCURRENT_RUNS:-4}
+      RENTALMIND_API_EVENT_LOG_MAX_RUNS: ${RENTALMIND_API_EVENT_LOG_MAX_RUNS:-1000}
+      RENTALMIND_API_REQUEST_TIMEOUT_SECONDS: ${RENTALMIND_API_REQUEST_TIMEOUT_SECONDS:-180}
+      RENTALMIND_RUNTIME_PERSISTENCE: ${RENTALMIND_RUNTIME_PERSISTENCE:-redis}
+      RENTALMIND_RUNTIME_NAMESPACE: ${RENTALMIND_RUNTIME_NAMESPACE:-rentalmind:runtime}
+      RENTALMIND_RUNTIME_LOCK_TTL_SECONDS: ${RENTALMIND_RUNTIME_LOCK_TTL_SECONDS:-90}
+      RENTALMIND_RUNTIME_RETENTION_SECONDS: ${RENTALMIND_RUNTIME_RETENTION_SECONDS:-604800}
+      RENTALMIND_RUNTIME_RECOVER_ON_STARTUP: ${RENTALMIND_RUNTIME_RECOVER_ON_STARTUP:-true}
+      RENTALMIND_ALLOWED_ORIGINS: ${RENTALMIND_ALLOWED_ORIGINS:-http://localhost:5173}
+    ports:
+      - "${RENTALMIND_API_PORT:-18020}:8000"
+    volumes:
+      - ./:/app
+      - ./src/rentalmind/models:/app/models:ro
+    restart: unless-stopped
+    networks:
+      - rentalmind-shared
+    healthcheck:
+      test:
+        ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=5)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # Authoritative container acceptance.  It uses the same reusable image,
+  # mounted source and external RentalMind network as the API, but never
+  # depends on the host Python environment or silently skips integration.
+  rentalmind-verify:
+    profiles: ["verify"]
+    image: ${RENTALMIND_BASE_IMAGE:-echomind-echomind:latest}
+    working_dir: /app
+    entrypoint: ["python"]
+    command: ["scripts/check_container.py"]
+    env_file:
+      - ${RENTALMIND_SHARED_ENV_FILE:-.env}
+    environment:
+      PYTHONPATH: /app/src
+      RENTALMIND_CONTAINER_MODE: "1"
+      RENTALMIND_RUN_INTEGRATION: "1"
+      RENTALMIND_API_BASE_URL: http://rentalmind-api:8000
+      EMBEDDING_PROVIDER: hash
+      EMBEDDING_MODEL: hash-v1
+      EMBEDDING_DIMENSION: "64"
+      MEMORY_NAMESPACE: ${MEMORY_NAMESPACE:-rentalmindpy}
+      CHROMA_MODE: remote
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: "8000"
+      CHROMA_PROFILE_COLLECTION: ${CHROMA_PROFILE_COLLECTION:-rentalmindpy_profile_v2}
+      CHROMA_EPISODIC_COLLECTION: ${CHROMA_EPISODIC_COLLECTION:-rentalmindpy_episodic_v2}
+      REDIS_URL: "${REDIS_URL:-redis://redis:6379/1}"
+    volumes:
+      - ./:/app
+      - ./src/rentalmind/models:/app/models:ro
+    depends_on:
+      rentalmind-api:
+        condition: service_healthy
+    networks:
+      - rentalmind-shared
+
+networks:
+  rentalmind-shared:
+    external: true
+    # RentalMind 的 Redis/Chroma 已经由 D:\LLM\RentalMind 启动，
+    # 它们在该外部网络中分别提供 redis 和 chromadb 服务别名。
+    name: ${RENTALMIND_DOCKER_NETWORK:-rentalmind_rentalmind-network}
