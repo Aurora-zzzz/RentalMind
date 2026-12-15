@@ -18,6 +18,7 @@ from ..context.compactor import RunContextCompactor
 from ..context.provider import ContextProvider
 from ..llm.protocol import LLMClient, model_activity, respond_with_activity
 from ..memory.contracts import MemoryReader, MemoryWriter
+from ..privacy import redact_pii
 from ..memory.models import MemoryQuery, MemoryWriteRequest, WorkingTurn
 from ..tools.executor import ToolExecutor
 from ..tools.spec import ToolError, ToolResult
@@ -268,6 +269,8 @@ class Runtime:
                     "provider_metadata": response.provider_metadata, "purpose": self.purpose,
                     "duration_ms": (self.clock() - started) * 1000,
                 })
+            if not ids:
+                message = replace(message, content=redact_pii(message.content))
             state = self._emit(state, EventType.ASSISTANT_RESPONSE_RECORDED, {"message": message.to_dict()})
             if not ids:
                 return self._emit(state, EventType.RUN_COMPLETED, {
@@ -290,10 +293,16 @@ class Runtime:
 
     async def _build_context(self, state, memory, live_message, durable_message):
         compactor = self.context_compactor
-        projection = None
+        def assemble(messages=None, *, apply_budget=True, current_state=state):
+            return self.context_assembler.build(
+                current_state, memory_result=memory, preserve_transcript=compactor is not None,
+                transcript_messages=messages, apply_budget=apply_budget,
+            )
+
         if compactor:
-            measured = self.context_assembler.build(state, memory_result=memory, apply_budget=False)
             previous = state.context_compaction or RunContextCompactionState()
+            effective = compactor.project(state, previous)
+            measured = assemble(effective, apply_budget=False)
             if compactor.should_compact(state=state, context=measured, compaction_state=previous):
                 state = self._emit(state, EventType.CONTEXT_COMPACTION_STARTED, {
                     "iteration": state.iteration_count + 1, "before_estimated_tokens": measured.estimated_tokens,
@@ -301,6 +310,11 @@ class Runtime:
                 projection, updated = await compactor.compact(
                     state=state, context=measured, compaction_state=previous,
                 )
+            elif measured.estimated_tokens > compactor.budget.hard_limit_tokens:
+                projection, updated = compactor.narrow(state=state, context=measured, compaction_state=previous)
+            else:
+                projection, updated = None, previous
+            if projection and (updated != previous or projection.fallback_used):
                 kind = (EventType.CONTEXT_COMPACTION_FAILED if projection.fallback_used
                         else EventType.CONTEXT_COMPACTION_COMPLETED)
                 state = self._emit(state, kind, {
@@ -309,12 +323,12 @@ class Runtime:
                     "dropped_message_count": projection.dropped_message_count,
                     "after_estimated_tokens": projection.estimated_tokens,
                     "summary_version": updated.summary_version,
+                    **({"error_type": projection.metadata["error"]} if "error" in projection.metadata else {}),
                     "covered_event_seq": updated.covered_event_seq,
                 })
-        context = self.context_assembler.build(
-            state, memory_result=memory, preserve_transcript=compactor is not None,
-            transcript_messages=projection.messages if projection else None,
-        )
+            context = assemble(projection.messages if projection else effective, current_state=state)
+        else:
+            context = assemble()
         if isinstance(live_message.content, list):
             messages = list(context.messages)
             for index in range(len(messages) - 1, -1, -1):
@@ -326,6 +340,16 @@ class Runtime:
                        for block in live_message.content):
                     messages.append(live_message)
             context = replace(context, messages=tuple(messages))
+        remaining = state.limits.max_tool_calls - state.tool_call_count
+        if remaining in (1, 2):
+            hint = Message.user(
+                f"Runtime budget reference: {remaining} tool call(s) remaining in this run. "
+                "Answer with existing evidence if sufficient; otherwise check only the key missing evidence."
+            )
+            index = next((i for i, item in enumerate(context.messages) if item.role != "system"),
+                         len(context.messages))
+            context = replace(context, messages=(*context.messages[:index], hint, *context.messages[index:]),
+                              estimated_tokens=context.estimated_tokens + (len(str(hint.to_dict())) + 3) // 4)
         return self._record_auxiliary(state), context
 
     async def _call_tool(self, state, call, deadline):

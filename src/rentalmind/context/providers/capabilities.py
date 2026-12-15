@@ -7,7 +7,7 @@ from ..provider import ProviderContext
 
 class CapabilityCatalogProvider:
     name = "capability_catalog"
-    priority = 90
+    priority = 130
     token_budget = None
     sensitivity = ContextSensitivity.PUBLIC
 

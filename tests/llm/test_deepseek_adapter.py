@@ -205,3 +205,23 @@ def test_transport_retry_exhaustion_and_permanent_errors(monkeypatch, error, att
 
     assert open_http.call_count == attempts
     assert sleep.await_count == attempts - 1
+
+
+def test_auxiliary_thinking_option_falls_back_without_changing_primary_requests():
+    adapter = deepseek.DeepSeekAnthropicAdapter(DeepSeekConfig(api_key="test", max_tokens=9216))
+    payloads = []
+
+    def request(payload):
+        payloads.append(dict(payload))
+        if "thinking" in payload:
+            cause = HTTPError("https://example.test", 400, "invalid", {}, None)
+            raise ProviderRequestError("unsupported field thinking") from cause
+        return {"content": [{"type": "text", "text": "{}"}], "stop_reason": "end_turn"}
+
+    adapter._request_json = request
+    asyncio.run(adapter.respond(messages=(), context=_empty_context(), purpose="memory_extract",
+                               options={"thinking": {"type": "disabled"}, "max_tokens": 8192}))
+    asyncio.run(adapter.respond(messages=(), context=_empty_context(), purpose="agent_turn"))
+    assert payloads[0]["thinking"] == {"type": "disabled"}
+    assert "thinking" not in payloads[1] and "thinking" not in payloads[2]
+    assert [payload["max_tokens"] for payload in payloads] == [9216] * 3

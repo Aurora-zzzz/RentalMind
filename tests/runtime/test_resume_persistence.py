@@ -32,32 +32,36 @@ def _runtime(*, llm, events, snapshots, active):
     )
 
 
-def test_idempotency_store_claims_only_once_and_replaces_pending() -> None:
-    store = InMemoryIdempotencyStore()
-    assert store.claim("same-request") is None
-    pending = store.claim("same-request")
-    assert pending is not None
-    assert pending["__status"] == "pending"
-    assert "__owner" in pending
+def _claim(store, key, ttl=240):
+    return store.claim(key, payload_hash="hash", pending_ttl=ttl)
+
+
+def _assert_atomic_claim(store):
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        results = list(executor.map(lambda _: _claim(store, "same-request"), range(8)))
+    owners = [owner for owner, _ in results if owner is not None]
+    assert len(owners) == 1
+    assert sum(item is not None and item["__status"] == "pending" for _, item in results) == 7
 
     response = {"run_id": "run-1", "status": "completed"}
-    store.put("same-request", response)
-    assert store.claim("same-request") == response
-    store.put("same-request", {"run_id": "run-2"})
-    assert store.get("same-request") == response
+    store.put("same-request", response, owner=owners[0], payload_hash="hash")
+    assert _claim(store, "same-request") == (None, {**response, "__payload_hash": "hash"})
+    store.put("same-request", {"run_id": "run-2"}, owner=owners[0], payload_hash="hash")
+    assert store.get("same-request") == {**response, "__payload_hash": "hash"}
 
 
-def test_idempotency_store_claim_is_atomic_under_concurrent_first_requests() -> None:
+def test_idempotency_store_claim_is_atomic_under_concurrent_first_requests(monkeypatch) -> None:
+    from rentalmind.runtime.persistence import in_memory
     store = InMemoryIdempotencyStore()
-
-    def claim() -> dict[str, object] | None:
-        return store.claim("concurrent-request")
-
-    with ThreadPoolExecutor(max_workers=8) as executor:
-        results = list(executor.map(lambda _: claim(), range(8)))
-
-    assert results.count(None) == 1
-    assert sum(item is not None and item["__status"] == "pending" for item in results) == 7
+    _assert_atomic_claim(store)
+    monkeypatch.setattr(in_memory, "monotonic", lambda: 0)
+    old, _ = _claim(store, "new", ttl=1)
+    monkeypatch.setattr(in_memory, "monotonic", lambda: 1)
+    current, _ = _claim(store, "new")
+    store.release("new", owner=old)
+    assert store.get("new")["__owner"] == current
+    store.release("new", owner=current)
+    assert store.get("new") is None
 
 
 def test_redis_idempotency_claim_uses_one_atomic_first_writer() -> None:
@@ -93,33 +97,23 @@ def test_redis_idempotency_claim_uses_one_atomic_first_writer() -> None:
                     or decoded.get("__owner") != owner
                 ):
                     return 0
-                self.values[key] = value
+                if value:
+                    self.values[key] = value
+                else:
+                    del self.values[key]
                 return 1
 
     store = RedisIdempotencyStore(FakeRedis(), retention_seconds=30)
-
-    with ThreadPoolExecutor(max_workers=8) as executor:
-        results = list(executor.map(lambda _: store.claim("concurrent-request"), range(8)))
-
-    assert results.count(None) == 1
-    assert sum(item is not None and item["__status"] == "pending" for item in results) == 7
-    response = {"run_id": "run-1", "status": "completed"}
-    store.put("concurrent-request", response)
-    assert store.claim("concurrent-request") == response
-    store.put("concurrent-request", {"run_id": "run-2"})
-    assert store.claim("concurrent-request") == response
-
-    # An expired old claim must not be able to overwrite a newer owner.
-    old_store = RedisIdempotencyStore(store.client, retention_seconds=30)
+    _assert_atomic_claim(store)
+    old, _ = _claim(store, "stale-request")
+    del store.client.values[store._key("stale-request")]
     new_store = RedisIdempotencyStore(store.client, retention_seconds=30)
-    assert old_store.claim("stale-request") is None
-    del store.client.values[old_store._key("stale-request")]
-    assert new_store.claim("stale-request") is None
-    old_store.put("stale-request", {"run_id": "old"})
-    pending = new_store.claim("stale-request")
-    assert pending is not None and pending["__status"] == "pending"
-    new_store.put("stale-request", {"run_id": "new"})
-    assert new_store.claim("stale-request") == {"run_id": "new"}
+    current, _ = _claim(new_store, "stale-request")
+    store.release("stale-request", owner=old)
+    store.put("stale-request", {"run_id": "old"}, owner=old, payload_hash="hash")
+    assert new_store.get("stale-request")["__owner"] == current
+    new_store.release("stale-request", owner=current)
+    assert new_store.get("stale-request") is None
 
 
 def test_run_lock_renews_only_while_owned() -> None:

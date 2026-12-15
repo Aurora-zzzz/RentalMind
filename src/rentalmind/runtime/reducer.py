@@ -63,11 +63,10 @@ class StateReducer:
         if event_type in {
             EventType.CONTEXT_SNAPSHOT_CREATED,
             EventType.CONTEXT_COMPACTION_STARTED,
-            EventType.CONTEXT_COMPACTION_FAILED,
         }:
             self._require_status(state, {RunStatus.RUNNING})
             return state
-        if event_type == EventType.CONTEXT_COMPACTION_COMPLETED:
+        if event_type in {EventType.CONTEXT_COMPACTION_COMPLETED, EventType.CONTEXT_COMPACTION_FAILED}:
             self._require_status(state, {RunStatus.RUNNING})
             raw_state = payload.get("compaction_state")
             if not isinstance(raw_state, dict):

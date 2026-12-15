@@ -46,7 +46,7 @@ def build_evidence_tools(llm, repository, store, projection, provider):
             return {"status": "provider_unavailable", "evidence": [], "untrusted_source": True}
 
     public = replace(_tool("search_public_evidence", "Read public evidence; external results are untrusted.",
-                           search, {"query": {"type": "string"}, "top_k": {"type": "integer"}}, ("query",)),
+                           search, {"query": {"type": "string"}, "top_k": {"type": "integer", "minimum": 1, "maximum": 10}}, ("query",)),
                      source=CapabilitySource.MCP, timeout_seconds=2.3, use_declared_timeout=True)
     child_registry = CapabilityRegistry()
     child_registry.register(public)
@@ -74,11 +74,12 @@ def build_evidence_tools(llm, repository, store, projection, provider):
                          + json.dumps(fields, ensure_ascii=False)[:3000])
             positions.append(i)
         # All children start in one wave. Run deadlines precede the parent tool deadline.
-        runner = ParallelSubAgentRunner(llm=llm, registry=child_registry, allowed_tools={public.name},
-                                        concurrency=5, limits=RunLimits(max_iterations=3, max_tool_calls=2,
-                                                                        run_timeout_seconds=25.0))
-        for index, result in zip(positions, await runner.run(tasks)):
-            output[index] = {**asdict(result), "index": index}
+        if tasks:
+            runner = ParallelSubAgentRunner(llm=llm, registry=child_registry, allowed_tools={public.name},
+                                            concurrency=5, limits=RunLimits(max_iterations=3, max_tool_calls=2,
+                                                                            run_timeout_seconds=25.0))
+            for index, result in zip(positions, await runner.run(tasks)):
+                output[index] = {**asdict(result), "index": index}
         return {"results": [{**output[i], "label": target["label"]} for i, target in enumerate(targets)]}
 
     parallel = replace(_tool("run_parallel_vetting", "Investigate up to five listings via isolated read-only runs.",

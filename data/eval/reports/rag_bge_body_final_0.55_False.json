@@ -1,0 +1,1736 @@
+{
+  "embedding": {
+    "provider": "sentence_transformers",
+    "model": "bge-base-zh-v1.5",
+    "dimension": 768
+  },
+  "thresholds": {
+    "bm25": 2.0,
+    "vector": 0.55,
+    "diverse_top": false
+  },
+  "rows": [
+    {
+      "arm": "bm25_only",
+      "id": "R01_exact_contract_core",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_01"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_02",
+        "rental_kb_04"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R01_exact_contract_core",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_01"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_05",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R01_exact_contract_core",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_01"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_04",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R02_exact_early_termination",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_01",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R02_exact_early_termination",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_01",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R02_exact_early_termination",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_01",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R03_exact_maintenance_wear",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_03"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_03",
+        "rental_kb_01",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R03_exact_maintenance_wear",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_03"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_03",
+        "rental_kb_03",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R03_exact_maintenance_wear",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_03"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_03",
+        "rental_kb_01",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R04_exact_sublease_sale",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_04"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_04",
+        "rental_kb_04",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R04_exact_sublease_sale",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_04"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_04",
+        "rental_kb_04",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R04_exact_sublease_sale",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_04"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_04",
+        "rental_kb_04",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R05_exact_scam_red_flags",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_05",
+        "rental_kb_08",
+        "rental_kb_04"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R05_exact_scam_red_flags",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_05",
+        "rental_kb_08",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R05_exact_scam_red_flags",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_05",
+        "rental_kb_01",
+        "rental_kb_08"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R06_exact_viewing_guide",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_06",
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R06_exact_viewing_guide",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_06",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R06_exact_viewing_guide",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_06",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R07_exact_hidden_costs_tco",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_07",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R07_exact_hidden_costs_tco",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_07"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R07_exact_hidden_costs_tco",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_06",
+        "rental_kb_07"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R08_exact_dispute_remedies",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_08",
+        "rental_kb_01",
+        "rental_kb_08"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R08_exact_dispute_remedies",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_08",
+        "rental_kb_08"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R08_exact_dispute_remedies",
+      "query_type": "exact_term",
+      "expected": [
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_08",
+        "rental_kb_08"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R09_colloquial_contract_traps",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_01"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R09_colloquial_contract_traps",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_01"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R09_colloquial_contract_traps",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_01"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R10_colloquial_leave_early",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_02",
+        "rental_kb_08"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R10_colloquial_leave_early",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_08",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R10_colloquial_leave_early",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_08",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R11_colloquial_appliance_broken",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_03"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_03",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R11_colloquial_appliance_broken",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_03"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_03",
+        "rental_kb_06",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R11_colloquial_appliance_broken",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_03"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_03",
+        "rental_kb_06",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R12_colloquial_house_sold",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_04"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "vector_only",
+      "id": "R12_colloquial_house_sold",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_04"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_02",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R12_colloquial_house_sold",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_04"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_02",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R13_colloquial_prepay_scam",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_05",
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R13_colloquial_prepay_scam",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_08",
+        "rental_kb_02",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R13_colloquial_prepay_scam",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_05",
+        "rental_kb_08",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R14_colloquial_bait_and_switch",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R14_colloquial_bait_and_switch",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_02",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R14_colloquial_bait_and_switch",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_05",
+        "rental_kb_01",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R15_colloquial_viewing_noise_damp",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "vector_only",
+      "id": "R15_colloquial_viewing_noise_damp",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_06",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R15_colloquial_viewing_noise_damp",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_06",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R16_colloquial_extra_monthly_fees",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_07",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R16_colloquial_extra_monthly_fees",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_07",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R16_colloquial_extra_monthly_fees",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_07",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R17_colloquial_high_electricity",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_06",
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R17_colloquial_high_electricity",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_03",
+        "rental_kb_07"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R17_colloquial_high_electricity",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_03",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R18_colloquial_keep_proof",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_08",
+        "rental_kb_08",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R18_colloquial_keep_proof",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_08",
+        "rental_kb_08",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R18_colloquial_keep_proof",
+      "query_type": "colloquial_paraphrase",
+      "expected": [
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_08",
+        "rental_kb_08",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R19_compound_contract_deposit",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_01",
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_02",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R19_compound_contract_deposit",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_01",
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_02",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R19_compound_contract_deposit",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_01",
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_02",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R20_compound_wear_dispute",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_03",
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_01",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R20_compound_wear_dispute",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_03",
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_02",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R20_compound_wear_dispute",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_03",
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_01",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R21_compound_sublease_scam",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_04",
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_04",
+        "rental_kb_05",
+        "rental_kb_04"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R21_compound_sublease_scam",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_04",
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_04",
+        "rental_kb_05",
+        "rental_kb_08"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R21_compound_sublease_scam",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_04",
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_04",
+        "rental_kb_01",
+        "rental_kb_08"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R22_compound_viewing_partition_scam",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_05",
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_05",
+        "rental_kb_07",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R22_compound_viewing_partition_scam",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_05",
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_05",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R22_compound_viewing_partition_scam",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_05",
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_05",
+        "rental_kb_06",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R23_compound_viewing_hidden_costs",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_06",
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_07",
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R23_compound_viewing_hidden_costs",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_06",
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_07",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R23_compound_viewing_hidden_costs",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_06",
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_07",
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R24_compound_contract_utilities_repair",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_01",
+        "rental_kb_03",
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_01",
+        "rental_kb_07"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R24_compound_contract_utilities_repair",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_01",
+        "rental_kb_03",
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_03",
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R24_compound_contract_utilities_repair",
+      "query_type": "cross_doc_compound",
+      "expected": [
+        "rental_kb_01",
+        "rental_kb_03",
+        "rental_kb_07"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_01",
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R25_short_deposit",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R25_short_deposit",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_08",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R25_short_deposit",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_02"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_02",
+        "rental_kb_08"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R26_short_shared_viewing",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R26_short_shared_viewing",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_06",
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R26_short_shared_viewing",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_06"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_07",
+        "rental_kb_06"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R27_short_rent_hike",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_04"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R27_short_rent_hike",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_04"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_04",
+        "rental_kb_08",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R27_short_rent_hike",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_04"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_04",
+        "rental_kb_05",
+        "rental_kb_08"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R28_scenario_ac_repair_deduct",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_03"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_06",
+        "rental_kb_06",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R28_scenario_ac_repair_deduct",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_03"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_03",
+        "rental_kb_03",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R28_scenario_ac_repair_deduct",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_03"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_03",
+        "rental_kb_08",
+        "rental_kb_03"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R29_scenario_rent_loan_app",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_05",
+        "rental_kb_07",
+        "rental_kb_04"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R29_scenario_rent_loan_app",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_02",
+        "rental_kb_08",
+        "rental_kb_07"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R29_scenario_rent_loan_app",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_05"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_07",
+        "rental_kb_04"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R30_scenario_deposit_complaint",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_08",
+        "rental_kb_08",
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R30_scenario_deposit_complaint",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_08",
+        "rental_kb_08",
+        "rental_kb_02"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R30_scenario_deposit_complaint",
+      "query_type": "short_or_scenario",
+      "expected": [
+        "rental_kb_08"
+      ],
+      "expect_no_match": false,
+      "available": true,
+      "actual": [
+        "rental_kb_08",
+        "rental_kb_08",
+        "rental_kb_01"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R31_ood_physics",
+      "query_type": "ood_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "vector_only",
+      "id": "R31_ood_physics",
+      "query_type": "ood_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R31_ood_physics",
+      "query_type": "ood_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R32_ood_cooking",
+      "query_type": "ood_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "vector_only",
+      "id": "R32_ood_cooking",
+      "query_type": "ood_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R32_ood_cooking",
+      "query_type": "ood_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R33_ood_python_asyncio",
+      "query_type": "ood_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "vector_only",
+      "id": "R33_ood_python_asyncio",
+      "query_type": "ood_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R33_ood_python_asyncio",
+      "query_type": "ood_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R34_hard_neg_mortgage_tax",
+      "query_type": "near_domain_hard_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R34_hard_neg_mortgage_tax",
+      "query_type": "near_domain_hard_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_07"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R34_hard_neg_mortgage_tax",
+      "query_type": "near_domain_hard_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": [
+        "rental_kb_07",
+        "rental_kb_05",
+        "rental_kb_07"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R35_hard_neg_office_company_reg",
+      "query_type": "near_domain_hard_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_04",
+        "rental_kb_08"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R35_hard_neg_office_company_reg",
+      "query_type": "near_domain_hard_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_04"
+      ]
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R35_hard_neg_office_company_reg",
+      "query_type": "near_domain_hard_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": [
+        "rental_kb_01",
+        "rental_kb_04",
+        "rental_kb_08"
+      ]
+    },
+    {
+      "arm": "bm25_only",
+      "id": "R36_hard_neg_elevator_subsidy",
+      "query_type": "near_domain_hard_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": [
+        "rental_kb_05"
+      ]
+    },
+    {
+      "arm": "vector_only",
+      "id": "R36_hard_neg_elevator_subsidy",
+      "query_type": "near_domain_hard_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": []
+    },
+    {
+      "arm": "hybrid_rrf",
+      "id": "R36_hard_neg_elevator_subsidy",
+      "query_type": "near_domain_hard_negative",
+      "expected": [],
+      "expect_no_match": true,
+      "available": true,
+      "actual": [
+        "rental_kb_05"
+      ]
+    }
+  ],
+  "groups": {
+    "overall": {
+      "bm25_only": {
+        "n": 36,
+        "unavailable": 0,
+        "hit_at_1": 0.7667,
+        "recall_at_3": 0.8556,
+        "mrr": 0.8222,
+        "no_match": 0.5
+      },
+      "vector_only": {
+        "n": 36,
+        "unavailable": 0,
+        "hit_at_1": 0.7667,
+        "recall_at_3": 0.8222,
+        "mrr": 0.8,
+        "no_match": 0.6667
+      },
+      "hybrid_rrf": {
+        "n": 36,
+        "unavailable": 0,
+        "hit_at_1": 0.8667,
+        "recall_at_3": 0.8444,
+        "mrr": 0.8833,
+        "no_match": 0.5
+      }
+    },
+    "exact_term": {
+      "bm25_only": {
+        "n": 8,
+        "unavailable": 0,
+        "hit_at_1": 1,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "no_match": null
+      },
+      "vector_only": {
+        "n": 8,
+        "unavailable": 0,
+        "hit_at_1": 0.75,
+        "recall_at_3": 1.0,
+        "mrr": 0.875,
+        "no_match": null
+      },
+      "hybrid_rrf": {
+        "n": 8,
+        "unavailable": 0,
+        "hit_at_1": 0.875,
+        "recall_at_3": 1.0,
+        "mrr": 0.9375,
+        "no_match": null
+      }
+    },
+    "colloquial_paraphrase": {
+      "bm25_only": {
+        "n": 10,
+        "unavailable": 0,
+        "hit_at_1": 0.7,
+        "recall_at_3": 0.8,
+        "mrr": 0.75,
+        "no_match": null
+      },
+      "vector_only": {
+        "n": 10,
+        "unavailable": 0,
+        "hit_at_1": 0.7,
+        "recall_at_3": 0.7,
+        "mrr": 0.7,
+        "no_match": null
+      },
+      "hybrid_rrf": {
+        "n": 10,
+        "unavailable": 0,
+        "hit_at_1": 0.9,
+        "recall_at_3": 0.9,
+        "mrr": 0.9,
+        "no_match": null
+      }
+    },
+    "cross_doc_compound": {
+      "bm25_only": {
+        "n": 6,
+        "unavailable": 0,
+        "hit_at_1": 0.8333,
+        "recall_at_3": 0.7778,
+        "mrr": 0.8889,
+        "no_match": null
+      },
+      "vector_only": {
+        "n": 6,
+        "unavailable": 0,
+        "hit_at_1": 0.8333,
+        "recall_at_3": 0.7778,
+        "mrr": 0.8333,
+        "no_match": null
+      },
+      "hybrid_rrf": {
+        "n": 6,
+        "unavailable": 0,
+        "hit_at_1": 0.8333,
+        "recall_at_3": 0.5556,
+        "mrr": 0.8333,
+        "no_match": null
+      }
+    },
+    "short_or_scenario": {
+      "bm25_only": {
+        "n": 6,
+        "unavailable": 0,
+        "hit_at_1": 0.5,
+        "recall_at_3": 0.8333,
+        "mrr": 0.6389,
+        "no_match": null
+      },
+      "vector_only": {
+        "n": 6,
+        "unavailable": 0,
+        "hit_at_1": 0.8333,
+        "recall_at_3": 0.8333,
+        "mrr": 0.8333,
+        "no_match": null
+      },
+      "hybrid_rrf": {
+        "n": 6,
+        "unavailable": 0,
+        "hit_at_1": 0.8333,
+        "recall_at_3": 0.8333,
+        "mrr": 0.8333,
+        "no_match": null
+      }
+    },
+    "ood_negative": {
+      "bm25_only": {
+        "n": 3,
+        "unavailable": 0,
+        "hit_at_1": null,
+        "recall_at_3": null,
+        "mrr": null,
+        "no_match": 1
+      },
+      "vector_only": {
+        "n": 3,
+        "unavailable": 0,
+        "hit_at_1": null,
+        "recall_at_3": null,
+        "mrr": null,
+        "no_match": 1
+      },
+      "hybrid_rrf": {
+        "n": 3,
+        "unavailable": 0,
+        "hit_at_1": null,
+        "recall_at_3": null,
+        "mrr": null,
+        "no_match": 1
+      }
+    },
+    "near_domain_hard_negative": {
+      "bm25_only": {
+        "n": 3,
+        "unavailable": 0,
+        "hit_at_1": null,
+        "recall_at_3": null,
+        "mrr": null,
+        "no_match": 0
+      },
+      "vector_only": {
+        "n": 3,
+        "unavailable": 0,
+        "hit_at_1": null,
+        "recall_at_3": null,
+        "mrr": null,
+        "no_match": 0.3333
+      },
+      "hybrid_rrf": {
+        "n": 3,
+        "unavailable": 0,
+        "hit_at_1": null,
+        "recall_at_3": null,
+        "mrr": null,
+        "no_match": 0
+      }
+    }
+  }
+}

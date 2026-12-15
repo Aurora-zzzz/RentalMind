@@ -5,6 +5,13 @@ import asyncio
 from rentalmind.knowledge.chunking import chunk_document
 from rentalmind.knowledge.ingestion import ingest_documents
 from rentalmind.knowledge.models import KnowledgeDocument, KnowledgeQuery
+
+
+def test_heading_only_slot_is_skipped_without_renumbering_body():
+    document = KnowledgeDocument(doc_id="guide", title="Guide", source="guide.md",
+                                 content="# Guide\n\n## Empty\n### Heading only\n\n## Rules\nActual evidence.")
+    chunks = chunk_document(document)
+    assert [(chunk.chunk_id, chunk.content) for chunk in chunks] == [("guide-003", "Actual evidence.")]
 from rentalmind.knowledge.repository import InMemoryKnowledgeStore
 from rentalmind.knowledge.retriever import KnowledgeRetriever
 from rentalmind.memory.embeddings import HashEmbeddingProvider

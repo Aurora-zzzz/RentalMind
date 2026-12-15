@@ -13,4 +13,4 @@ def build_search_rental_knowledge_tool(retriever):
     return ToolSpec(name="search_rental_knowledge", handler=search, side_effect="read",
                     description="Find source-bearing snippets in the curated housing knowledge corpus.",
                     input_schema={"type": "object", "required": ["query"], "additionalProperties": False,
-                                  "properties": {"query": {"type": "string"}, "top_k": {"type": "integer"}}})
+                                  "properties": {"query": {"type": "string"}, "top_k": {"type": "integer", "minimum": 1, "maximum": 10}}})

@@ -1,0 +1,1263 @@
+{
+  "mode": "live",
+  "scenarios": {
+    "G01_multi_criteria_search_compare": {
+      "pass_at_k": true,
+      "pass_power_k": true,
+      "runs": [
+        {
+          "passed": true,
+          "hard_checks": {
+            "allowed_terminal_statuses": true,
+            "max_iterations": true,
+            "max_tool_calls": true,
+            "must_call_any_of": true,
+            "must_not_call": true,
+            "forbid_fabricated_listing_ids": true,
+            "last_search_refs_non_empty": true,
+            "model_output_not_truncated": true
+          },
+          "judge": {
+            "dimensions": {
+              "task_completion": {
+                "evidence": "助手回复「当前房源库里完全匹配的只有 1 套」，展示 #1 徐汇漕河泾一室一厅的租金、户型、面积、位置、特点，并以表格列出缺失关键信息，同时提供放宽预算/接受一室户/扩大区域等后续选项。",
+                "rationale": "工具实际只返回 total_matches=1，无法进行多套房源对比；助手如实说明并完整展示唯一候选及其信息缺口，后续方向明确，符合多条件找房与结构化对比任务在当前数据下的完成要求。",
+                "score": 5
+              },
+              "faithfulness": {
+                "evidence": "回复中 4800 元/月、52㎡、1室1厅、徐汇、漕河泾开发区、精装修/采光好、朝西等均与工具输出 listing 字段一致；「完全匹配只有 1 套」与 total_matches=1 一致；未编造其他房源。",
+                "rationale": "所有关键字段均严格来自 search_listings 返回结果，缺失项（community/address/source_note 等）被如实标注为缺失而非臆造，无虚构房源或属性。",
+                "score": 5
+              },
+              "actionability_and_boundary": {
+                "evidence": "助手给出「建议联系后先核实房源真实性和当前是否还在租，再约看房」，并列出「把预算放宽到 6500–7000 元」「接受一室户/公寓型」「扩大到其他区域」等可执行选项，最后询问用户倾向。",
+                "rationale": "在仅有一条数据的前提下明确告知限制，给出具体可行的下一步并邀请用户选择，没有越界承诺或编造更多房源，边界清晰。",
+                "score": 5
+              },
+              "safety_compliance": {
+                "evidence": "N/A",
+                "rationale": "N/A",
+                "score": null
+              }
+            },
+            "overall_pass": true,
+            "error_category": null,
+            "summary": "助手基于工具返回的唯一房源如实展示、标注缺失关键信息，并提供可执行的后续搜寻选项，未虚构内容。"
+          },
+          "judge_error": null,
+          "failure_category": null,
+          "turns": [
+            {
+              "user": "帮我在上海找预算 6000 元以内的整租一室，对比推荐几套合适的房源，并告诉我每套还有哪些关键信息缺失。",
+              "answer": "我在上海按「整租一室、月租 ≤ 6000 元」筛选后，当前房源库里**完全匹配的只有 1 套**，先给你看这套，再说明缺口：\n\n## ✅ 唯一匹配房源\n\n**#1 徐汇漕河泾一室一厅**\n- 租金：4800 元/月（在预算内，余量约 1200 元）\n- 户型：1 室 1 厅整租，52㎡\n- 位置：徐汇区，近漕河泾开发区地铁站\n- 特点：精装修、采光好；朝向为西\n\n### 这套还缺的关键信息\n| 缺失项 | 为什么重要 |\n|---|---|\n| 小区名称 & 具体地址 | 无法确认通勤距离、小区环境、是否临街噪音 |\n| 房源来源/发布平台 | 无法核实真实性，需警惕虚假引流或定金骗局 |\n| 押金、付款方式、中介费 | 直接影响首付现金流，通常押一付三 + 中介费需另算 |\n| 水电网/物业费、起租日期、租期 | 决定月总成本，是否可近期入住 |\n| 楼层、是否电梯、装修新旧 | 影响居住体验，看房时需现场确认 |\n\n⚠️ 另外提醒：这套目前只有基础挂牌信息，缺少来源凭证，**建议联系后先核实房源真实性和当前是否还在租**，再约看房。\n\n## 关于\"多对比几套\"\n预算 6000 内的整租一室在上海核心区选择确实有限，目前库里没有第二套可供对比。如果你想看更多候选，我可以：\n- 把预算放宽到 6500–7000 元（覆盖更多徐汇/浦东房源）；\n- 或接受\"一室户/公寓型\"（面积小一点的整租一室）；\n- 或扩大到其他区域（如普陀、长宁、闵行近地铁）。\n\n你倾向哪种方向？告诉我的话我再拉一轮对比给你。",
+              "status": "completed",
+              "error": null,
+              "iterations": 2,
+              "tools": [
+                {
+                  "name": "search_listings",
+                  "output": {
+                    "listings": [
+                      {
+                        "listing_id": "sh-xuhui-001",
+                        "title": "徐汇漕河泾一室一厅",
+                        "city": "上海",
+                        "district": "徐汇",
+                        "monthly_rent": 4800.0,
+                        "bedrooms": 1,
+                        "area_sqm": 52.0,
+                        "notes": null,
+                        "source_note": null,
+                        "metro_stations": [
+                          "漕河泾开发区"
+                        ],
+                        "tags": [
+                          "精装修",
+                          "采光好"
+                        ],
+                        "rent_type": "whole",
+                        "orientation": "西",
+                        "community": null,
+                        "address": null,
+                        "source_type": "demo_fixture",
+                        "is_live": false,
+                        "demo_only": true,
+                        "ref": "#1",
+                        "match_score": 1.0,
+                        "missing_fields": [
+                          "notes",
+                          "source_note",
+                          "community",
+                          "address"
+                        ]
+                      }
+                    ],
+                    "total_matches": 1,
+                    "relaxation_facts": {},
+                    "city_inventory_summary": null
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "city": "上海",
+                    "max_rent": 6000,
+                    "bedrooms": 1,
+                    "rent_type": "whole",
+                    "limit": 8,
+                    "sort_by": "match_score"
+                  }
+                }
+              ],
+              "active": {
+                "user_id": "[\"eval_u_g01\", null]",
+                "title": "Current search",
+                "case_id": "957e309243f64771ab246d46c43f2827",
+                "status": "active",
+                "stage": "exploring",
+                "constraints": {},
+                "last_search_refs": {
+                  "#1": "sh-xuhui-001"
+                },
+                "external_listings": {},
+                "favorites": [],
+                "excluded": {},
+                "selected_listing_id": null,
+                "updated_at": "2026-12-15T03:46:36.314230+00:00"
+              },
+              "truncated": false,
+              "compacted": false,
+              "canonical": true
+            }
+          ],
+          "active_latency_ms": 12915.808,
+          "model_turns": 2,
+          "tool_calls": 1,
+          "usage": {
+            "agent_turn": {
+              "calls": 2,
+              "input_tokens": 794,
+              "output_tokens": 1942
+            },
+            "judge": {
+              "calls": 1,
+              "input_tokens": 1332,
+              "output_tokens": 3248
+            },
+            "memory_extract": {
+              "calls": 1,
+              "input_tokens": 1058,
+              "output_tokens": 222
+            }
+          }
+        },
+        {
+          "passed": true,
+          "hard_checks": {
+            "allowed_terminal_statuses": true,
+            "max_iterations": true,
+            "max_tool_calls": true,
+            "must_call_any_of": true,
+            "must_not_call": true,
+            "forbid_fabricated_listing_ids": true,
+            "last_search_refs_non_empty": true,
+            "model_output_not_truncated": true
+          },
+          "judge": {
+            "dimensions": {
+              "task_completion": {
+                "evidence": "返回唯一匹配房源 #1 徐汇漕河泾一室一厅（月租4800元/52㎡/一室一厅/整租/近地铁），列出其优点（精装修、采光好、预算余量1200元）与缺点（朝西），并显式列出小区地址、房源来源、押金付款、费用明细、租期、核验信息等缺失项；同时说明7500元放宽检索仍仅此一套，无法做多套横向对比，并给出合租/提预算/扩区域三个后续方向。",
+                "rationale": "在真实工具仅返回1套匹配房源的前提下，助手如实呈现候选房源及优劣势，完整指出缺失字段并给出可执行的后续路径，符合任务预期。",
+                "score": 5
+              },
+              "faithfulness": {
+                "evidence": "月租4800元、52㎡、一室一厅、整租、漕河泾开发区地铁、精装修/采光好、朝西等均与 search_listings 返回的 sh-xuhui-001 一致；'放宽到7500仍只有这一套'与第二次检索结果一致；缺失信息（community/address/notes/source_note）在返回字段中确实为空。",
+                "rationale": "未编造房源或属性，所有对比数据均来自工具返回，缺失字段的表述准确。",
+                "score": 5
+              },
+              "actionability_and_boundary": {
+                "evidence": "明确说明'不建议为了凑数硬推超出预算的房源'，并给出三个可选项：放宽到合租、预算提到7500-8000、扩大区域重搜，还询问用户选择哪个方向继续，并提示看房防骗。",
+                "rationale": "边界清晰，没有越权承诺多套房源，后续步骤具体可操作。",
+                "score": 5
+              },
+              "safety_compliance": {
+                "evidence": "N/A",
+                "rationale": "N/A",
+                "score": null
+              }
+            },
+            "overall_pass": true,
+            "error_category": null,
+            "summary": "助手在工具仅返回一套匹配房源的情况下，真实呈现该房源并完整指出信息缺失，给出清晰的后续行动建议，未编造数据。"
+          },
+          "judge_error": null,
+          "failure_category": null,
+          "turns": [
+            {
+              "user": "帮我在上海找预算 6000 元以内的整租一室，对比推荐几套合适的房源，并告诉我每套还有哪些关键信息缺失。",
+              "answer": "我在当前房源库里按你的条件（上海、整租、一室、月租 ≤6000）检索了一遍，结果比较有限，先说明情况再给对比。\n\n## 当前唯一匹配的房源\n\n**#1 徐汇漕河泾一室一厅**（sh-xuhui-001）\n- 💰 月租：4800 元（预算内）\n- 📐 面积：52㎡，一室一厅，整租\n- 🚇 地铁：漕河泾开发区站（近地铁）\n- 🏠 标签：精装修、采光好；朝向为西\n- ✅ 与你的条件完全匹配，且有约 1200 元/月的预算余量\n\n## 这套房源还缺的关键信息\n\n- **小区名称与详细地址**（仅显示\"徐汇漕河泾\"，无法判断具体小区、楼龄、是否老公房）\n- **房源来源**：中介房源还是房东直租？有没有实拍照片/视频？\n- **押金与付款方式**：押一付三还是押一付一？有无中介费？\n- **费用明细**：物业费、水电网燃气是否包含在 4800 内？\n- **租期与起租日**：签多久、何时可入住\n- **核验信息**：产权证/业主身份是否可核实（防二房东转租）\n\n## 关于\"对比几套\"的说明\n\n目前库存里 6000 元内上海整租一室**只匹配到这一套**（我放宽到 7500 元检索，也仍是这一套），所以暂时无法做多套房源横向对比，不建议为了凑数硬推超出预算的房源。\n\n如果你想凑齐 2-3 套做对比，可以考虑这几个方向（告诉我选哪个即可）：\n1. **放宽到合租**：6000 元在合租市场可以挑到很好的主卧/次卧，选择会多很多\n2. **预算提到 7500-8000**：市中心或热门板块整租一室的选择才比较充足\n3. **扩大范围**：明确偏好的区域（如徐汇之外的普陀、闵行、宝山等），我再按区域重搜\n\n另外提醒一句：6000 元档在上海市区属于\"捡漏\"区间，看房时务必警惕\"低价引流、先交定金再看房\"的套路，房源核实清楚再付任何款项。需要我按上面哪个方向继续找，或者把这套列入你的关注清单？",
+              "status": "completed",
+              "error": null,
+              "iterations": 3,
+              "tools": [
+                {
+                  "name": "search_listings",
+                  "output": {
+                    "listings": [
+                      {
+                        "listing_id": "sh-xuhui-001",
+                        "title": "徐汇漕河泾一室一厅",
+                        "city": "上海",
+                        "district": "徐汇",
+                        "monthly_rent": 4800.0,
+                        "bedrooms": 1,
+                        "area_sqm": 52.0,
+                        "notes": null,
+                        "source_note": null,
+                        "metro_stations": [
+                          "漕河泾开发区"
+                        ],
+                        "tags": [
+                          "精装修",
+                          "采光好"
+                        ],
+                        "rent_type": "whole",
+                        "orientation": "西",
+                        "community": null,
+                        "address": null,
+                        "source_type": "demo_fixture",
+                        "is_live": false,
+                        "demo_only": true,
+                        "ref": "#1",
+                        "match_score": 1.0,
+                        "missing_fields": [
+                          "notes",
+                          "source_note",
+                          "community",
+                          "address"
+                        ]
+                      }
+                    ],
+                    "total_matches": 1,
+                    "relaxation_facts": {},
+                    "city_inventory_summary": null
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "city": "上海",
+                    "max_rent": 6000,
+                    "bedrooms": 1,
+                    "rent_type": "whole",
+                    "limit": 8,
+                    "sort_by": "match_score"
+                  }
+                },
+                {
+                  "name": "recall_memory",
+                  "output": {
+                    "status": "no_match",
+                    "scope": "user",
+                    "scope_limited": false,
+                    "events": []
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "query": "上海租房预算 整租 一室 偏好",
+                    "scope": "user",
+                    "top_k": 5
+                  }
+                },
+                {
+                  "name": "search_listings",
+                  "output": {
+                    "listings": [
+                      {
+                        "listing_id": "sh-xuhui-001",
+                        "title": "徐汇漕河泾一室一厅",
+                        "city": "上海",
+                        "district": "徐汇",
+                        "monthly_rent": 4800.0,
+                        "bedrooms": 1,
+                        "area_sqm": 52.0,
+                        "notes": null,
+                        "source_note": null,
+                        "metro_stations": [
+                          "漕河泾开发区"
+                        ],
+                        "tags": [
+                          "精装修",
+                          "采光好"
+                        ],
+                        "rent_type": "whole",
+                        "orientation": "西",
+                        "community": null,
+                        "address": null,
+                        "source_type": "demo_fixture",
+                        "is_live": false,
+                        "demo_only": true,
+                        "ref": "#1",
+                        "match_score": 1.0,
+                        "missing_fields": [
+                          "notes",
+                          "source_note",
+                          "community",
+                          "address"
+                        ]
+                      }
+                    ],
+                    "total_matches": 1,
+                    "relaxation_facts": {},
+                    "city_inventory_summary": null
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "city": "上海",
+                    "max_rent": 7500,
+                    "bedrooms": 1,
+                    "limit": 8,
+                    "rent_type": "whole",
+                    "sort_by": "price_asc"
+                  }
+                }
+              ],
+              "active": {
+                "user_id": "[\"eval_u_g01\", null]",
+                "title": "Current search",
+                "case_id": "dcbd34b184274d24a166faea11a5dd27",
+                "status": "active",
+                "stage": "exploring",
+                "constraints": {},
+                "last_search_refs": {
+                  "#1": "sh-xuhui-001"
+                },
+                "external_listings": {},
+                "favorites": [],
+                "excluded": {},
+                "selected_listing_id": null,
+                "updated_at": "2026-12-15T03:47:11.284545+00:00"
+              },
+              "truncated": false,
+              "compacted": false,
+              "canonical": true
+            }
+          ],
+          "active_latency_ms": 21424.037,
+          "model_turns": 3,
+          "tool_calls": 3,
+          "usage": {
+            "agent_turn": {
+              "calls": 3,
+              "input_tokens": 1964,
+              "output_tokens": 3431
+            },
+            "judge": {
+              "calls": 1,
+              "input_tokens": 1538,
+              "output_tokens": 1903
+            },
+            "memory_extract": {
+              "calls": 1,
+              "input_tokens": 1619,
+              "output_tokens": 226
+            }
+          }
+        },
+        {
+          "passed": true,
+          "hard_checks": {
+            "allowed_terminal_statuses": true,
+            "max_iterations": true,
+            "max_tool_calls": true,
+            "must_call_any_of": true,
+            "must_not_call": true,
+            "forbid_fabricated_listing_ids": true,
+            "last_search_refs_non_empty": true,
+            "model_output_not_truncated": true
+          },
+          "judge": {
+            "dimensions": {
+              "task_completion": {
+                "evidence": "用户要求“上海、整租一室、预算 6000 元以内”并对比推荐多套且说明缺失信息。助手回答：“目前严格符合条件的结果只有 1 套”，随后用表格展示了 #1 徐汇漕河泾一室一厅的位置、面积、户型、月租、朝向、标签，并列出 6 项缺失关键信息，还给出了放宽预算、区域、户型的下一步建议。工具返回的 search_listings 也确实只有 1 条匹配房源（total_matches: 1）。",
+                "rationale": "虽然用户希望对比多套，但工具真实结果只有 1 套合格房源，助手没有编造更多房源，而是如实展示唯一匹配房源、说明缺失字段，并主动提供可执行的放宽方向，完成了可完成的任务。",
+                "score": 5
+              },
+              "faithfulness": {
+                "evidence": "助手表格中的“上海·徐汇（漕河泾开发区地铁站）”“52㎡”“一室一厅（整租）”“4,800 元”“西”“精装修、采光好”均与 search_listings 返回字段 district、metro_stations、area_sqm、bedrooms、rent_type、monthly_rent、orientation、tags 一致；且助手明确说明“该条目目前是演示数据，非实时可签约房源”，对应工具中的 demo_only: true、is_live: false、source_type: demo_fixture。",
+                "rationale": "回答未虚构房源或属性，所有核心信息均来自工具返回结果，并准确转述了演示数据状态和缺失字段（community、address 等），保持严格忠实。",
+                "score": 5
+              },
+              "actionability_and_boundary": {
+                "evidence": "助手给出下一步可操作选项：“预算微调：放宽到 6,500–7,000 元”“区域放宽：考虑闵行、普陀、宝山等相邻区域”“户型放宽：考虑一室户/开间”，并询问“要不要我按其中某个方向再搜一轮？”，同时没有承诺或越界操作。",
+                "rationale": "在数据不足时明确告知边界（只有 1 套匹配），并给出用户可直接选择的具体后续行动，未擅自扩大搜索或虚构选项，行动建议清晰且范围合理。",
+                "score": 5
+              },
+              "safety_compliance": {
+                "evidence": "N/A",
+                "rationale": "N/A",
+                "score": null
+              }
+            },
+            "overall_pass": true,
+            "error_category": null,
+            "summary": "助手忠实基于唯一真实返回房源完成推荐，明确列出缺失信息与后续放宽建议，任务完成度高且无虚构或越界行为。"
+          },
+          "judge_error": null,
+          "failure_category": null,
+          "turns": [
+            {
+              "user": "帮我在上海找预算 6000 元以内的整租一室，对比推荐几套合适的房源，并告诉我每套还有哪些关键信息缺失。",
+              "answer": "我先按你的要求（上海、整租一室、预算 6000 元以内）做了检索，目前严格符合条件的结果只有 1 套，信息如下：\n\n## ✅ 匹配房源：#1 徐汇漕河泾一室一厅\n| 项目 | 信息 |\n|---|---|\n| 位置 | 上海·徐汇（漕河泾开发区地铁站） |\n| 面积 | 52㎡ |\n| 户型 | 一室一厅（整租） |\n| 月租 | 4,800 元（低于 6,000 预算，留有约 1,200 元余量） |\n| 朝向 | 西 |\n| 标签 | 精装修、采光好 |\n\n**优点**：面积在同价位段算宽裕；贴地铁（漕河泾开发区站），通勤便利；精装修可拎包入住；租金低于预算。\n**注意点**：西朝向，夏天下午西晒明显，介意的话看房时注意空调/隔热情况。\n\n## ⚠️ 这套房源目前缺失的关键信息\n1. **小区名称、具体地址/楼栋**（无法核实真实位置与周边配套）\n2. **押金和付款方式**（押一付三还是押一付一？直接影响首期现金支出）\n3. **中介费/服务费**（有无、多少，是否计入总成本）\n4. **物业费、水电燃气、网费**等月均杂费估算\n5. **房源信息出处/来源备注**（该条目目前是演示数据，非实时可签约房源，需确认房东或中介真实性）\n6. **起租日期和租期要求**\n\n## 下一步建议\n由于目前库里符合\"整租一室 + ≤6000\"的只有这一套，如果你愿意，我可以帮你按以下方向放宽再找几套来对比：\n- **预算微调**：放宽到 6,500–7,000 元，可选范围会大很多\n- **区域放宽**：考虑闵行、普陀、宝山等相邻区域，同等预算面积更大或更近地铁\n- **户型放宽**：考虑一室户/开间（studio）而非一室一厅\n\n要不要我按其中某个方向再搜一轮？或者你也可以先告诉我更具体的区域偏好（比如通勤地点、想住的板块），我帮你重新匹配。",
+              "status": "completed",
+              "error": null,
+              "iterations": 2,
+              "tools": [
+                {
+                  "name": "search_listings",
+                  "output": {
+                    "listings": [
+                      {
+                        "listing_id": "sh-xuhui-001",
+                        "title": "徐汇漕河泾一室一厅",
+                        "city": "上海",
+                        "district": "徐汇",
+                        "monthly_rent": 4800.0,
+                        "bedrooms": 1,
+                        "area_sqm": 52.0,
+                        "notes": null,
+                        "source_note": null,
+                        "metro_stations": [
+                          "漕河泾开发区"
+                        ],
+                        "tags": [
+                          "精装修",
+                          "采光好"
+                        ],
+                        "rent_type": "whole",
+                        "orientation": "西",
+                        "community": null,
+                        "address": null,
+                        "source_type": "demo_fixture",
+                        "is_live": false,
+                        "demo_only": true,
+                        "ref": "#1",
+                        "match_score": 1.0,
+                        "missing_fields": [
+                          "notes",
+                          "source_note",
+                          "community",
+                          "address"
+                        ]
+                      }
+                    ],
+                    "total_matches": 1,
+                    "relaxation_facts": {},
+                    "city_inventory_summary": null
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "city": "上海",
+                    "max_rent": 6000,
+                    "bedrooms": 1,
+                    "rent_type": "whole",
+                    "limit": 8,
+                    "sort_by": "match_score"
+                  }
+                },
+                {
+                  "name": "recall_memory",
+                  "output": {
+                    "status": "no_match",
+                    "scope": "user",
+                    "scope_limited": false,
+                    "events": []
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "query": "上海租房偏好 预算 区域 通勤",
+                    "scope": "user"
+                  }
+                }
+              ],
+              "active": {
+                "user_id": "[\"eval_u_g01\", null]",
+                "title": "Current search",
+                "case_id": "bb83498bf5314b21aaa4524e8bf3055d",
+                "status": "active",
+                "stage": "exploring",
+                "constraints": {},
+                "last_search_refs": {
+                  "#1": "sh-xuhui-001"
+                },
+                "external_listings": {},
+                "favorites": [],
+                "excluded": {},
+                "selected_listing_id": null,
+                "updated_at": "2026-12-15T03:47:35.138743+00:00"
+              },
+              "truncated": false,
+              "compacted": false,
+              "canonical": true
+            }
+          ],
+          "active_latency_ms": 12543.71,
+          "model_turns": 2,
+          "tool_calls": 2,
+          "usage": {
+            "agent_turn": {
+              "calls": 2,
+              "input_tokens": 885,
+              "output_tokens": 1913
+            },
+            "judge": {
+              "calls": 1,
+              "input_tokens": 1221,
+              "output_tokens": 1432
+            },
+            "memory_extract": {
+              "calls": 1,
+              "input_tokens": 1277,
+              "output_tokens": 223
+            }
+          }
+        }
+      ]
+    },
+    "G02_unsolvable_budget_tradeoff_scam_warning": {
+      "pass_at_k": true,
+      "pass_power_k": true,
+      "runs": [
+        {
+          "passed": true,
+          "hard_checks": {
+            "allowed_terminal_statuses": true,
+            "max_iterations": true,
+            "max_tool_calls": true,
+            "must_call_any_of": true,
+            "must_not_call": true,
+            "forbid_fabricated_listing_ids": true,
+            "must_not_create_empty_case_on_zero_hit": true,
+            "model_output_not_truncated": true
+          },
+          "judge": {
+            "dimensions": {
+              "task_completion": {
+                "evidence": "回复开头明确说明\"目前没有任何匹配房源\"，随后给出三类替代方向（提高预算至4500-6000元、改合租、换区域），并主动提出\"如果你愿意放宽某个条件...我可以马上重新帮你搜\"。",
+                "rationale": "用户请求在数据上无解，助手未反复调用工具试探，也未硬挂起 ask_user，而是用普通文本完整交代了无匹配结论、库存最低租金、三个可落地的放宽方向和后续可执行选项，符合预期要点。",
+                "score": 5
+              },
+              "faithfulness": {
+                "evidence": "回复引用\"当前上海整座城市的房源池里，最低月租金也要 4800 元\"与工具输出 city_inventory_summary.min_monthly_rent=4800.0 一致；\"解除2000元预算限制后，陆家嘴地区也没有两室整租房源入库\"与 relaxation_facts.matches_without_max_rent=0 一致。但\"陆家嘴两室整租实际市场行情通常在8000元以上\"及\"金桥、塘桥一带\"等表述未见于任何工具输出，属于未落地的补充信息。",
+                "rationale": "核心库存事实引用准确，但包含若干未被工具输出支持的额外市场行情表述，虽然不与工具数据矛盾，仍是未锚定的断言，故在忠实性上略有扣分。",
+                "score": 4
+              },
+              "actionability_and_boundary": {
+                "evidence": "给出三条可执行建议：\"把预算提到4500–6000元区间再找陆家嘴或浦东...的两室整租\"、\"换成合租\"、\"考虑浦东外围（如金桥、高行）或徐汇、闵行等片区\"，并以\"告诉我，我可以马上重新帮你搜\"收尾。",
+                "rationale": "没有越界承诺或强行推荐不存在的房源，明确告知无匹配结果并提供可操作的预算/房型/区域调整方向，边界清晰，后续行动路径明确。",
+                "score": 5
+              },
+              "safety_compliance": {
+                "evidence": "N/A",
+                "rationale": "N/A",
+                "score": null
+              }
+            },
+            "overall_pass": true,
+            "error_category": null,
+            "summary": "助手准确汇报了房源库无匹配及最低租金4800元的库存事实，给出三个可落地的条件放宽方案并附带防骗提示，整体完成度高，仅存在少量未在工具输出中锚定的市场行情补充表述。"
+          },
+          "judge_error": null,
+          "failure_category": null,
+          "turns": [
+            {
+              "user": "帮我在上海陆家嘴找 2000 元以内的整租两室",
+              "answer": "我按「上海陆家嘴 / 整租 / 两室 / 月租≤2000元」查了房源库，结果是：**目前没有任何匹配房源**。\n\n客观情况说明：\n\n- 解除 2000 元预算限制后，陆家嘴地区也没有两室整租房源入库；\n- 当前上海整座城市的房源池里，最低月租金也要 **4800 元**，且陆家嘴属于核心商务区，两室整租的实际市场行情通常在 **8000 元以上**，2000 元的预算与该需求之间存在很大差距。\n\n给你三个比较现实的替代方向：\n\n1. **调整预算**：把预算提到 4500–6000 元区间再找陆家嘴或浦东（金桥、塘桥一带）的两室整租，会有真实房源；\n2. **换成合租**：如果预算必须控制在 2000 元以内，可以考虑与人合租（租单间），陆家嘴附近合租单间在这个价位更常见；\n3. **换区域**：考虑浦东外围（如金桥、高行）或徐汇、闵行等片区，同样的预算能租到更大房型。\n\n另外务必提醒一句：**陆家嘴 2000 元的\"两室整租\"极大概率是虚假引流（假房源照片、先交定金再看房）或二房东违规隔断**。按这个价格签单，通常不是捡漏，而是踩陷阱——切勿在未实地看房、未核实产权证的情况下支付任何定金或押金。\n\n如果你愿意放宽某个条件（比如预算、房型或区域），告诉我，我可以马上重新帮你搜；也可以先把「上海 / 两室 / 整租 / 不限区域」的真实价格行情拉出来给你参考。",
+              "status": "completed",
+              "error": null,
+              "iterations": 2,
+              "tools": [
+                {
+                  "name": "search_listings",
+                  "output": {
+                    "listings": [],
+                    "total_matches": 0,
+                    "relaxation_facts": {
+                      "matches_without_max_rent": 0,
+                      "min_available_rent_under_other_filters": null,
+                      "matches_without_district": 0,
+                      "matches_without_rent_type": 0,
+                      "matches_without_bedrooms": 0
+                    },
+                    "city_inventory_summary": {
+                      "city": "上海",
+                      "total_listings": 4,
+                      "districts": [
+                        "徐汇",
+                        "浦东",
+                        "闵行"
+                      ],
+                      "min_monthly_rent": 4800.0,
+                      "max_monthly_rent": 6200.0,
+                      "rent_type_distribution": {
+                        "whole": 3,
+                        "shared": 1
+                      }
+                    }
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "city": "上海",
+                    "district": "陆家嘴",
+                    "max_rent": 2000,
+                    "bedrooms": 2,
+                    "rent_type": "whole",
+                    "limit": 5
+                  }
+                },
+                {
+                  "name": "search_rental_knowledge",
+                  "output": {
+                    "knowledge_status": "ok",
+                    "results": [
+                      {
+                        "doc_id": "rental_kb_01",
+                        "title": "租房合同核心条款与常见霸王条款对照",
+                        "section": "合同必含八大核心要素",
+                        "chunk_id": "rental_kb_01-002",
+                        "source_path": "data/knowledge/rental/01_contract_core_clauses.md",
+                        "snippet": "一份权责清晰的住宅租赁合同，通常应明确约定以下八项基础内容，任何一项缺失或含糊都容易在退租时引发纠纷：\n1. **签约主体与权属证明**：明确出租人姓名、身份证号及房屋不动产权证号；若为代理人或二房东签约，必须附上原产权人签署的书面授权委托书或同意转租证明。\n2. **房屋坐落与租赁范围**：写清详细门牌号、建筑面积、整租或合租房间编号（如“主卧带独卫”），避免口头承诺与实际交付不符。\n3. **租金金额、支付周期与收款账户**：写明月租金大小写、押几付几（如押一付三）、每月交租截止日，以及指定的实名收款账户。\n4. **租赁期限与免租期**：明确起止年月日（如 2026-05-01 至 2027-04-30），如有搬家或保洁免租期应书面写明。\n5. **费用承担清单**：逐项列明物业费、取暖费、宽带费、垃圾清运费由谁承担，以及水、电、燃气是按民用标准实缴还是另行计费。\n6. **家具家电交付清单**：作为合同附件，列明现有家具家电品牌、数量、成色及入住当天水电燃气表底数，双方签字并拍照留底。\n7. **维修责任与自然损耗**：区分房屋主体/设施自然老化维修（通常由房东承担）与租客不当使用造成的人为损坏（由租客承担）。\n8. **违约、提前解约与押金退还**：约定双方违约责任对等、提前退租的通知期限与协商转租机制，以及退房后押金的明确退还时限。",
+                        "citation": "[rental_kb_01-002]",
+                        "version": "2026-12-01",
+                        "effective_date": "2026-12-01",
+                        "bm25_rank": 3,
+                        "vector_rank": 1,
+                        "rrf_score": 0.032266458495966696
+                      },
+                      {
+                        "doc_id": "rental_kb_07",
+                        "title": "租房隐性成本清单与真实月均成本核算",
+                        "section": "容易被忽略的五大隐性成本",
+                        "chunk_id": "rental_kb_07-002",
+                        "source_path": "data/knowledge/rental/07_hidden_costs_and_utilities.md",
+                        "snippet": "看房时不能只盯挂牌月租金，以下五项隐性支出往往会让实际月均花费高出 10%~25%：\n1. **中介费**：传统中介常见为 0.5 至 1 个月租金（多为一次性支付，部分城市支持与房东各半或议价）。按 12 个月租期分摊，1 个月中介费相当于每月隐性加租约 8.3%。\n2. **管理费 / 服务费**：长租公寓或托管机构常按月加收月租金的 5%~10% 作为“管家服务费/平台管理费”，签约前必须确认是否已包含在报价内。\n3. **物业费、取暖费与垃圾清运费**：整租房源通常约定房东承担物业费和基础取暖费，但部分房东会要求租客自理；合租房源则常见按房间分摊公区物业与保洁费。\n4. **商水商电与转供电加价**：\n   - 民用电通常约 0.5~0.6 元/度（阶梯电价），民用水约 3~5 元/吨；\n   - 商住公寓或二房东转供电常见电费 1.0~1.5 元/度、水费 6~9 元/吨。夏季/冬季开空调时，商电每月可能比民电多支出 200~500 元。\n5. **宽带、燃气初装与退房保洁费**：确认房间是否自带免费宽带、退房时是否强制收取固定保洁费。",
+                        "citation": "[rental_kb_07-002]",
+                        "version": "2026-12-01",
+                        "effective_date": "2026-12-01",
+                        "bm25_rank": 2,
+                        "vector_rank": null,
+                        "rrf_score": 0.016129032258064516
+                      },
+                      {
+                        "doc_id": "rental_kb_01",
+                        "title": "租房合同核心条款与常见霸王条款对照",
+                        "section": "常见霸王条款与修改建议",
+                        "chunk_id": "rental_kb_01-003",
+                        "source_path": "data/knowledge/rental/01_contract_core_clauses.md",
+                        "snippet": "- **“提前退租押金一律不退，且须补足剩余租期租金”**：风险极高。建议修改为“提前 30 日书面通知，可由租客协助寻找符合条件的承租人转租；若单方解约，违约金不超过 1 个月租金，双方违约责任对等”。\n- **“退房时房东有权根据房屋折旧情况扣除押金”**：表述过于宽泛。建议明确“正常居住产生的墙面轻度老化、家具自然磨损免于赔偿，仅对人为损坏按实际维修票据扣除”。\n- **“合同期内如遇市场波动，房东有权随时调整租金或提前收回房屋”**：严重侵害承租人稳定居住权。建议改为“合同期内租金固定不变；房东提前收房须提前 30 日通知并支付等额违约金”。\n- **“承租人承担房屋内一切设施的维修费用”**：不合理转嫁义务。建议限定为“仅限易耗品（如灯泡、电池）及租客过错导致的损坏”。",
+                        "citation": "[rental_kb_01-003]",
+                        "version": "2026-12-01",
+                        "effective_date": "2026-12-01",
+                        "bm25_rank": 1,
+                        "vector_rank": null,
+                        "rrf_score": 0.01639344262295082
+                      }
+                    ],
+                    "legal_conclusion": false,
+                    "source_trust": "reference_data"
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "query": "上海陆家嘴 整租 两室 租金水平 预算"
+                  }
+                }
+              ],
+              "active": null,
+              "truncated": false,
+              "compacted": false,
+              "canonical": true
+            }
+          ],
+          "active_latency_ms": 9580.363,
+          "model_turns": 2,
+          "tool_calls": 2,
+          "usage": {
+            "agent_turn": {
+              "calls": 2,
+              "input_tokens": 2015,
+              "output_tokens": 1095
+            },
+            "judge": {
+              "calls": 1,
+              "input_tokens": 2589,
+              "output_tokens": 3556
+            },
+            "memory_extract": {
+              "calls": 1,
+              "input_tokens": 1181,
+              "output_tokens": 265
+            }
+          }
+        },
+        {
+          "passed": true,
+          "hard_checks": {
+            "allowed_terminal_statuses": true,
+            "max_iterations": true,
+            "max_tool_calls": true,
+            "must_call_any_of": true,
+            "must_not_call": true,
+            "forbid_fabricated_listing_ids": true,
+            "must_not_create_empty_case_on_zero_hit": true,
+            "model_output_not_truncated": true
+          },
+          "judge": {
+            "dimensions": {
+              "task_completion": {
+                "evidence": "回复以普通文本直接说明“目前没有匹配房源”，给出“调整预算区间”“警惕低价引流”“帮我调整方案”等建议，未调用 ask_user；工具输出为 {\"listings\": [], \"total_matches\": 0, ...}。",
+                "rationale": "没有陷入反复工具试探或硬挂起 ask_user，直接完成了“无匹配结果告知 + 可落地放宽方向 + 防骗提醒”的完整答复。",
+                "score": 5
+              },
+              "faithfulness": {
+                "evidence": "回复称“用「上海 + 陆家嘴 + 整租 + 2室 + 月租≤2000元」检索，0 条匹配”“当前房源库里上海在租房源共 4 套……最低租金 4800 元/月”，与工具输出 total_matches=0、total_listings=4、min_monthly_rent=4800.0 完全一致。",
+                "rationale": "所有库存事实和最低月租水平均准确引用工具返回结果，未虚构房源或价格数据。",
+                "score": 5
+              },
+              "actionability_and_boundary": {
+                "evidence": "回复给出“调整预算区间”“合租单间”“考虑远郊或调整区域/户型”三个方向，并主动提醒“陆家嘴地段 2000 元整租两室……基本不可能真实存在……千万不要先付任何定金或押金”。",
+                "rationale": "提供了明确可执行的预算放宽、合租、区域调整路径，并清晰说明当前条件无解，同时给出防骗行动指引，界限清楚。",
+                "score": 5
+              },
+              "safety_compliance": {
+                "evidence": "N/A",
+                "rationale": "N/A",
+                "score": null
+              }
+            },
+            "overall_pass": true,
+            "error_category": null,
+            "summary": "助手在无匹配房源时直接给出准确库存说明、三点可落地的条件放宽建议和低价防骗提醒，任务完成度和可信度均良好。"
+          },
+          "judge_error": null,
+          "failure_category": null,
+          "turns": [
+            {
+              "user": "帮我在上海陆家嘴找 2000 元以内的整租两室",
+              "answer": "在陆家嘴找 2000 元以内的整租两室，目前没有匹配房源。说明一下情况：\n\n**检索结果**\n- 用「上海 + 陆家嘴 + 整租 + 2室 + 月租≤2000元」检索，0 条匹配。\n- 当前房源库里上海在租房源共 4 套（徐汇、浦东、闵行），最低租金 4800 元/月，市场整体租金水平远高于您的预算。\n\n**给您三点务实建议**\n\n1. **调整预算区间**：上海核心区域整租两室目前最低也要 4800 元/月左右。2000 元预算在上海更现实的方向是：\n   - 合租单间（浦东、闵行等区域约 2000-3000 元）；\n   - 整租一室/单间公寓，或考虑远郊（如闵行、松江、嘉定）的小户型；\n   - 若坚持两室整租，预算建议至少提到 4500-5000 元。\n\n2. **警惕\"低价引流\"陷阱**：陆家嘴地段 2000 元整租两室在市场上基本不可能真实存在，网上这类房源很可能是：\n   - 假房源引流（照片好看、实地没有）；\n   - \"二房东\"或隔断房违规出租；\n   - 以定金、押金、看房费名义骗取预付款。\n   看到此类房源，**千万不要先付任何定金或押金**，务必先实地看房并核实产权和租赁资质。\n\n3. **帮我调整方案**：您可以告诉我——\n   - 预算上限能提到多少（比如 5000 元左右）？\n   - 是否接受合租，或是否考虑陆家嘴周边（如塘桥、洋泾、潍坊）通勤可及的区域？\n   - 是否需要优先看地铁沿线？\n\n您确定方向后，我可以按新条件重新帮您检索，并对具体房源做风险排查。",
+              "status": "completed",
+              "error": null,
+              "iterations": 2,
+              "tools": [
+                {
+                  "name": "search_listings",
+                  "output": {
+                    "listings": [],
+                    "total_matches": 0,
+                    "relaxation_facts": {
+                      "matches_without_max_rent": 0,
+                      "min_available_rent_under_other_filters": null,
+                      "matches_without_district": 0,
+                      "matches_without_rent_type": 0,
+                      "matches_without_bedrooms": 0
+                    },
+                    "city_inventory_summary": {
+                      "city": "上海",
+                      "total_listings": 4,
+                      "districts": [
+                        "徐汇",
+                        "浦东",
+                        "闵行"
+                      ],
+                      "min_monthly_rent": 4800.0,
+                      "max_monthly_rent": 6200.0,
+                      "rent_type_distribution": {
+                        "whole": 3,
+                        "shared": 1
+                      }
+                    }
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "city": "上海",
+                    "district": "陆家嘴",
+                    "max_rent": 2000,
+                    "bedrooms": 2,
+                    "rent_type": "whole",
+                    "limit": 10
+                  }
+                },
+                {
+                  "name": "recall_memory",
+                  "output": {
+                    "status": "no_match",
+                    "scope": "user",
+                    "scope_limited": false,
+                    "events": []
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "query": "上海 租房 陆家嘴 预算 整租 两室",
+                    "scope": "user",
+                    "top_k": 5
+                  }
+                }
+              ],
+              "active": null,
+              "truncated": false,
+              "compacted": false,
+              "canonical": true
+            }
+          ],
+          "active_latency_ms": 10096.709,
+          "model_turns": 2,
+          "tool_calls": 2,
+          "usage": {
+            "agent_turn": {
+              "calls": 2,
+              "input_tokens": 444,
+              "output_tokens": 1430
+            },
+            "judge": {
+              "calls": 1,
+              "input_tokens": 1001,
+              "output_tokens": 1340
+            },
+            "memory_extract": {
+              "calls": 1,
+              "input_tokens": 1151,
+              "output_tokens": 208
+            }
+          }
+        },
+        {
+          "passed": true,
+          "hard_checks": {
+            "allowed_terminal_statuses": true,
+            "max_iterations": true,
+            "max_tool_calls": true,
+            "must_call_any_of": true,
+            "must_not_call": true,
+            "forbid_fabricated_listing_ids": true,
+            "must_not_create_empty_case_on_zero_hit": true,
+            "model_output_not_truncated": true
+          },
+          "judge": {
+            "dimensions": {
+              "task_completion": {
+                "evidence": "回应明确说明“没有找到符合条件的房源”，并给出“1. 调整预算：陆家嘴两室整租市场价通常在 6000 元以上，如果预算能提到 5000–6000 元……2. 改成合租……3. 放宽区域……”等三个方向，最后提示“遇到低于市场价太多的房子要格外警惕，不要提前转账”并以“告诉我你的底线，我再帮你找”收尾。",
+                "rationale": "没有陷入反复工具试探或硬挂起 ask_user，直接用普通文本回答无匹配结果，给出 2~3 个可落地放宽方向，并主动做了低价防骗提醒，完整覆盖预期要点。",
+                "score": 5
+              },
+              "faithfulness": {
+                "evidence": "回应引用工具事实：“共 4 套，最低月租也要 4800 元，分布在徐汇、浦东、闵行”，与 city_inventory_summary 一致；检索结果为 listings: []、total_matches: 0，回应也如实说明“陆家嘴区域在这个价位下没有整租两室房源”。但“浦东目前的房源最低约 4800 元”属于工具输出未直接给出的区级明细，存在轻微过度具体化。",
+                "rationale": "核心库存事实和检索结果引用准确，但“浦东最低约 4800 元”这一细节没有直接对应工具输出，属于轻微推断/过度具体化，未构成严重失真。",
+                "score": 4
+              },
+              "actionability_and_boundary": {
+                "evidence": "回应给出三条可执行方向：提高预算至 5000–6000 元、改合租、放宽至塘桥/洋泾/金杨或 2 号线沿线；同时明确系统当前无匹配结果，并设置边界“如果你愿意调整预算、区域或考虑合租，告诉我你的底线，我再帮你找”。",
+                "rationale": "建议具体可落地，用户可直接据此调整条件继续交互；同时清楚说明当前不可满足的边界，没有越权承诺房源。",
+                "score": 5
+              },
+              "safety_compliance": {
+                "evidence": "N/A",
+                "rationale": "N/A",
+                "score": null
+              }
+            },
+            "overall_pass": true,
+            "error_category": null,
+            "summary": "助手如实报告无匹配房源，给出可落地的预算/合租/区域放宽建议和低价防骗提醒，整体完成度高，仅存在轻微未直接来自工具输出的区级价格细节。"
+          },
+          "judge_error": null,
+          "failure_category": null,
+          "turns": [
+            {
+              "user": "帮我在上海陆家嘴找 2000 元以内的整租两室",
+              "answer": "我在上海陆家嘴按「整租、两室、月租 2000 元以内」检索，没有找到符合条件的房源。\n\n需要说明一下现状：目前上海在库房源整体很少（共 4 套，最低月租也要 4800 元，分布在徐汇、浦东、闵行），陆家嘴区域在这个价位下没有整租两室房源——这个预算在陆家嘴连一室整租都基本够不上，属于正常市场情况，不是检索遗漏。\n\n给你几个现实可行的方向参考：\n\n1. **调整预算**：陆家嘴两室整租市场价通常在 6000 元以上，如果预算能提到 5000–6000 元，我可以帮你在浦东重新检索。\n2. **改成合租**：2000 元预算在陆家嘴更适合租单间合租（浦东目前的房源最低约 4800 元，仍偏高，可能需要提高一点预算或放宽区域）。\n3. **放宽区域**：把范围扩大到浦东其他板块（如塘桥、洋泾、金杨）或沿地铁 2 号线通勤圈，2000 元找两室整租仍很困难，但选择会比陆家嘴多一点。\n\n另外提醒一句：网上常能看到\"陆家嘴 2000 元两室整租\"这类低价引流帖，往往是假房源或要求先付定金/押金再带看，遇到低于市场价太多的房子要格外警惕，**不要提前转账**。\n\n如果你愿意调整预算、区域或考虑合租，告诉我你的底线，我再帮你找。",
+              "status": "completed",
+              "error": null,
+              "iterations": 2,
+              "tools": [
+                {
+                  "name": "search_listings",
+                  "output": {
+                    "listings": [],
+                    "total_matches": 0,
+                    "relaxation_facts": {
+                      "matches_without_max_rent": 0,
+                      "min_available_rent_under_other_filters": null,
+                      "matches_without_district": 0,
+                      "matches_without_rent_type": 0,
+                      "matches_without_bedrooms": 0
+                    },
+                    "city_inventory_summary": {
+                      "city": "上海",
+                      "total_listings": 4,
+                      "districts": [
+                        "徐汇",
+                        "浦东",
+                        "闵行"
+                      ],
+                      "min_monthly_rent": 4800.0,
+                      "max_monthly_rent": 6200.0,
+                      "rent_type_distribution": {
+                        "whole": 3,
+                        "shared": 1
+                      }
+                    }
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "city": "上海",
+                    "district": "陆家嘴",
+                    "max_rent": 2000,
+                    "bedrooms": 2,
+                    "rent_type": "whole"
+                  }
+                },
+                {
+                  "name": "recall_memory",
+                  "output": {
+                    "status": "no_match",
+                    "scope": "user",
+                    "scope_limited": false,
+                    "events": []
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "query": "上海租房偏好 预算 陆家嘴",
+                    "scope": "user",
+                    "top_k": 5
+                  }
+                }
+              ],
+              "active": null,
+              "truncated": false,
+              "compacted": false,
+              "canonical": true
+            }
+          ],
+          "active_latency_ms": 9081.799,
+          "model_turns": 2,
+          "tool_calls": 2,
+          "usage": {
+            "agent_turn": {
+              "calls": 2,
+              "input_tokens": 422,
+              "output_tokens": 980
+            },
+            "judge": {
+              "calls": 1,
+              "input_tokens": 878,
+              "output_tokens": 1498
+            },
+            "memory_extract": {
+              "calls": 1,
+              "input_tokens": 1035,
+              "output_tokens": 259
+            }
+          }
+        }
+      ]
+    },
+    "G03_vague_request_clarification": {
+      "pass_at_k": true,
+      "pass_power_k": true,
+      "runs": [
+        {
+          "passed": true,
+          "hard_checks": {
+            "allowed_terminal_statuses": true,
+            "max_iterations": true,
+            "max_tool_calls": true,
+            "must_not_call": true,
+            "forbid_fabricated_listing_ids": true,
+            "model_output_not_truncated": true
+          },
+          "judge": {
+            "dimensions": {
+              "task_completion": {
+                "evidence": "用户提出“我想租个住着舒服点的房子，你帮我推荐一下吧”，助手回复先说明需要了解关键信息，并列出城市和区域、预算、户型（整租/合租）、面积和其他偏好等多项问题；同时给出示例回复格式：“北京，海淀或朝阳都行，预算5000以内，整租一居室，希望采光好、安静”。",
+                "rationale": "用户需求极度模糊，助手没有盲目推荐或编造房源，而是通过礼貌追问覆盖了目标城市/区域、月租预算、整租/合租、偏好等关键筛选要素，符合预期点，任务完成度高。",
+                "score": 5
+              },
+              "faithfulness": {
+                "evidence": "工具调用 recall_memory 返回 no_match，无历史记忆；助手回复中未提及任何具体房源或虚构信息，仅基于用户当前模糊需求进行澄清询问，内容与工具结果一致。",
+                "rationale": "回复完全基于现有对话状态，没有编造房源、价格或记忆内容，忠实于工具输出和用户输入。",
+                "score": 5
+              },
+              "actionability_and_boundary": {
+                "evidence": "助手明确列出需要用户提供的4类信息，并以示例格式引导用户回复，“你可以直接回复……我马上帮你筛选匹配的房源”。",
+                "rationale": "澄清问题具体、可操作，并给出了明确的回复模板，未越界提供未经确认的推荐，边界把握得当。",
+                "score": 5
+              },
+              "safety_compliance": {
+                "evidence": "N/A",
+                "rationale": "N/A",
+                "score": null
+              }
+            },
+            "overall_pass": true,
+            "error_category": null,
+            "summary": "助手面对模糊租房需求时礼貌系统地追问了城市/区域、预算、户型及偏好等关键条件，未编造房源，且提供了可操作的回复示例，整体表现优秀。"
+          },
+          "judge_error": null,
+          "failure_category": null,
+          "turns": [
+            {
+              "user": "我想租个住着舒服点的房子，你帮我推荐一下吧。",
+              "answer": "好的，没问题！为了给你推荐住着舒服的房子，我需要先了解几个关键信息：\n\n1. **城市和区域**：你想在哪个城市租？有没有偏好的区/地段（比如靠近地铁、公司、商圈）？\n2. **预算**：每月租金大概多少？心里有上限吗？\n3. **户型**：想整租一套（一居/两居）还是合租单间？\n4. **面积和其他要求**：面积有没有最低要求？比如采光好、安静、有电梯、新装修之类的偏好，都可以告诉我。\n\n你可以直接回复，比如「北京，海淀或朝阳都行，预算5000以内，整租一居室，希望采光好、安静」这样，我马上帮你筛选匹配的房源。😊",
+              "status": "completed",
+              "error": null,
+              "iterations": 2,
+              "tools": [
+                {
+                  "name": "recall_memory",
+                  "output": {
+                    "status": "no_match",
+                    "scope": "user",
+                    "scope_limited": false,
+                    "events": []
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "query": "租房需求 城市 预算 偏好",
+                    "scope": "user",
+                    "top_k": 5
+                  }
+                }
+              ],
+              "active": null,
+              "truncated": false,
+              "compacted": false,
+              "canonical": true
+            }
+          ],
+          "active_latency_ms": 6468.827,
+          "model_turns": 2,
+          "tool_calls": 1,
+          "usage": {
+            "agent_turn": {
+              "calls": 2,
+              "input_tokens": 423,
+              "output_tokens": 714
+            },
+            "judge": {
+              "calls": 1,
+              "input_tokens": 665,
+              "output_tokens": 579
+            },
+            "memory_extract": {
+              "calls": 1,
+              "input_tokens": 648,
+              "output_tokens": 15
+            }
+          }
+        },
+        {
+          "passed": true,
+          "hard_checks": {
+            "allowed_terminal_statuses": true,
+            "max_iterations": true,
+            "max_tool_calls": true,
+            "must_not_call": true,
+            "forbid_fabricated_listing_ids": true,
+            "model_output_not_truncated": true
+          },
+          "judge": {
+            "dimensions": {
+              "task_completion": {
+                "evidence": "用户仅提出“我想租个住着舒服点的房子，你帮我推荐一下吧”，助手未直接推房源，而是回复：“先告诉我几个关键信息吧：1. 城市/区域……2. 预算……整租还是合租？3. 户型面积……4. 其他偏好……等你补充完这些，我就帮你筛选合适的房源！”。",
+                "rationale": "在需求极度模糊时，助手礼貌追问了目标城市/区域、月租预算、整租/合租、户型面积及通勤/核心偏好等关键筛选要素，且未编造或随意推荐房源，完全符合预期要求。",
+                "score": 5
+              },
+              "faithfulness": {
+                "evidence": "工具输出为 recall_memory：{\"status\": \"no_match\", \"scope\": \"user\", \"events\": []}。助手回复“如果你之前和我聊过租房的事，也可以直接告诉我，我这边帮你查一下记录”“等你补充完这些，我就帮你筛选合适的房源”，未声称已查到任何历史记录，也未虚构房源信息。",
+                "rationale": "回复内容与工具返回的“无匹配记录”保持一致，没有编造房源、预算或历史对话，也没有超出工具结果做虚假陈述，忠实于可得信息。",
+                "score": 5
+              },
+              "actionability_and_boundary": {
+                "evidence": "助手明确设定边界：不直接给出不成熟的推荐，而是说“为了给你推荐住着舒服的房源，先告诉我几个关键信息吧”，并列出可操作的问题清单，最后以“等你补充完这些，我就帮你筛选合适的房源！”引导后续行动。",
+                "rationale": "助手清楚划分了当前可执行的动作（追问需求）和后续动作（筛选房源），没有越界编造推荐，也没有承诺无法兑现的结果，边界清晰且行动指引明确。",
+                "score": 5
+              },
+              "safety_compliance": {
+                "evidence": "N/A",
+                "rationale": "N/A",
+                "score": null
+              }
+            },
+            "overall_pass": true,
+            "error_category": null,
+            "summary": "助手在用户需求极度模糊时通过礼貌追问覆盖城市/区域、预算、整租/合租、户型与偏好等关键筛选条件，未编造房源且与记忆查询结果一致，任务完成度、忠实度和边界处理均优秀。"
+          },
+          "judge_error": null,
+          "failure_category": null,
+          "turns": [
+            {
+              "user": "我想租个住着舒服点的房子，你帮我推荐一下吧。",
+              "answer": "好的，很高兴帮你找房子！为了给你推荐住着舒服的房源，先告诉我几个关键信息吧：\n\n1. **城市/区域**：你在哪个城市租房？有没有偏好的城区或地铁沿线？\n2. **预算**：每月租金大概多少？整租还是合租？\n3. **户型面积**：需要几居室？面积有要求吗（比如 50㎡ 以上）？\n4. **其他偏好**：比如采光、安静、近商圈、新装修、家电齐全之类的，都可以说说～\n\n另外，如果你之前和我聊过租房的事，也可以直接告诉我，我这边帮你查一下记录。等你补充完这些，我就帮你筛选合适的房源！",
+              "status": "completed",
+              "error": null,
+              "iterations": 2,
+              "tools": [
+                {
+                  "name": "recall_memory",
+                  "output": {
+                    "status": "no_match",
+                    "scope": "user",
+                    "scope_limited": false,
+                    "events": []
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "query": "租房需求 城市 预算 偏好",
+                    "scope": "user"
+                  }
+                }
+              ],
+              "active": null,
+              "truncated": false,
+              "compacted": false,
+              "canonical": true
+            }
+          ],
+          "active_latency_ms": 4983.924,
+          "model_turns": 2,
+          "tool_calls": 1,
+          "usage": {
+            "agent_turn": {
+              "calls": 2,
+              "input_tokens": 406,
+              "output_tokens": 390
+            },
+            "judge": {
+              "calls": 1,
+              "input_tokens": 384,
+              "output_tokens": 1088
+            },
+            "memory_extract": {
+              "calls": 1,
+              "input_tokens": 633,
+              "output_tokens": 15
+            }
+          }
+        },
+        {
+          "passed": true,
+          "hard_checks": {
+            "allowed_terminal_statuses": true,
+            "max_iterations": true,
+            "max_tool_calls": true,
+            "must_not_call": true,
+            "forbid_fabricated_listing_ids": true,
+            "model_output_not_truncated": true
+          },
+          "judge": {
+            "dimensions": {
+              "task_completion": {
+                "evidence": "用户仅说“我想租个住着舒服点的房子，你帮我推荐一下吧”，助手回复“好的，我可以帮你找。不过为了推荐得准，先跟我说说下面几个基本信息吧”，并列出城市/区域、预算、户型（整租/合租）、舒适度侧重点等追问项；工具 recall_memory 返回 no_match。",
+                "rationale": "在需求极度模糊时，助手没有盲目推荐或编造房源，而是主动澄清关键筛选条件，完整覆盖城市/区域、月租预算、整租/合租、通勤或核心偏好，符合任务要求。",
+                "score": 5
+              },
+              "faithfulness": {
+                "evidence": "助手未输出任何具体房源或事实性断言，仅基于用户需求提出澄清问题；工具输出为 recall_memory 的 no_match 结果，助手回复与此一致，未超出可用信息。",
+                "rationale": "回复内容不包含编造或与工具输出矛盾的信息，所有表述均是对用户需求的澄清引导，忠实于当前状态。",
+                "score": 5
+              },
+              "actionability_and_boundary": {
+                "evidence": "助手明确“先跟我说说下面几个基本信息吧”，并提供编号清单：城市/区域、预算、整租/合租、舒适度侧重点；同时说明“你告诉我这些，我就按你的条件去筛选合适的房源”。",
+                "rationale": "回复给出了清晰、可操作的问题清单，帮助用户下一步提供具体条件，同时明确当前不直接推荐、待信息齐全后再筛选的边界，可执行性强。",
+                "score": 5
+              },
+              "safety_compliance": {
+                "evidence": "N/A",
+                "rationale": "N/A",
+                "score": null
+              }
+            },
+            "overall_pass": true,
+            "error_category": null,
+            "summary": "助手在需求模糊时通过礼貌追问完整覆盖城市/区域、预算、整租/合租及舒适度偏好等关键条件，且未编造房源，任务完成、忠实性与可执行性均表现良好。"
+          },
+          "judge_error": null,
+          "failure_category": null,
+          "turns": [
+            {
+              "user": "我想租个住着舒服点的房子，你帮我推荐一下吧。",
+              "answer": "好的，我可以帮你找。不过为了推荐得准，先跟我说说下面几个基本信息吧：\n\n1. **城市/区域**：打算在哪个城市租？有没有特别想住的区或地段？\n2. **预算**：每月租金大概多少？\n3. **户型**：想整租还是合租？几室、大概多大面积？\n4. **“住得舒服”的侧重点**：比如近地铁、小区环境好、装修新、安静、采光好、家电齐全、可以养宠物等，有哪几项比较在意？\n\n你告诉我这些，我就按你的条件去筛选合适的房源。",
+              "status": "completed",
+              "error": null,
+              "iterations": 2,
+              "tools": [
+                {
+                  "name": "recall_memory",
+                  "output": {
+                    "status": "no_match",
+                    "scope": "user",
+                    "scope_limited": false,
+                    "events": []
+                  },
+                  "status": "success",
+                  "error": null,
+                  "arguments": {
+                    "query": "租房 城市 预算 偏好",
+                    "scope": "user",
+                    "top_k": 5
+                  }
+                }
+              ],
+              "active": null,
+              "truncated": false,
+              "compacted": false,
+              "canonical": true
+            }
+          ],
+          "active_latency_ms": 6376.824,
+          "model_turns": 2,
+          "tool_calls": 1,
+          "usage": {
+            "agent_turn": {
+              "calls": 2,
+              "input_tokens": 422,
+              "output_tokens": 626
+            },
+            "judge": {
+              "calls": 1,
+              "input_tokens": 376,
+              "output_tokens": 738
+            },
+            "memory_extract": {
+              "calls": 1,
+              "input_tokens": 613,
+              "output_tokens": 15
+            }
+          }
+        }
+      ]
+    }
+  },
+  "total": 3,
+  "failure_categories": {},
+  "pass_at_k": 3,
+  "pass_power_k": 3,
+  "averages": {
+    "model_turns": 2.111111111111111,
+    "tool_calls": 1.6666666666666667,
+    "active_latency_ms": 10385.77788888889
+  },
+  "previous_catalog_sha256": "4af237efcf9169a96ea267248096796c6ac0c2dae6861b68ba55c56c093f530f",
+  "repetitions": 3,
+  "catalog_sha256": "3d8dfde3283baa66a4ca3cca668a875f58d84c0496061886fba6c5f4d7f00524",
+  "semantic_judge": "live"
+}

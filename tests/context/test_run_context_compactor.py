@@ -33,7 +33,7 @@ def _compactor(**overrides):
 
 
 def test_compactor_keeps_canonical_messages_and_adds_rolling_summary():
-    messages = tuple(Message.user(f"message-{index}") for index in range(6))
+    messages = tuple(Message.user(f"message-{index} " + "x" * 80) for index in range(6))
     state = RunState(
         run_id="run-1",
         session_id="session-1",
@@ -54,7 +54,7 @@ def test_compactor_keeps_canonical_messages_and_adds_rolling_summary():
 
     assert state.messages == messages
     assert projection.compacted is True
-    assert projection.messages[0].role == "system"
+    assert projection.messages[0].role == "user"
     assert projection.messages[-2:] == messages[-2:]
     assert after.summary_version == 1
     assert after.covered_event_seq == 12
@@ -98,7 +98,7 @@ def test_compactor_falls_back_when_summary_client_fails():
         async def summarize(self, **kwargs):
             raise RuntimeError("provider unavailable")
 
-    messages = tuple(Message.user("x" * 40) for _ in range(6))
+    messages = tuple(Message.user("x" * 90) for _ in range(6))
     state = RunState(
         run_id="run-1",
         session_id="session-1",
@@ -157,7 +157,7 @@ def test_compactor_summarizes_one_oversized_message_instead_of_resending_it():
     assert projection.compacted is True
     assert projection.dropped_message_count == 1
     assert projection.rolling_summary
-    assert projection.messages[0].role == "system"
+    assert projection.messages[0].role == "user"
     assert after.covered_event_seq == 4
     assert state.messages == (message,)
 
@@ -185,3 +185,27 @@ def test_should_not_summarize_when_only_provider_overhead_exceeds_soft_limit():
         compaction_state=RunContextCompactionState(),
     ) is False
 
+
+
+def test_tier_one_persists_without_summary_and_hard_limit_narrows():
+    call = ToolCall("old", "lookup", {})
+    messages = (Message.user("start"), Message.assistant("", tool_calls=(call,)),
+                Message.tool_result(tool_call_id=call.id, name=call.name, content="x" * 2400),
+                Message.user("recent"))
+    state = RunState("run", "session", "start", messages=messages)
+    compactor = _compactor(context_window_tokens=1200, min_recent_messages=1, max_recent_messages=1)
+    result, updated = asyncio.run(compactor.compact(
+        state=state, context=_context(messages), compaction_state=RunContextCompactionState()))
+    assert updated.cleared_tool_before == 3 and updated.compaction_count == 0
+    assert "cleared old lookup" in result.messages[2].content
+    assert compactor.project(state, updated) == result.messages
+    assert state.messages == messages
+
+    tight = _compactor(context_window_tokens=800, min_recent_messages=1, max_recent_messages=3)
+    narrowed, current = tight.narrow(state=state, context=_context(result.messages), compaction_state=updated)
+    assert narrowed.messages == compactor.project(state, updated)
+    assert current == updated
+    narrowed, current = tight.narrow(state=state, context=_context(messages),
+                                     compaction_state=RunContextCompactionState())
+    assert narrowed.messages == (messages[-1],)
+    assert current.retained_message_start == 3

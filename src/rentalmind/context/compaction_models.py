@@ -83,6 +83,11 @@ class RunContextCompactionState:
     last_compaction_iteration: int = 0
     last_input_hash: str = ""
     compaction_count: int = 0
+    covered_message_count: int = 0
+    cleared_tool_before: int = 0
+    retained_message_start: int = 0
+    truncate_recent_tools: bool = False
+    failed_summary_count: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -92,6 +97,11 @@ class RunContextCompactionState:
             "last_compaction_iteration": self.last_compaction_iteration,
             "last_input_hash": self.last_input_hash,
             "compaction_count": self.compaction_count,
+            "covered_message_count": self.covered_message_count,
+            "cleared_tool_before": self.cleared_tool_before,
+            "retained_message_start": self.retained_message_start,
+            "truncate_recent_tools": self.truncate_recent_tools,
+            "failed_summary_count": self.failed_summary_count,
         }
 
     @classmethod
@@ -105,6 +115,11 @@ class RunContextCompactionState:
             last_compaction_iteration=int(value.get("last_compaction_iteration", 0)),
             last_input_hash=str(value.get("last_input_hash", "")),
             compaction_count=int(value.get("compaction_count", 0)),
+            covered_message_count=int(value.get("covered_message_count", 0)),
+            cleared_tool_before=int(value.get("cleared_tool_before", 0)),
+            retained_message_start=int(value.get("retained_message_start", 0)),
+            truncate_recent_tools=bool(value.get("truncate_recent_tools", False)),
+            failed_summary_count=int(value.get("failed_summary_count", 0)),
         )
 
 

@@ -16,6 +16,7 @@ from rentalmind.memory.config import MemoryConfig
 from rentalmind.memory.embeddings import HashEmbeddingProvider
 from rentalmind.runtime.events import EventType as E
 from rentalmind.runtime.loop import Runtime
+from rentalmind.runtime.events import EventType
 from rentalmind.runtime.messages import Message, ToolCall
 from rentalmind.runtime.persistence.codec import canonical_state_hash, snapshot_for_state
 from rentalmind.runtime.persistence.in_memory import InMemorySnapshotStore
@@ -191,6 +192,10 @@ def test_pii_never_reaches_durable_memory_and_image_bytes_never_reach_snapshot(s
         image = {"type": "image", "source": {"type": "base64", "data": "raw-image-marker", "media_type": "image/png"}}
         result = await app.runtime.run(user_message=[{"type": "text", "text": sample}, image], user_id="u")
         assert result.status == "completed"
+        assert sample not in result.final_message
+        recorded = [event.payload["message"]["content"] for event in app.runtime.event_log.for_run(result.run_id)
+                    if event.type == EventType.ASSISTANT_RESPONSE_RECORDED]
+        assert recorded[-1] == result.final_message
         assert not stores.episodic.rows and await stores.profile.get(user_id="u") is None
         assert "raw-image-marker" not in str([e.to_dict() for e in app.runtime.event_log.for_run(result.run_id)])
         assert "raw-image-marker" not in str(asdict(app.runtime.snapshot_store.load(result.run_id)))
@@ -241,3 +246,13 @@ def test_search_display_refs_and_dynamic_plan_preserve_success_fingerprint():
                    for e in events)
 
     asyncio.run(run())
+
+
+def test_final_redaction_preserves_ordinary_listing_numbers_and_dates():
+    from rentalmind.llm.fake import ScriptedFakeLLM
+
+    safe = "Listing RM-622202123456789012 or #1, rent 5200.50, move in 2026-12-01."
+    app = build_application(llm=ScriptedFakeLLM([Message.assistant(safe + " Call 13812345678.")]),
+                            memory_mode="none")
+    result = asyncio.run(app.runtime.run(user_message="Share listing details"))
+    assert result.final_message == safe + " Call [REDACTED]."

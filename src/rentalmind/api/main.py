@@ -7,6 +7,7 @@ turns, capability execution, budgets, events and terminal state.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import logging
 from contextlib import asynccontextmanager
@@ -175,32 +176,34 @@ def create_app(
                 detail="session_id is required when resuming a run",
             )
         semaphore: asyncio.Semaphore = request.app.state.run_semaphore
+        store = assembly.idempotency_store
+        idempotency_key = owner = None
+        payload_hash = ""
+        result = None
         async with semaphore:
             try:
-                idempotency_key = None
-                if payload.request_id:
+                if payload.request_id and store is not None:
+                    session_scope = payload.session_id or ""
                     idempotency_key = _idempotency_key(
-                        user_id=user_id,
-                        session_id=session_id,
-                        request_id=payload.request_id,
+                        user_id=user_id, session_id=session_scope, request_id=payload.request_id,
                     )
-                    if assembly.idempotency_store is not None:
-                        claim = getattr(assembly.idempotency_store, "claim", None)
-                        cached = (
-                            claim(idempotency_key)
-                            if callable(claim)
-                            else assembly.idempotency_store.get(idempotency_key)
-                        )
-                        if cached is not None:
-                            if cached.get("__status") == "pending":
-                                raise HTTPException(
-                                    status_code=409,
-                                    detail={
-                                        "code": "request_in_progress",
-                                        "message": "request_id is already being processed",
-                                    },
-                                )
-                            return ChatResponse(**cached)
+                    canonical = json.dumps(
+                        [message, payload.run_id, user_id, session_scope],
+                        ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+                    )
+                    payload_hash = hashlib.sha256(canonical.encode()).hexdigest()
+                    owner, cached = store.claim(
+                        idempotency_key, payload_hash=payload_hash,
+                        pending_ttl=int(request.app.state.settings.request_timeout_seconds) + 60,
+                    )
+                    if cached is not None:
+                        if cached.get("__payload_hash", payload_hash) != payload_hash:
+                            raise HTTPException(409, detail={"code": "idempotency_payload_mismatch"})
+                        if cached.get("__status") == "pending":
+                            raise HTTPException(409, detail={"code": "request_in_progress",
+                                                           "message": "request_id is already being processed"})
+                        return ChatResponse(**{key: value for key, value in cached.items()
+                                               if key != "__payload_hash"})
                 if payload.run_id is None:
                     active_run = assembly.runtime.active_run_store.get_active_run(
                         user_id=user_id,
@@ -244,6 +247,11 @@ def create_app(
                 )
                 async with asyncio.timeout(request.app.state.settings.request_timeout_seconds):
                     result = await operation
+                response = _to_chat_response(result, session_id=session_id)
+                if owner is not None:
+                    store.put(idempotency_key, response.model_dump(), owner=owner, payload_hash=payload_hash)
+                    owner = None
+                return response
             except HTTPException:
                 raise
             except RunResumeConflict as exc:
@@ -266,15 +274,12 @@ def create_app(
             except Exception as exc:
                 logger.exception("Unhandled Runtime API failure")
                 raise HTTPException(status_code=500, detail="runtime request failed") from exc
-        response = _to_chat_response(result, session_id=session_id)
-        if idempotency_key is not None and assembly.idempotency_store is not None:
-            payload_dict = (
-                response.model_dump()
-                if hasattr(response, "model_dump")
-                else response.dict()
-            )
-            assembly.idempotency_store.put(idempotency_key, payload_dict)
-        return response
+            finally:
+                if owner is not None and result is None:
+                    try:
+                        store.release(idempotency_key, owner=owner)
+                    except Exception:
+                        logger.exception("Could not release idempotency claim")
 
     @app.post("/v1/chat", response_model=ChatResponse, tags=["chat"])
     async def chat(payload: ChatRequest, request: Request) -> ChatResponse:
@@ -285,7 +290,6 @@ def create_app(
         if isinstance(payload.message, str) and not payload.message.strip():
             raise HTTPException(status_code=400, detail="message must not be empty")
         runtime = _assembly_or_503(request).runtime
-        payload = payload.model_copy(update={"session_id": payload.session_id or (None if payload.run_id else str(uuid4()))})
         run_id = payload.run_id or str(uuid4())
         cursor = 0
         if payload.run_id:

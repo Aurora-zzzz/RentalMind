@@ -46,6 +46,7 @@ class KnowledgeHit:
                 "section": self.chunk.metadata.get("section", self.chunk.title),
                 "chunk_id": self.chunk.chunk_id, "source_path": self.chunk.source,
                 "snippet": self.chunk.content, "citation": f"[{self.chunk.chunk_id}]", "version": self.chunk.version,
+                "effective_date": self.chunk.effective_date,
                 "bm25_rank": self.bm25_rank, "vector_rank": self.vector_rank,
                 "rrf_score": self.rrf_score}
 

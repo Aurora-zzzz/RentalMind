@@ -114,3 +114,87 @@ def test_memory_extraction_failure_is_logged_and_persisted_without_content(caplo
     asyncio.run(run())
     assert "memory_extract failed (ValueError)" in caplog.text
     assert "private extraction content" not in caplog.text
+
+
+def test_profile_values_normalize_across_existing_and_new_versions():
+    from rentalmind.memory.consolidation import consolidate_profile
+    from rentalmind.memory.models import MemoryCandidate, MemoryCandidateKind, ProfileDocument, ProfileItem
+
+    def candidate(key, value):
+        return MemoryCandidate(MemoryCandidateKind.PROFILE, {"key": key, "operation": "upsert",
+                                "value": value, "category": "preference"}, 0.9)
+
+    previous = ProfileDocument("u", (ProfileItem("existing", "preferred_districts", [" West ", "East"], "preference"),))
+    assert consolidate_profile("u", previous, [candidate("preferred_districts", [" East", "West", "West"])]) is None
+    result = consolidate_profile("u", previous, [candidate("budget_max", " 4500 "), candidate("commute_target", " Center ")])
+    assert result.items[-2].value == 4500 and result.items[-1].value == "Center"
+    assert consolidate_profile("u", result, [candidate("budget_max", -1), candidate("budget_max", True)]) is None
+
+
+def test_memory_extraction_bounds_tool_noise_and_requests_compact_json():
+    from rentalmind.llm.protocol import ModelResponse
+    from rentalmind.memory.extraction import LLMMemoryCandidateExtractor
+
+    class InspectingLLM:
+        async def respond(self, *, messages, options, purpose, **kwargs):
+            assert purpose == "memory_extract"
+            assert options["thinking"] == {"type": "disabled"}
+            assert options["max_tokens"] == 8192
+            assert "compact JSON only" in options["system"]
+            turns = json.loads(messages[0].content.split("\n", 1)[1])["turns"]
+            assert turns[0]["content"] == "I prefer quiet"
+            assert turns[1]["content"] == "Noted"
+            assert "example.com" not in turns[2]["content"]
+            assert len(turns[2]["content"]) == 300
+            return ModelResponse(Message.assistant('{"profile_candidates":[]}'))
+
+    turns = (WorkingTurn("user", "I prefer quiet"), WorkingTurn("assistant", "Noted"),
+             WorkingTurn("tool", {"output": "a@example.com " + "x" * 800}))
+    request = MemoryWriteRequest(**SCOPE, turns=turns)
+    assert asyncio.run(LLMMemoryCandidateExtractor(InspectingLLM()).extract(request)) == ()
+
+
+def test_extraction_defaults_category_and_normalizes_common_profile_values():
+    from rentalmind.memory.consolidation import consolidate_profile
+    from rentalmind.memory.extraction import LLMMemoryCandidateExtractor
+
+    def candidate(key, value, confidence=.9, **fields):
+        return {"key": key, "value": value, "operation": "upsert", "confidence": confidence, **fields}
+
+    rows = [candidate("rent_type", " \u6574\u79df "), candidate("budget_max", " 6000 "),
+            candidate("commute_target", "Station", confidence=.6),
+            candidate("preferred_city", "Example", category=123),
+            candidate("floor_preference", "foo@example.com")]
+    llm = ScriptedFakeLLM(responses=[Message.assistant(json.dumps({"profile_candidates": rows}))])
+    diagnostics = []
+    extractor = LLMMemoryCandidateExtractor(llm, on_profile_candidate=lambda row, reason: diagnostics.append((row, reason)))
+    candidates = asyncio.run(extractor.extract(_request("Save my preferences")))
+    result = consolidate_profile("u", None, candidates)
+    assert {item.key: item.value for item in result.items} == {"rent_type": "whole", "budget_max": 6000}
+    assert all(item.category == "preference" for item in result.items)
+    assert [reason for _, reason in diagnostics] == [None, None, "confidence", "category", "sensitive"]
+    assert diagnostics[-1][0] is None
+
+
+def test_profile_batch_prefers_valid_upsert_to_remove_in_both_orders():
+    from rentalmind.memory.consolidation import consolidate_profile
+    from rentalmind.memory.models import MemoryCandidate, MemoryCandidateKind, ProfileDocument, ProfileItem
+
+    def candidate(operation, value, confidence=.9):
+        return MemoryCandidate(MemoryCandidateKind.PROFILE, {
+            "key": "budget_max", "operation": operation, "value": value,
+        }, confidence)
+
+    old = ProfileDocument("u", (ProfileItem("old", "budget_max", 4000, "preference"),))
+    upsert = candidate("upsert", 5000)
+    remove = candidate("remove", None)
+    for batch in ((upsert, remove), (remove, upsert)):
+        result = consolidate_profile("u", old, iter(batch))
+        former, current = result.items
+        assert current.value == 5000 and current.status == "active"
+        assert former.status == "superseded" and former.superseded_by == current.item_id
+        assert result.version == old.version + 1
+
+    for invalid in (candidate("upsert", -1), candidate("upsert", 5000, .6)):
+        result = consolidate_profile("u", old, (invalid, remove))
+        assert all(item.status != "active" for item in result.items)

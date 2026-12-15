@@ -86,7 +86,7 @@ async def run_scenario(catalog, scenario, llm, *, judge_llm=None):
     stores = local_stores(MemoryConfig.from_env(overrides), HashEmbeddingProvider())
     fixture = setup.get("public_evidence_fixture")
     app = build_application(llm=llm, memory_mode=setup["memory_mode"], memory_stores=stores,
-                            context_compactor=compactor, environment={**overrides, "RENTALMIND_LISTINGS_PATH": ""},
+                            context_compactor=compactor, environment={"EMBEDDING_PROVIDER": "hash", **overrides, "RENTALMIND_LISTINGS_PATH": ""},
                             public_evidence_provider=FixtureEvidence(fixture) if fixture else None)
     user, session = scenario["user_id"], scenario["session_id"]
     owner = RentalCaseContextProvider.scope(user, session)

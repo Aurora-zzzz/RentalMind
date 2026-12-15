@@ -150,3 +150,34 @@ def test_declared_enum_is_validated_before_tool_execution():
     ))
     assert not started
     assert result.error.code == "invalid_arguments"
+
+
+def test_range_and_size_validation_rejects_before_tool_execution():
+    from rentalmind.capabilities.registry import CapabilityRegistry
+    from rentalmind.runtime.messages import ToolCall
+    from rentalmind.tools.executor import ToolExecutor
+    from rentalmind.tools.spec import ToolSpec
+
+    def handler(*args):
+        raise AssertionError("invalid request reached handler")
+
+    registry = CapabilityRegistry()
+    registry.register(ToolSpec(name="range_check", description="range check", handler=handler,
+        input_schema={"type": "object", "properties": {
+            "number": {"type": "integer", "minimum": 1, "maximum": 9},
+            "text": {"type": "string", "minLength": 1, "maxLength": 3},
+            "items": {"type": "array", "minItems": 1, "maxItems": 2},
+        }}))
+    executor = ToolExecutor(registry)
+
+    async def run():
+        for key, value in (("number", 0), ("number", 10), ("text", ""), ("text", "long"),
+                           ("items", []), ("items", [1, 2, 3])):
+            prepared, rejection = await executor.prepare(run_id="run",
+                call=ToolCall("test", "range_check", {key: value}))
+            assert prepared is None
+            assert rejection.status == "rejected"
+            assert rejection.error.code == "invalid_arguments"
+            assert rejection.error.details["repairable"] is True
+
+    asyncio.run(run())

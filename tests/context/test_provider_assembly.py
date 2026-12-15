@@ -32,7 +32,7 @@ def test_builtin_providers_are_sorted_and_feed_model_context() -> None:
 
     snapshot = ContextAssembler(registry=registry, system_prompt="Injected system prompt").build(state)
 
-    assert snapshot.provider_names == ("transcript", "capability_catalog")
+    assert snapshot.provider_names == ("capability_catalog", "transcript")
     assert snapshot.messages[0].role == "system"
     assert snapshot.messages[0].content == "Injected system prompt"
     assert snapshot.messages[1:] == state.messages

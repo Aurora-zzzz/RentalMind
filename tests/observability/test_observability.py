@@ -64,3 +64,33 @@ def test_trace_metrics_cost_and_prometheus_are_projected_from_events() -> None:
     text = render_prometheus(snapshot)
     assert "rentalmind_runs_total 1" in text
     assert 'rentalmind_tool_calls_total{tool="echo"} 1' in text
+
+
+def test_resume_and_latency_snapshot_only_uses_terminal_runs():
+    from datetime import datetime, timedelta, timezone
+    from rentalmind.runtime.events import EventType
+
+    start = datetime.now(timezone.utc)
+
+    def trace(run_id, status, seconds):
+        return [
+            {"run_id": run_id, "seq": i, "type": kind, "payload": {},
+             "occurred_at": (start + timedelta(seconds=offset)).isoformat()}
+            for i, (kind, offset) in enumerate([(EventType.RUN_CREATED, 0), (status, seconds)], 1)
+        ]
+
+    aggregator = MetricsAggregator(average_run_latency_threshold_ms=2000)
+    aggregator.observe(trace("one", EventType.RUN_COMPLETED, 1))
+    aggregator.observe(trace("two", EventType.RUN_FAILED, 5))
+    waiting = trace("three", EventType.RUN_WAITING_FOR_USER, 30)
+    aggregator.observe(waiting)
+    resumed = [*waiting, {**waiting[-1], "seq": 3, "type": EventType.RUN_RESUMED}]
+    assert aggregator.observe(resumed).status == "running"
+    snapshot = aggregator.snapshot()
+    assert snapshot.success_rate == .5
+    assert snapshot.average_run_latency_ms == 3000
+    assert snapshot.p95_run_latency_ms == 5000
+    assert any(alert.threshold == 2000 for alert in snapshot.alerts)
+    output = render_prometheus(snapshot)
+    assert "# TYPE rentalmind_runs_total gauge" in output
+    assert "rentalmind_run_p95_latency_ms 5000" in output
