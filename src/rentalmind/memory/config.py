@@ -33,7 +33,7 @@ class MemoryConfig:
     working_keep_after_compaction: int = 20
     summary_max_chars: int = 800
     episodic_top_k: int = 5
-    episodic_score_threshold: float = 0.0
+    episodic_score_threshold: float | None = None
     read_timeout_seconds: float = 10.0
     write_timeout_seconds: float = 30.0
     llm_timeout_seconds: float = 30.0
@@ -63,6 +63,11 @@ class MemoryConfig:
             return self.knowledge_score_threshold
         return 0.25 if provider_name == "hash" else 0.55
 
+    def episodic_threshold(self, provider_name: str) -> float:
+        if self.episodic_score_threshold is not None:
+            return self.episodic_score_threshold
+        return 0.0 if provider_name == "hash" else 0.45
+
     @classmethod
     def from_env(cls, environ: Mapping[str, str] | None = None) -> MemoryConfig:
         env = os.environ if environ is None else environ
@@ -73,7 +78,7 @@ class MemoryConfig:
                 name = "MEMORY_" + name
             if name in env and (isinstance(item.default, str) or env[name].strip()):
                 value = float(env[name]) if item.default is None else type(item.default)(env[name])
-                if isinstance(value, (int, float)) and value == 0 and item.default > 0 and item.name not in {
+                if isinstance(value, (int, float)) and value == 0 and item.default is not None and item.default > 0 and item.name not in {
                     "episodic_top_k", "working_keep_after_compaction", "knowledge_score_threshold",
                 }:
                     raise ValueError(f"Invalid {name}")

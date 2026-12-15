@@ -246,13 +246,27 @@ def _schema_issues(value, schema, path=""):
         matches = sum(not list(_schema_issues(value, option, path)) for option in alternatives)
         if not matches or "oneOf" in schema and matches != 1:
             yield path, "schema", "does not match declared alternatives"
-        return
+            return
     expected = schema.get("type")
     if expected and not _matches_type(value, expected):
         yield path, "type", {"expected": expected, "received": type(value).__name__}
         return
     if "enum" in schema and value not in schema["enum"]:
         yield path, "enum", f"must be one of {schema['enum']}"
+    if isinstance(value, str):
+        size, bounds = len(value), ("minLength", "maxLength")
+    elif isinstance(value, list):
+        size, bounds = len(value), ("minItems", "maxItems")
+    elif type(value) in (int, float):
+        size, bounds = value, ("minimum", "maximum")
+    else:
+        bounds = None
+    if bounds:
+        minimum, maximum = bounds
+        if minimum in schema and not size >= schema[minimum]:
+            yield path, "range", f"must satisfy {minimum}={schema[minimum]}"
+        if maximum in schema and not size <= schema[maximum]:
+            yield path, "range", f"must satisfy {maximum}={schema[maximum]}"
     if isinstance(value, dict):
         properties = schema.get("properties", {})
         def field(name):

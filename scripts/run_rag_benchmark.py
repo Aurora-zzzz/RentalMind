@@ -5,6 +5,8 @@ import asyncio
 import json
 import sys
 import subprocess
+from contextlib import nullcontext
+from unittest.mock import patch
 from pathlib import Path
 from statistics import mean
 
@@ -66,7 +68,7 @@ json.dump(vectors.tolist(), sys.stdout)
     return {text: tuple(vector) for text, vector in zip(texts, vectors, strict=True)}
 
 
-async def collect(embedding_mode="hash", embedding_python=None):
+async def collect(embedding_mode="hash", embedding_python=None, *, vector_threshold=None, diverse=True):
     spec = load_catalog()["rag_benchmark_v2"]
     _, retriever = _build_knowledge(MemoryConfig(), memory_mode="none")
     if embedding_mode == "configured":
@@ -90,13 +92,18 @@ async def collect(embedding_mode="hash", embedding_python=None):
                                        bm25_threshold=retriever.bm25_threshold,
                                        vector_threshold=config.knowledge_threshold(provider.provider_name),
                                        timeout=max(retriever.timeout, config.embedding_timeout_seconds))
+    if vector_threshold is not None:
+        retriever.vector_threshold = vector_threshold
     rows = []
     for case in spec["cases"]:
         query = KnowledgeQuery(case["query"], top_k=spec["top_k"])
-        lexical, vector, hybrid = await asyncio.gather(
-            asyncio.wait_for(retriever.lexical(query), retriever.timeout),
-            asyncio.wait_for(retriever.vector(query), retriever.timeout),
-            retriever.search(query), return_exceptions=True)
+        selection = nullcontext() if diverse else patch(
+            "rentalmind.knowledge.retriever.diverse_top", lambda items, _doc_id, limit: items[:limit])
+        with selection:
+            lexical, vector, hybrid = await asyncio.gather(
+                asyncio.wait_for(retriever.lexical(query), retriever.timeout),
+                asyncio.wait_for(retriever.vector(query), retriever.timeout),
+                retriever.search(query), return_exceptions=True)
         arms = {"bm25_only": lexical, "vector_only": vector,
                 "hybrid_rrf": hybrid if isinstance(hybrid, BaseException) or hybrid.status != "ok"
                 else [hit.chunk.chunk_id for hit in hybrid.hits]}
@@ -109,7 +116,7 @@ async def collect(embedding_mode="hash", embedding_python=None):
     embedding = retriever.embedding_provider
     return {"embedding": {"provider": embedding.provider_name, "model": embedding.model_name,
                           "dimension": embedding.dimension},
-            "thresholds": {"bm25": retriever.bm25_threshold, "vector": retriever.vector_threshold},
+            "thresholds": {"bm25": retriever.bm25_threshold, "vector": retriever.vector_threshold, "diverse_top": diverse},
             "rows": rows, "groups": {
                 group: {arm: metrics([row for row in rows
                                       if row["arm"] == arm and (group == "overall" or row["query_type"] == group)])
@@ -135,10 +142,13 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("data/eval/reports/rag.json"))
     parser.add_argument("--embedding", choices=("hash", "configured"), default="hash")
     parser.add_argument("--embedding-python", type=Path, help="Existing Python executable with local embedding dependencies")
+    parser.add_argument("--vector-threshold", type=float, choices=(0.25, 0.55))
+    parser.add_argument("--diverse-top", choices=("on", "off"), default="on")
     args = parser.parse_args()
     if args.embedding_python and args.embedding != "configured":
         parser.error("--embedding-python requires --embedding configured")
-    result = asyncio.run(collect(args.embedding, args.embedding_python))
+    result = asyncio.run(collect(args.embedding, args.embedding_python,
+                                 vector_threshold=args.vector_threshold, diverse=args.diverse_top == "on"))
     markdown = as_markdown(result)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

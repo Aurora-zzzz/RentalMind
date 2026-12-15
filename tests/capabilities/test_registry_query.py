@@ -64,7 +64,6 @@ def test_registry_resolves_versions_and_filters_candidates() -> None:
     assert [candidate.name for candidate in workflow_candidates] == ["lease_workflow"]
     assert [schema["name"] for schema in registry.model_schemas()] == [
         "search",
-        "search",
     ]
 
 

@@ -1,0 +1,52 @@
+{
+  "samples": 60,
+  "passed": 43,
+  "overall_success_rate": 0.7167,
+  "pass_at_3": 17,
+  "pass_power_3": 11,
+  "average_active_latency_ms": 19490.89,
+  "p95_active_latency_ms": 34727.23,
+  "judge_errors": 8,
+  "judge_timeouts": 0,
+  "agent_transport_error_samples": 8,
+  "agent_timeout_samples": 0,
+  "v3_to_v4_first_regressions": [
+    "G01_multi_criteria_search_compare",
+    "G02_unsolvable_budget_tradeoff_scam_warning",
+    "G03_vague_request_clarification",
+    "G11_personalized_viewing_checklist",
+    "G19_multi_listing_tco_comparison_with_incomplete"
+  ],
+  "usage": {
+    "judge": {
+      "calls": 61,
+      "input_tokens": 255429,
+      "output_tokens": 135527
+    },
+    "agent_turn": {
+      "calls": 145,
+      "input_tokens": 229881,
+      "output_tokens": 119616
+    },
+    "memory_extract": {
+      "calls": 64,
+      "input_tokens": 107386,
+      "output_tokens": 6679
+    },
+    "subagent": {
+      "calls": 20,
+      "input_tokens": 7699,
+      "output_tokens": 5558
+    },
+    "context_compaction": {
+      "calls": 8,
+      "input_tokens": 30016,
+      "output_tokens": 3792
+    },
+    "memory_summary": {
+      "calls": 9,
+      "input_tokens": 60653,
+      "output_tokens": 3739
+    }
+  }
+}

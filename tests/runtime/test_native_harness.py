@@ -41,7 +41,7 @@ def test_dynamic_plan_wait_and_resume_with_complete_tool_results():
             run_id=first.run_id, user_message="A", session_id="default", user_id="anonymous",
         )
         assert final.status is RunStatus.COMPLETED and final.iterations == 2
-        assert any(message.role == "system" and "Check inputs" in message.content
+        assert any(message.role == "user" and "Check inputs" in message.content
                    for message in llm.calls[-1].messages)
         request = serialize_anthropic_request(messages=llm.calls[-1].messages,
                                               context=llm.calls[-1].context, model="fake", max_tokens=100)
@@ -131,8 +131,9 @@ def test_parallel_children_isolate_context_and_return_partial_success():
 
                 assert purpose == "subagent"
                 assert [tool["name"] for tool in context.tool_schemas] == ["lookup"]
-                assert len(messages) == 1
-                if messages[0].content == "fail":
+                assert len(messages) == 2
+                assert messages[0].content.startswith("Runtime budget reference: 2 tool call(s)")
+                if messages[1].content == "fail":
                     await entered.wait()
                     release.set()
                     raise RuntimeError("unavailable")

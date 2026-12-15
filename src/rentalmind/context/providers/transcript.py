@@ -18,7 +18,7 @@ class TranscriptProvider:
         return True
 
     def collect(self, context: ProviderContext) -> ContextBlock:
-        messages = context.transcript_messages or context.state.messages
+        messages = context.state.messages if context.transcript_messages is None else context.transcript_messages
         estimated_tokens = max(
             1,
             sum(len(str(message.to_dict())) for message in messages) // 4,

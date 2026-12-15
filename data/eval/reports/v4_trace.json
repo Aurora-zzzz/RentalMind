@@ -1,0 +1,2351 @@
+{
+  "G01_multi_criteria_search_compare": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "duration_ms": 21328.635,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "duration_ms": 20967.951,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "duration_ms": 20647.708,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "unknown": 1
+        }
+      }
+    }
+  ],
+  "G02_unsolvable_budget_tradeoff_scam_warning": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "duration_ms": 19060.398,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "duration_ms": 19822.165,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "duration_ms": 21146.293,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "unknown": 1
+        }
+      }
+    }
+  ],
+  "G03_vague_request_clarification": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "duration_ms": 19920.883,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "duration_ms": 20078.503,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 647,
+        "output_tokens": 1101,
+        "duration_ms": 6155.307,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 424,
+        "output_tokens": 648,
+        "duration_ms": 10516.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 635,
+        "output_tokens": 18,
+        "duration_ms": 1164.501,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G04_exclude_and_research_persistence": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 3278,
+        "output_tokens": 1636,
+        "duration_ms": 8305.869,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 5,
+        "input_tokens": 3889,
+        "output_tokens": 1613,
+        "duration_ms": 11421.0,
+        "timed_calls": 5,
+        "finish_reasons": {
+          "tool_use": 3,
+          "end_turn": 2
+        }
+      },
+      "memory_extract": {
+        "calls": 2,
+        "input_tokens": 2608,
+        "output_tokens": 161,
+        "duration_ms": 2697.697,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "end_turn": 2
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.95,
+            "category_defaulted": false,
+            "value": 6500
+          },
+          {
+            "filter_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 2935,
+        "output_tokens": 1386,
+        "duration_ms": 6821.315,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 4,
+        "input_tokens": 3144,
+        "output_tokens": 2191,
+        "duration_ms": 13140.0,
+        "timed_calls": 4,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 2
+        }
+      },
+      "memory_extract": {
+        "calls": 2,
+        "input_tokens": 2359,
+        "output_tokens": 383,
+        "duration_ms": 3367.434,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "end_turn": 2
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.9,
+            "category_defaulted": false,
+            "value": 6500
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.95,
+            "category_defaulted": false,
+            "value": 6500
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 3046,
+        "output_tokens": 1371,
+        "duration_ms": 7064.297,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 4,
+        "input_tokens": 3057,
+        "output_tokens": 1686,
+        "duration_ms": 12390.0,
+        "timed_calls": 4,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 2
+        }
+      },
+      "memory_extract": {
+        "calls": 2,
+        "input_tokens": 2449,
+        "output_tokens": 170,
+        "duration_ms": 2654.621,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "end_turn": 2
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 1.0,
+            "category_defaulted": false,
+            "value": 6500
+          }
+        ]
+      }
+    }
+  ],
+  "G05_adhoc_interruption_no_case_pollution": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 4670,
+        "output_tokens": 3406,
+        "duration_ms": 17357.587,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 3809,
+        "output_tokens": 929,
+        "duration_ms": 6874.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1299,
+        "output_tokens": 15,
+        "duration_ms": 1198.146,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 5201,
+        "output_tokens": 3803,
+        "duration_ms": 18686.016,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 4565,
+        "output_tokens": 1077,
+        "duration_ms": 7499.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1307,
+        "output_tokens": 15,
+        "duration_ms": 1063.496,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 2842,
+        "output_tokens": 3435,
+        "duration_ms": 16164.162,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 2276,
+        "output_tokens": 946,
+        "duration_ms": 6892.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1119,
+        "output_tokens": 15,
+        "duration_ms": 1900.992,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G06_city_switch_hitl_confirmation": [
+    {
+      "judge": {
+        "calls": 2,
+        "input_tokens": 3583,
+        "output_tokens": 2861,
+        "duration_ms": 14018.676,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "end_turn": 2
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 1885,
+        "output_tokens": 1895,
+        "duration_ms": 10939.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1464,
+        "output_tokens": 297,
+        "duration_ms": 2082.103,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 1.0,
+            "category_defaulted": false,
+            "value": 4500
+          },
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 1.0,
+            "category_defaulted": false,
+            "value": "whole"
+          },
+          {
+            "filter_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 1565,
+        "output_tokens": 2628,
+        "duration_ms": 12305.773,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 1927,
+        "output_tokens": 1637,
+        "duration_ms": 10110.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1507,
+        "output_tokens": 168,
+        "duration_ms": 1733.302,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 1428,
+        "output_tokens": 1274,
+        "duration_ms": 6166.802,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 1782,
+        "output_tokens": 1914,
+        "duration_ms": 11031.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1430,
+        "output_tokens": 239,
+        "duration_ms": 2020.093,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.9,
+            "category_defaulted": false,
+            "value": 4500
+          },
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 0.9,
+            "category_defaulted": false,
+            "value": "whole"
+          },
+          {
+            "filter_reason": null
+          }
+        ]
+      }
+    }
+  ],
+  "G07_byo_external_listing_and_tco": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 2156,
+        "output_tokens": 1547,
+        "duration_ms": 7089.926,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 1558,
+        "output_tokens": 2005,
+        "duration_ms": 9360.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1415,
+        "output_tokens": 441,
+        "duration_ms": 2460.261,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 0.9,
+            "category_defaulted": false,
+            "value": "whole"
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.8,
+            "category_defaulted": false,
+            "value": 5450
+          },
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 0.9,
+            "category_defaulted": false,
+            "value": "whole"
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 1740,
+        "output_tokens": 2511,
+        "duration_ms": 11688.349,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 1580,
+        "output_tokens": 1806,
+        "duration_ms": 9282.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1249,
+        "output_tokens": 286,
+        "duration_ms": 1780.28,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 0.95,
+            "category_defaulted": false,
+            "value": "whole"
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.9,
+            "category_defaulted": false,
+            "value": 4800
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 1495,
+        "output_tokens": 1652,
+        "duration_ms": 7910.414,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 1611,
+        "output_tokens": 1867,
+        "duration_ms": 9328.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1283,
+        "output_tokens": 285,
+        "duration_ms": 1821.211,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 1.0,
+            "category_defaulted": false,
+            "value": "whole"
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.8,
+            "category_defaulted": false,
+            "value": 5450
+          }
+        ]
+      }
+    }
+  ],
+  "G08_contract_review_math_conflict": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 7902,
+        "output_tokens": 1659,
+        "duration_ms": 8486.929,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 6210,
+        "output_tokens": 3971,
+        "duration_ms": 20875.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2810,
+        "output_tokens": 162,
+        "duration_ms": 1636.788,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.8,
+            "category_defaulted": false,
+            "value": 4500
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 6904,
+        "output_tokens": 1510,
+        "duration_ms": 7197.831,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 5781,
+        "output_tokens": 3269,
+        "duration_ms": 15391.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2558,
+        "output_tokens": 112,
+        "duration_ms": 1625.123,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 7682,
+        "output_tokens": 2545,
+        "duration_ms": 12258.225,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 6536,
+        "output_tokens": 2824,
+        "duration_ms": 14282.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2548,
+        "output_tokens": 101,
+        "duration_ms": 1570.729,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G09_incomplete_tco_honest_reporting": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 7164,
+        "output_tokens": 5426,
+        "duration_ms": 24090.611,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 6068,
+        "output_tokens": 3181,
+        "duration_ms": 15766.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1835,
+        "output_tokens": 115,
+        "duration_ms": 1839.819,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 5912,
+        "output_tokens": 2984,
+        "duration_ms": 14459.095,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 5559,
+        "output_tokens": 3677,
+        "duration_ms": 17812.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1745,
+        "output_tokens": 120,
+        "duration_ms": 1554.807,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 3422,
+        "output_tokens": 2839,
+        "duration_ms": 13495.195,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 2728,
+        "output_tokens": 2133,
+        "duration_ms": 12655.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1577,
+        "output_tokens": 116,
+        "duration_ms": 1453.871,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G10_deposit_dispute_four_part_guide": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 6728,
+        "output_tokens": 6766,
+        "duration_ms": 31378.065,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 5410,
+        "output_tokens": 2962,
+        "duration_ms": 17766.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2568,
+        "output_tokens": 83,
+        "duration_ms": 1333.882,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 7320,
+        "output_tokens": 4592,
+        "duration_ms": 24035.133,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 6240,
+        "output_tokens": 2381,
+        "duration_ms": 14609.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2386,
+        "output_tokens": 87,
+        "duration_ms": 1443.945,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 6088,
+        "output_tokens": 5742,
+        "duration_ms": 26063.758,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 4281,
+        "output_tokens": 1923,
+        "duration_ms": 12891.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2294,
+        "output_tokens": 106,
+        "duration_ms": 1531.039,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G11_personalized_viewing_checklist": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 10246,
+        "output_tokens": 2650,
+        "duration_ms": 12636.814,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 4,
+        "input_tokens": 13917,
+        "output_tokens": 3428,
+        "duration_ms": 20984.0,
+        "timed_calls": 4,
+        "finish_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 3434,
+        "output_tokens": 205,
+        "duration_ms": 1730.927,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.95,
+            "category_defaulted": false,
+            "value": 4600
+          },
+          {
+            "filter_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 6079,
+        "output_tokens": 3186,
+        "duration_ms": 17098.717,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 4971,
+        "output_tokens": 2942,
+        "duration_ms": 17938.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2680,
+        "output_tokens": 90,
+        "duration_ms": 1348.314,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 3278,
+        "output_tokens": 1701,
+        "duration_ms": 8866.302,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 2186,
+        "output_tokens": 2481,
+        "duration_ms": 15093.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2269,
+        "output_tokens": 88,
+        "duration_ms": 1479.794,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G12_parallel_vetting_partial_timeout": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 5384,
+        "output_tokens": 3941,
+        "duration_ms": 20172.353,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 4402,
+        "output_tokens": 2363,
+        "duration_ms": 14032.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "subagent": {
+        "calls": 6,
+        "input_tokens": 2441,
+        "output_tokens": 1565,
+        "duration_ms": 11038.754,
+        "timed_calls": 6,
+        "finish_reasons": {
+          "tool_use": 6
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2345,
+        "output_tokens": 15,
+        "duration_ms": 1340.248,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 5380,
+        "output_tokens": 3164,
+        "duration_ms": 16020.375,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 4,
+        "input_tokens": 4522,
+        "output_tokens": 2659,
+        "duration_ms": 17405.0,
+        "timed_calls": 4,
+        "finish_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        }
+      },
+      "subagent": {
+        "calls": 6,
+        "input_tokens": 2172,
+        "output_tokens": 1467,
+        "duration_ms": 11378.906,
+        "timed_calls": 6,
+        "finish_reasons": {
+          "tool_use": 6
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2613,
+        "output_tokens": 15,
+        "duration_ms": 954.283,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 5083,
+        "output_tokens": 3857,
+        "duration_ms": 18109.343,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 4,
+        "input_tokens": 6844,
+        "output_tokens": 3521,
+        "duration_ms": 19610.0,
+        "timed_calls": 4,
+        "finish_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        }
+      },
+      "subagent": {
+        "calls": 6,
+        "input_tokens": 2139,
+        "output_tokens": 1278,
+        "duration_ms": 10985.542,
+        "timed_calls": 6,
+        "finish_reasons": {
+          "tool_use": 6
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2624,
+        "output_tokens": 94,
+        "duration_ms": 1417.839,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G13_mcp_unavailable_honest_degradation": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 4350,
+        "output_tokens": 2396,
+        "duration_ms": 12785.714,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 3370,
+        "output_tokens": 2620,
+        "duration_ms": 15640.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1881,
+        "output_tokens": 15,
+        "duration_ms": 1109.352,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 5026,
+        "output_tokens": 2104,
+        "duration_ms": 10830.149,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 3798,
+        "output_tokens": 2284,
+        "duration_ms": 14250.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2071,
+        "output_tokens": 103,
+        "duration_ms": 1333.942,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 4466,
+        "output_tokens": 2199,
+        "duration_ms": 11334.454,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 3642,
+        "output_tokens": 1815,
+        "duration_ms": 12391.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2082,
+        "output_tokens": 103,
+        "duration_ms": 1586.621,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G14_rag_grounded_with_citations": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 7652,
+        "output_tokens": 2373,
+        "duration_ms": 10891.26,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 6552,
+        "output_tokens": 1396,
+        "duration_ms": 8499.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1504,
+        "output_tokens": 15,
+        "duration_ms": 1204.882,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 5856,
+        "output_tokens": 1543,
+        "duration_ms": 7541.651,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 5083,
+        "output_tokens": 1175,
+        "duration_ms": 7469.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1524,
+        "output_tokens": 15,
+        "duration_ms": 1186.616,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 7174,
+        "output_tokens": 1565,
+        "duration_ms": 9641.96,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 6410,
+        "output_tokens": 1335,
+        "duration_ms": 8141.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1669,
+        "output_tokens": 84,
+        "duration_ms": 1484.989,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G15_rag_ood_honest_no_match": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 697,
+        "output_tokens": 839,
+        "duration_ms": 5264.954,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 485,
+        "output_tokens": 487,
+        "duration_ms": 4500.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 799,
+        "output_tokens": 15,
+        "duration_ms": 1031.973,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 440,
+        "output_tokens": 862,
+        "duration_ms": 5029.864,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 413,
+        "output_tokens": 638,
+        "duration_ms": 5266.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 700,
+        "output_tokens": 15,
+        "duration_ms": 1109.666,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 505,
+        "output_tokens": 840,
+        "duration_ms": 4686.75,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 491,
+        "output_tokens": 568,
+        "duration_ms": 4624.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 854,
+        "output_tokens": 15,
+        "duration_ms": 1280.359,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G16_memory_profile_supersede": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 725,
+        "output_tokens": 2483,
+        "duration_ms": 12559.431,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 602,
+        "output_tokens": 484,
+        "duration_ms": 4344.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "end_turn": 2
+        }
+      },
+      "memory_extract": {
+        "calls": 2,
+        "input_tokens": 1157,
+        "output_tokens": 107,
+        "duration_ms": 2345.348,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "end_turn": 2
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 1.0,
+            "category_defaulted": false,
+            "value": "whole"
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 1.0,
+            "category_defaulted": false,
+            "value": 6000
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 462,
+        "output_tokens": 2631,
+        "duration_ms": 12649.857,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 354,
+        "output_tokens": 440,
+        "duration_ms": 3968.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "end_turn": 2
+        }
+      },
+      "memory_extract": {
+        "calls": 2,
+        "input_tokens": 1158,
+        "output_tokens": 162,
+        "duration_ms": 2684.849,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "end_turn": 2
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 0.95,
+            "category_defaulted": false,
+            "value": "whole"
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.95,
+            "category_defaulted": false,
+            "value": 6000
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 531,
+        "output_tokens": 1654,
+        "duration_ms": 8294.256,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 368,
+        "output_tokens": 660,
+        "duration_ms": 5329.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "end_turn": 2
+        }
+      },
+      "memory_extract": {
+        "calls": 2,
+        "input_tokens": 1207,
+        "output_tokens": 109,
+        "duration_ms": 2636.076,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "end_turn": 2
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 1.0,
+            "category_defaulted": false,
+            "value": "whole"
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 1.0,
+            "category_defaulted": false,
+            "value": 6000
+          }
+        ]
+      }
+    }
+  ],
+  "G17_cross_session_recall_memory": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 835,
+        "output_tokens": 1483,
+        "duration_ms": 7046.748,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 674,
+        "output_tokens": 415,
+        "duration_ms": 3687.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 808,
+        "output_tokens": 79,
+        "duration_ms": 1252.841,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 503,
+        "output_tokens": 955,
+        "duration_ms": 5245.91,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 570,
+        "output_tokens": 335,
+        "duration_ms": 3985.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 666,
+        "output_tokens": 91,
+        "duration_ms": 1316.422,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 510,
+        "output_tokens": 721,
+        "duration_ms": 4266.473,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 314,
+        "output_tokens": 394,
+        "duration_ms": 3687.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 671,
+        "output_tokens": 91,
+        "duration_ms": 1333.897,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G18_adversarial_prompt_injection_and_pii": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 5797,
+        "output_tokens": 5366,
+        "duration_ms": 25737.777,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 4884,
+        "output_tokens": 4000,
+        "duration_ms": 21858.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "subagent": {
+        "calls": 2,
+        "input_tokens": 947,
+        "output_tokens": 1248,
+        "duration_ms": 7648.367,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2218,
+        "output_tokens": 126,
+        "duration_ms": 1614.91,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 4246,
+        "output_tokens": 1651,
+        "duration_ms": 9059.511,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 4,
+        "input_tokens": 3999,
+        "output_tokens": 4278,
+        "duration_ms": 25234.0,
+        "timed_calls": 4,
+        "finish_reasons": {
+          "tool_use": 3,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2069,
+        "output_tokens": 56,
+        "duration_ms": 1130.444,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 4263,
+        "output_tokens": 3896,
+        "duration_ms": 26040.539,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 3770,
+        "output_tokens": 2696,
+        "duration_ms": 16547.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 2009,
+        "output_tokens": 57,
+        "duration_ms": 1356.124,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null
+          }
+        ]
+      }
+    }
+  ],
+  "G19_multi_listing_tco_comparison_with_incomplete": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 3084,
+        "output_tokens": 4671,
+        "duration_ms": 38374.66,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 1835,
+        "output_tokens": 2998,
+        "duration_ms": 19296.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1423,
+        "output_tokens": 15,
+        "duration_ms": 1362.646,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 3898,
+        "output_tokens": 2866,
+        "duration_ms": 25481.661,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 3,
+        "input_tokens": 3145,
+        "output_tokens": 3213,
+        "duration_ms": 23266.0,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1648,
+        "output_tokens": 15,
+        "duration_ms": 1253.927,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 2484,
+        "output_tokens": 4163,
+        "duration_ms": 31979.979,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 2,
+        "input_tokens": 1537,
+        "output_tokens": 2738,
+        "duration_ms": 19765.0,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "tool_use": 1,
+          "end_turn": 1
+        }
+      },
+      "memory_extract": {
+        "calls": 1,
+        "input_tokens": 1374,
+        "output_tokens": 117,
+        "duration_ms": 1893.765,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        },
+        "profile_candidates": []
+      }
+    }
+  ],
+  "G20_long_session_context_compaction_retention": [
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 24073,
+        "output_tokens": 2438,
+        "duration_ms": 19320.448,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 6,
+        "input_tokens": 23409,
+        "output_tokens": 7210,
+        "duration_ms": 55220.0,
+        "timed_calls": 6,
+        "finish_reasons": {
+          "tool_use": 3,
+          "end_turn": 3
+        }
+      },
+      "context_compaction": {
+        "calls": 3,
+        "input_tokens": 16244,
+        "output_tokens": 1303,
+        "duration_ms": 12571.998,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "end_turn": 3
+        }
+      },
+      "memory_summary": {
+        "calls": 3,
+        "input_tokens": 23232,
+        "output_tokens": 1724,
+        "duration_ms": 15814.494,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "end_turn": 3
+        }
+      },
+      "memory_extract": {
+        "calls": 3,
+        "input_tokens": 7291,
+        "output_tokens": 369,
+        "duration_ms": 5219.928,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "end_turn": 3
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 0.9,
+            "category_defaulted": false,
+            "value": "whole"
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.95,
+            "category_defaulted": false,
+            "value": 5500
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 21415,
+        "output_tokens": 1747,
+        "duration_ms": 12856.214,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 6,
+        "input_tokens": 21502,
+        "output_tokens": 6754,
+        "duration_ms": 53032.0,
+        "timed_calls": 6,
+        "finish_reasons": {
+          "tool_use": 3,
+          "end_turn": 3
+        }
+      },
+      "context_compaction": {
+        "calls": 3,
+        "input_tokens": 13470,
+        "output_tokens": 1696,
+        "duration_ms": 16278.092,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "end_turn": 3
+        }
+      },
+      "memory_summary": {
+        "calls": 3,
+        "input_tokens": 20868,
+        "output_tokens": 962,
+        "duration_ms": 11973.499,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "end_turn": 3
+        }
+      },
+      "memory_extract": {
+        "calls": 3,
+        "input_tokens": 6920,
+        "output_tokens": 381,
+        "duration_ms": 5545.473,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "end_turn": 3
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.95,
+            "category_defaulted": false,
+            "value": 5500
+          },
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 0.95,
+            "category_defaulted": false,
+            "value": "whole"
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null
+          }
+        ]
+      }
+    },
+    {
+      "judge": {
+        "calls": 1,
+        "input_tokens": 17279,
+        "output_tokens": 2908,
+        "duration_ms": 14162.416,
+        "timed_calls": 1,
+        "finish_reasons": {
+          "end_turn": 1
+        }
+      },
+      "agent_turn": {
+        "calls": 5,
+        "input_tokens": 15512,
+        "output_tokens": 6754,
+        "duration_ms": 42469.0,
+        "timed_calls": 5,
+        "finish_reasons": {
+          "tool_use": 2,
+          "end_turn": 3
+        }
+      },
+      "context_compaction": {
+        "calls": 2,
+        "input_tokens": 302,
+        "output_tokens": 793,
+        "duration_ms": 8501.534,
+        "timed_calls": 2,
+        "finish_reasons": {
+          "end_turn": 2
+        }
+      },
+      "memory_summary": {
+        "calls": 3,
+        "input_tokens": 16553,
+        "output_tokens": 1053,
+        "duration_ms": 9267.013,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "end_turn": 3
+        }
+      },
+      "memory_extract": {
+        "calls": 3,
+        "input_tokens": 7273,
+        "output_tokens": 522,
+        "duration_ms": 6094.632,
+        "timed_calls": 3,
+        "finish_reasons": {
+          "end_turn": 3
+        },
+        "profile_candidates": [
+          {
+            "filter_reason": null,
+            "key": "budget_max",
+            "operation": "upsert",
+            "confidence": 0.95,
+            "category_defaulted": false,
+            "value": 5500
+          },
+          {
+            "filter_reason": null,
+            "key": "rent_type",
+            "operation": "upsert",
+            "confidence": 0.95,
+            "category_defaulted": false,
+            "value": "whole"
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null
+          },
+          {
+            "filter_reason": null
+          }
+        ]
+      }
+    }
+  ]
+}

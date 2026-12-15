@@ -104,7 +104,7 @@ def build_case_tools(repository, store: RentalCaseStore, projection):
         refs = {f"#{i}": row.listing_id for i, row in enumerate(selected, 1)}
         facts, inventory = {}, None
         if not rows:
-            for field in ("max_rent", "district", "rent_type", "bedrooms"):
+            for field in ("max_rent", "min_rent", "district", "rent_type", "bedrooms", "area_min", "area_max", "near_metro"):
                 if getattr(req, field) is None:
                     continue
                 relaxed = await matches(replace(req, **{field: None}))
@@ -225,7 +225,8 @@ def build_case_tools(repository, store: RentalCaseStore, projection):
                                             "Use compare_items[].label for custom names.")}
     comparison_fields = {**number_fields, "label": _schema("string", description="Display name only. No listing lookup.")}
     return (
-        _tool("search_listings", "Find matching listings and save the latest display references.", search, {
+        _tool("search_listings", ("Find matching listings and save the latest display references. Use filter fields only for "
+                                 "non-negotiable constraints. Put soft preferences in tags or compare them in the results."), search, {
             **SEARCH_FIELDS, "limit": _schema("integer", minimum=1, maximum=10, default=5),
             "sort_by": _schema("string", enum=list(SORTS), default=SORTS[0]), "include_excluded": _schema("boolean")}),
         _tool("manage_rental_case", "Manage the user's current case and listing decisions.", manage, {

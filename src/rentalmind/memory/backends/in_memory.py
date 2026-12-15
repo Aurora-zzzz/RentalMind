@@ -119,4 +119,4 @@ class InMemoryEpisodicMemoryStore:
 
 def local_stores(config, provider):
     return MemoryStores(InMemoryWorkingMemoryStore(config), InMemorySummaryMemoryStore(config),
-                        InMemoryProfileMemoryStore(), InMemoryEpisodicMemoryStore(provider, config.episodic_score_threshold))
+                        InMemoryProfileMemoryStore(), InMemoryEpisodicMemoryStore(provider, config.episodic_threshold(provider.provider_name)))

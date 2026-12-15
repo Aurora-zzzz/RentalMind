@@ -200,7 +200,7 @@ class ChromaEpisodicStore:
             distances = (result.get("distances") or [[]])[0]
             return tuple(replace(EpisodicEvent.from_dict(json.loads(doc)), score=1 - distance)
                          for doc, distance in zip(documents, distances)
-                         if doc and 1 - distance >= self.config.episodic_score_threshold)
+                         if doc and 1 - distance >= self.config.episodic_threshold(self.embedding_provider.provider_name))
         result = await asyncio.to_thread(self.collection.get, where=where)
         records = [EpisodicEvent.from_dict(json.loads(row)) for row in result.get("documents") or () if row]
         return tuple(sorted(records, key=lambda row: row.created_at, reverse=True)[:plan.max_episodic_items])

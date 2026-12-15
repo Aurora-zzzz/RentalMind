@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import secrets
+from time import monotonic
 from threading import Lock
 
 from ..events import Event, EventLog
@@ -71,36 +72,44 @@ class InMemoryRunLock:
 class InMemoryIdempotencyStore:
     def __init__(self) -> None:
         self._values: dict[str, dict[str, object]] = {}
-        self._owners: dict[str, str] = {}
+        self._pending_until: dict[str, float] = {}
         self._lock = Lock()
+
+    def _current(self, key):
+        deadline = self._pending_until.get(key)
+        if deadline is not None and monotonic() >= deadline:
+            self._pending_until.pop(key)
+            self._values.pop(key)
+        return self._values.get(key)
 
     def get(self, key: str) -> dict[str, object] | None:
         with self._lock:
-            value = self._values.get(key)
+            value = self._current(key)
             return dict(value) if value is not None else None
 
-    def claim(self, key: str) -> dict[str, object] | None:
+    def claim(self, key: str, *, payload_hash: str, pending_ttl: int) -> tuple[str | None, dict | None]:
         with self._lock:
-            value = self._values.get(key)
+            value = self._current(key)
             if value is not None:
-                return dict(value)
+                return None, dict(value)
             owner = secrets.token_urlsafe(18)
-            self._owners[key] = owner
-            self._values[key] = {"__status": "pending", "__owner": owner}
-            return None
+            self._values[key] = {"__status": "pending", "__owner": owner, "__payload_hash": payload_hash}
+            self._pending_until[key] = monotonic() + pending_ttl
+            return owner, None
 
-    def put(self, key: str, value: dict[str, object]) -> None:
+    def put(self, key: str, value: dict[str, object], *, owner: str, payload_hash: str) -> None:
         with self._lock:
-            current = self._values.get(key)
-            if current is None:
-                return
-            if current.get("__status") != "pending":
-                return
-            owner = self._owners.get(key)
-            if owner is None or current.get("__owner") != owner:
-                return
-            self._values[key] = dict(value)
-            self._owners.pop(key, None)
+            current = self._current(key)
+            if current and current.get("__status") == "pending" and current.get("__owner") == owner:
+                self._values[key] = {**value, "__payload_hash": payload_hash}
+                self._pending_until.pop(key)
+
+    def release(self, key: str, *, owner: str) -> None:
+        with self._lock:
+            current = self._current(key)
+            if current and current.get("__status") == "pending" and current.get("__owner") == owner:
+                self._values.pop(key)
+                self._pending_until.pop(key)
 
 
 __all__ = [

@@ -25,6 +25,7 @@ def build_recall_tool(store, timeout):
         return {"status": "ok" if memories else "no_match", "scope": scope,
                 "scope_limited": scope != requested, "events": [event.to_dict() for event in memories]}
 
-    return _tool("recall_memory", "Recall active historical decisions and their reasons.", recall,
+    return _tool("recall_memory", ("Recall episodic events, such as past decisions and their reasons. "
+                                   "Read active long-term preferences from the profile in context."), recall,
                  {"query": {"type": "string"}, "top_k": {"type": "integer", "minimum": 1, "maximum": 10},
                   "scope": {"type": "string", "enum": ["session", "user"]}}, ("query",))

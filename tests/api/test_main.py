@@ -213,3 +213,42 @@ def test_chat_accepts_image_blocks_and_keeps_them_out_of_events():
     assert response.json()["answer"] == "received"
     assert llm.calls[0].messages[-1].content == blocks
     assert data not in repr(assembly.runtime.event_log.for_run(response.json()["run_id"]))
+
+
+def test_request_id_reuses_generated_session_and_rejects_changed_payload():
+    app = create_app(environment={"RENTALMIND_MEMORY_MODE": "none"}, assembly_factory=_fake_assembly)
+    with TestClient(app) as client:
+        payload = {"message": "first", "request_id": "same"}
+        first = client.post("/v1/chat", json=payload)
+        retry = client.post("/v1/chat", json=payload)
+        assert first.status_code == retry.status_code == 200
+        assert first.json() == retry.json() and first.json()["session_id"]
+        mismatch = client.post("/v1/chat", json={**payload, "message": "different"})
+        assert mismatch.status_code == 409
+        assert mismatch.json()["detail"]["code"] == "idempotency_payload_mismatch"
+
+
+def test_failed_resume_releases_claim_for_corrected_retry():
+    app = create_app(environment={"RENTALMIND_MEMORY_MODE": "none"}, assembly_factory=_fake_assembly)
+    with TestClient(app) as client:
+        payload = {"message": "first", "request_id": "same", "session_id": "session"}
+        missing = client.post("/v1/chat", json={**payload, "run_id": "missing"})
+        assert missing.status_code == 404
+        retry = client.post("/v1/chat", json=payload)
+        assert retry.status_code == 200 and retry.json()["status"] == "completed"
+
+
+def test_waiting_user_is_cached_by_request_id():
+    from rentalmind.runtime.messages import ToolCall
+
+    llm = ScriptedFakeLLM([Message.assistant("", tool_calls=(ToolCall("ask", "ask_user",
+        {"question": "Which district?"}),))])
+    app = create_app(environment={"RENTALMIND_MEMORY_MODE": "none"},
+        assembly_factory=lambda *_: build_application(llm=llm, memory_mode="none"))
+    with TestClient(app) as client:
+        payload = {"message": "find a home", "request_id": "same", "session_id": "session"}
+        first = client.post("/v1/chat", json=payload)
+        retry = client.post("/v1/chat", json=payload)
+        assert first.status_code == retry.status_code == 200
+        assert first.json() == retry.json() and first.json()["status"] == "waiting_user"
+        assert len(llm.calls) == 1

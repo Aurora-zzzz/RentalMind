@@ -26,11 +26,11 @@ def test_global_context_budget_omits_lower_priority_provider_deterministically()
         messages=(Message.user("a" * 200),),
     )
 
-    snapshot = ContextAssembler(registry=registry, token_budget=60).build(state)
+    snapshot = ContextAssembler(registry=registry, token_budget=100).build(state)
 
-    assert snapshot.provider_names == ("transcript",)
-    assert snapshot.omitted_providers == ("capability_catalog",)
-    assert snapshot.tool_schemas == ()
+    assert snapshot.provider_names == ("capability_catalog",)
+    assert snapshot.omitted_providers == ("transcript",)
+    assert [schema["name"] for schema in snapshot.tool_schemas] == ["very_long_tool_name"]
     assert snapshot.estimated_tokens <= snapshot.token_budget
 
 

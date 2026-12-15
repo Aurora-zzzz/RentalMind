@@ -258,7 +258,7 @@ class RedisRunLock:
 
 
 class RedisIdempotencyStore:
-    _complete_script = """
+    _finish_script = """
     local current = redis.call('get', KEYS[1])
     if not current then
         return 0
@@ -266,6 +266,9 @@ class RedisIdempotencyStore:
     local expected = cjson.decode(current)
     if expected['__status'] ~= 'pending' or expected['__owner'] ~= ARGV[1] then
         return 0
+    end
+    if ARGV[2] == '' then
+        return redis.call('del', KEYS[1])
     end
     redis.call('set', KEYS[1], ARGV[2], 'EX', ARGV[3])
     return 1
@@ -281,7 +284,6 @@ class RedisIdempotencyStore:
         self.client = client
         self.namespace = namespace.rstrip(":")
         self.retention_seconds = retention_seconds
-        self._owners: dict[str, str] = {}
 
     def _key(self, key: str) -> str:
         digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
@@ -296,39 +298,23 @@ class RedisIdempotencyStore:
         decoded = json.loads(value)
         return dict(decoded) if isinstance(decoded, dict) else None
 
-    def claim(self, key: str) -> dict[str, object] | None:
-        """Atomically create a pending claim for the first concurrent request."""
-
+    def claim(self, key: str, *, payload_hash: str, pending_ttl: int) -> tuple[str | None, dict | None]:
         redis_key = self._key(key)
         owner = secrets.token_urlsafe(18)
-        pending = json.dumps(
-            {"__status": "pending", "__owner": owner},
-            separators=(",", ":"),
-        )
-        claimed = self.client.set(
-            redis_key,
-            pending,
-            ex=self.retention_seconds,
-            nx=True,
-        )
-        if claimed:
-            self._owners[key] = owner
-            return None
-        return self.get(key)
+        pending = json.dumps({"__status": "pending", "__owner": owner, "__payload_hash": payload_hash})
+        while True:
+            if self.client.set(redis_key, pending, ex=pending_ttl, nx=True):
+                return owner, None
+            current = self.get(key)
+            if current is not None:
+                return None, current
 
-    def put(self, key: str, value: dict[str, object]) -> None:
-        redis_key = self._key(key)
-        owner = self._owners.pop(key, None)
-        if owner is None:
-            return
-        self.client.eval(
-            self._complete_script,
-            1,
-            redis_key,
-            owner,
-            json.dumps(value, ensure_ascii=False, separators=(",", ":")),
-            str(self.retention_seconds),
-        )
+    def put(self, key: str, value: dict[str, object], *, owner: str, payload_hash: str) -> None:
+        encoded = json.dumps({**value, "__payload_hash": payload_hash}, ensure_ascii=False, separators=(",", ":"))
+        self.client.eval(self._finish_script, 1, self._key(key), owner, encoded, str(self.retention_seconds))
+
+    def release(self, key: str, *, owner: str) -> None:
+        self.client.eval(self._finish_script, 1, self._key(key), owner, "", "0")
 
 
 def _event_from_dict(value: dict[str, Any]) -> Event:

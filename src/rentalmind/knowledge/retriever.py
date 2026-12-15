@@ -27,6 +27,7 @@ class KnowledgeRetriever:
         self.index = {key: Counter(tokenize(chunk.content)) for key, chunk in self.chunks.items()}
         self.sections = {key: set(tokenize(chunk.metadata.get("section", chunk.title)))
                          for key, chunk in self.chunks.items()}
+        self.titles = {key: set(tokenize(chunk.title)) for key, chunk in self.chunks.items()}
         self.lengths = {key: sum(freq.values()) for key, freq in self.index.items()}
         self.average = sum(self.lengths.values()) / max(len(self.index), 1) or 1
         self.df = Counter(term for frequencies in self.index.values() for term in frequencies)
@@ -45,12 +46,16 @@ class KnowledgeRetriever:
                     or len(phrases) > 1 and len(matches) == 1 and not matches.intersection(self.sections[key])
                     and not next(iter(matches)).isascii()):
                 continue
-                continue
             norm = 1.2 * (.25 + .75 * self.lengths[key] / self.average)
             score = sum((1.0 if t in phrases or not phrases else .10) * log(1 + (total - self.df[t] + .5) / (self.df[t] + .5))
                         * frequencies[t] * 2.2 / (frequencies[t] + norm) for t in terms if frequencies[t])
             if score > 0 and score >= self.bm25_threshold:
                 scores[key] = score
+            elif matches & self.sections[key] & self.titles[key]:
+                # A term corroborated across body, section and title can rescue a short query.
+                corroborated = matches & self.sections[key] & self.titles[key]
+                if score + len(corroborated) >= self.bm25_threshold:
+                    scores[key] = score + len(corroborated)
         return sorted(scores, key=lambda key: (-scores[key], key))
 
     async def vector(self, query):

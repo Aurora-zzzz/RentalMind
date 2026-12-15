@@ -7,7 +7,7 @@ from dataclasses import dataclass, fields
 from pathlib import Path
 from typing import Mapping
 
-from ..app.bootstrap import RuntimeAssembly, build_application, load_environment
+from ..app.bootstrap import RuntimeAssembly, auxiliary_model_client, build_application, load_environment
 from ..context.compaction_models import ContextBudget
 from ..context.compactor import RunContextCompactor
 from ..context.summarizer import LLMContextSummaryClient
@@ -113,6 +113,7 @@ def build_runtime_assembly(
     """Build exactly one Runtime graph for the lifetime of the process."""
 
     llm = DeepSeekAnthropicAdapter.from_env(env=values)
+    auxiliary_llm = auxiliary_model_client(llm, values)
     context_compactor = RunContextCompactor(
         budget=ContextBudget(
             context_window_tokens=settings.context_window_tokens,
@@ -124,7 +125,7 @@ def build_runtime_assembly(
             max_tool_result_chars=settings.context_max_tool_result_chars,
             max_compactions_per_run=settings.context_max_compactions_per_run,
         ),
-        summary_client=LLMContextSummaryClient(llm),
+        summary_client=LLMContextSummaryClient(auxiliary_llm),
     )
     runtime_event_log = EventLog(max_runs=settings.event_log_max_runs)
     runtime_snapshot_store = runtime_active_run_store = runtime_lock = None
@@ -168,6 +169,7 @@ def build_runtime_assembly(
             raise
     assembly = build_application(
         llm=llm,
+        auxiliary_llm=auxiliary_llm,
         memory_mode=settings.memory_mode,
         environment=values,
         dotenv_path=settings.dotenv_path,

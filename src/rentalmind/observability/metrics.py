@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import statistics
+from math import ceil
 from collections import defaultdict, deque
 from dataclasses import asdict, dataclass, field
 from typing import Any, Iterable, Mapping
@@ -46,6 +47,7 @@ class MetricsSnapshot:
     input_tokens_total: int
     output_tokens_total: int
     estimated_cost: float
+    p95_run_latency_ms: float = 0.0
     cost_pricing_configured: bool = False
     tool_stats: dict[str, dict[str, Any]] = field(default_factory=dict)
     provider_stats: dict[str, dict[str, Any]] = field(default_factory=dict)
@@ -62,6 +64,7 @@ class MetricsSnapshot:
             "runs_waiting_user": self.runs_waiting_user,
             "success_rate": self.success_rate,
             "average_run_latency_ms": self.average_run_latency_ms,
+            "p95_run_latency_ms": self.p95_run_latency_ms,
             "model_calls_total": self.model_calls_total,
             "input_tokens_total": self.input_tokens_total,
             "output_tokens_total": self.output_tokens_total,
@@ -100,11 +103,12 @@ class AnomalyDetector:
 class MetricsAggregator:
     """Build a snapshot from EventLog traces without maintaining run state."""
 
-    RUN_THRESHOLDS = {"success_rate": (0.90, "error", "less_than"), "average_run_latency_ms": (3000.0, "warning", "greater_than")}
+    RUN_THRESHOLDS = {"success_rate": (0.90, "error", "less_than"), "average_run_latency_ms": (60000.0, "warning", "greater_than")}
     TOOL_THRESHOLDS = {"success_rate": (0.95, "warning", "less_than"), "average_latency_ms": (5000.0, "error", "greater_than")}
 
-    def __init__(self, *, cost_calculator: Any | None = None) -> None:
+    def __init__(self, *, cost_calculator: Any | None = None, average_run_latency_threshold_ms: float = 60000.0) -> None:
         self.projector = TraceProjector()
+        self.average_run_latency_threshold_ms = average_run_latency_threshold_ms
         self.cost_calculator = cost_calculator
         self._traces: dict[str, RunTrace] = {}
         self._detector = AnomalyDetector()
@@ -133,7 +137,7 @@ class MetricsAggregator:
         failed = sum(item.status == "failed" for item in traces)
         terminated = sum(item.status == "terminated" for item in traces)
         waiting = sum(item.status == "waiting_user" for item in traces)
-        latencies = [item.duration_ms for item in traces]
+        latencies = sorted(item.duration_ms for item in traces if item.status in {"completed", "failed", "terminated"})
         tool_buckets: dict[str, list[Any]] = defaultdict(list)
         provider_buckets: dict[str, list[Any]] = defaultdict(list)
         purpose_buckets = defaultdict(list)
@@ -167,9 +171,10 @@ class MetricsAggregator:
         }
         provider_stats = model_usage(provider_buckets)
         purpose_stats = model_usage(purpose_buckets)
-        success_rate = completed / total if total else 0.0
+        terminal = completed + failed + terminated
+        success_rate = completed / terminal if terminal else 0.0
         average_latency = sum(latencies) / len(latencies) if latencies else 0.0
-        alerts = self._alerts(success_rate, average_latency, tool_stats)
+        alerts = self._alerts(success_rate, average_latency, tool_stats, terminal)
         return MetricsSnapshot(
             runs_total=total,
             runs_completed=completed,
@@ -178,6 +183,7 @@ class MetricsAggregator:
             runs_waiting_user=waiting,
             success_rate=round(success_rate, 4),
             average_run_latency_ms=round(average_latency, 3),
+            p95_run_latency_ms=round(latencies[ceil(.95 * len(latencies)) - 1], 3) if latencies else 0.0,
             model_calls_total=model_calls,
             input_tokens_total=input_tokens,
             output_tokens_total=output_tokens,
@@ -189,12 +195,15 @@ class MetricsAggregator:
             suggestions=self._suggestions(tool_stats),
         )
 
-    def _alerts(self, success_rate: float, average_latency: float, tool_stats: Mapping[str, Mapping[str, Any]]) -> tuple[Alert, ...]:
+    def _alerts(self, success_rate: float, average_latency: float, tool_stats: Mapping[str, Mapping[str, Any]], terminal: int) -> tuple[Alert, ...]:
         alerts: list[Alert] = []
-        if success_rate < self.RUN_THRESHOLDS["success_rate"][0] and self._traces:
+        if success_rate < self.RUN_THRESHOLDS["success_rate"][0] and terminal:
             alerts.append(Alert("error", "success_rate", "Runtime success rate is below 90%", success_rate, 0.90))
-        if average_latency > self.RUN_THRESHOLDS["average_run_latency_ms"][0]:
-            alerts.append(Alert("warning", "average_run_latency_ms", "Runtime average latency is above 3 seconds", average_latency, 3000.0))
+        threshold = self.average_run_latency_threshold_ms
+        if average_latency > threshold:
+            alerts.append(Alert("warning", "average_run_latency_ms",
+                                f"Runtime average latency is above {threshold / 1000:g} seconds",
+                                average_latency, threshold))
         for name, values in tool_stats.items():
             if values["success_rate"] < 0.95:
                 alerts.append(Alert("warning", f"tool_success_rate:{name}", "Tool success rate is below 95%", values["success_rate"], 0.95))

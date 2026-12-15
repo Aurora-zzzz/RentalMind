@@ -30,7 +30,9 @@ class CapabilityRegistry:
         matches = [spec for (spec_name, _), spec in self._capabilities.items() if spec_name == name]
         if not matches:
             return None
-        return max(matches, key=lambda item: _version_sort_key(item.version))
+        enabled = [spec for spec in matches if spec.enabled]
+        executable = [spec for spec in enabled if spec.kind == CapabilityKind.TOOL and callable(getattr(spec, "handler", None))]
+        return max(executable or enabled or matches, key=lambda item: _version_sort_key(item.version))
 
     def available(self) -> tuple[CapabilitySpec, ...]:
         return tuple(self._ordered(spec for spec in self._capabilities.values() if spec.enabled))
@@ -91,7 +93,8 @@ class CapabilityRegistry:
         return tuple(
             spec.to_model_schema()
             for spec in self.available()
-            if getattr(spec, "handler", None) is not None
+            if spec.kind == CapabilityKind.TOOL and callable(getattr(spec, "handler", None))
+            and spec is self.resolve(spec.name)
         )
 
     def __len__(self) -> int:

@@ -9,6 +9,19 @@ const error = ref('')
 const readiness = ref('checking')
 const userId = ref(localStorage.getItem('rentalmind.user_id') || 'demo-user')
 const sessionId = ref(localStorage.getItem('rentalmind.session_id') || '')
+const waitingRun = ref(null)
+let retry = null
+
+function newId() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID()
+  const bytes = new Uint8Array(16)
+  if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(bytes)
+  else for (let index = 0; index < bytes.length; index++) bytes[index] = Math.floor(Math.random() * 256)
+  bytes[6] = (bytes[6] & 15) | 64
+  bytes[8] = (bytes[8] & 63) | 128
+  const hex = Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('')
+  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join('-')
+}
 
 const readyLabel = computed(() => {
   if (readiness.value === 'ok') return 'API 与 Memory 已就绪'
@@ -33,7 +46,13 @@ async function submit() {
   const message = draft.value.trim()
   if (!message || busy.value) return
 
-  messages.value.push({ role: 'user', content: message })
+  sessionId.value ||= newId()
+  const scope = JSON.stringify([userId.value, sessionId.value])
+  const runId = waitingRun.value?.scope === scope ? waitingRun.value.id : undefined
+  const sameRequest = retry?.message === message && retry.scope === scope && retry.runId === runId
+  const requestId = sameRequest ? retry.requestId : newId()
+  retry = { message, scope, runId, requestId }
+  if (!sameRequest) messages.value.push({ role: 'user', content: message })
   draft.value = ''
   busy.value = true
   error.value = ''
@@ -44,9 +63,15 @@ async function submit() {
     const result = await sendChat({
       message,
       userId: userId.value,
-      sessionId: sessionId.value || undefined
+      sessionId: sessionId.value,
+      requestId,
+      runId
     })
+    retry = null
     sessionId.value = result.session_id || sessionId.value
+    waitingRun.value = result.status === 'waiting_user'
+      ? { id: result.run_id, scope: JSON.stringify([userId.value, sessionId.value]) }
+      : null
     if (sessionId.value) localStorage.setItem('rentalmind.session_id', sessionId.value)
     messages.value.push({
       role: 'assistant',
@@ -55,7 +80,7 @@ async function submit() {
     })
   } catch (err) {
     error.value = err.message
-    messages.value.push({ role: 'assistant', content: '请求失败，请检查 API 服务和 Docker 依赖。' })
+    if (!draft.value) draft.value = message
   } finally {
     busy.value = false
   }
@@ -66,6 +91,9 @@ function usePrompt(value) {
 }
 
 function clearConversation() {
+  if (busy.value) return
+  retry = null
+  waitingRun.value = null
   messages.value = []
   sessionId.value = ''
   localStorage.removeItem('rentalmind.session_id')
@@ -133,11 +161,11 @@ onMounted(checkHealth)
         </div>
         <label>
           <span>用户 ID</span>
-          <input v-model="userId" />
+          <input v-model="userId" :disabled="busy" />
         </label>
         <label>
           <span>会话 ID</span>
-          <input v-model="sessionId" placeholder="首次请求自动生成" />
+          <input v-model="sessionId" :disabled="busy" placeholder="首次请求自动生成" />
         </label>
         <div class="pipeline">
           <span>HTTP API</span><b>→</b><span>Runtime</span><b>→</b><span>Tools / Memory</span>

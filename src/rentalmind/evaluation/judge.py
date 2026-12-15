@@ -45,7 +45,7 @@ async def judge(llm, catalog, scenario, turns):
         try:
             result = await asyncio.wait_for(respond_with_activity(
                 llm, messages=(message,), context=ContextSnapshot((message,), (), (), ()),
-                purpose="judge", options={"system": instruction, "max_tokens": 4096 if not attempt else 6144},
+                purpose="judge", options={"system": instruction, "max_tokens": 8192},
             ), timeout=65)
             return _read_verdict(result, catalog, scenario)
         except (ValueError, KeyError, TypeError, ProviderResponseError) as exc:

@@ -58,3 +58,11 @@ def test_memory_config_keeps_legacy_bge_label_compatible() -> None:
     assert config.embedding_provider == "bge"
     assert config.embedding_model == "bge-base-zh-v1.5"
     assert config.embedding_dimension == 768
+
+
+def test_episodic_threshold_distinguishes_default_from_explicit_zero():
+    defaults = MemoryConfig.from_env({})
+    assert defaults.episodic_threshold("hash") == 0.0
+    assert defaults.episodic_threshold("bge") == 0.45
+    explicit = MemoryConfig.from_env({"MEMORY_EPISODIC_SCORE_THRESHOLD": "0.0"})
+    assert explicit.episodic_threshold("bge") == 0.0

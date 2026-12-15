@@ -68,11 +68,14 @@ class IdempotencyStore(Protocol):
     def get(self, key: str) -> dict[str, object] | None:
         """Return the previously stored response, if any."""
 
-    def claim(self, key: str) -> dict[str, object] | None:
-        """Atomically claim a new key; return an existing response/claim."""
+    def claim(self, key: str, *, payload_hash: str, pending_ttl: int) -> tuple[str | None, dict | None]:
+        """Return the acquired owner token or the existing entry."""
 
-    def put(self, key: str, value: dict[str, object]) -> None:
-        """Store a response for later safe HTTP retry."""
+    def put(self, key: str, value: dict[str, object], *, owner: str, payload_hash: str) -> None:
+        """Complete the claim if it is still owned by this request."""
+
+    def release(self, key: str, *, owner: str) -> None:
+        """Release a pending claim only if the owner still matches."""
 
 
 class DurableEventLog(Protocol):

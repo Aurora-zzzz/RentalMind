@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -15,6 +15,7 @@ from ..domain.rental.case_store import InMemoryRentalCaseStore, RedisRentalCaseS
 from ..context.providers import CapabilityCatalogProvider, MemoryContextProvider, PlanProvider, TranscriptProvider
 from ..capabilities.knowledge import build_search_rental_knowledge_tool
 from ..llm.protocol import LLMClient
+from ..llm.providers.deepseek import DeepSeekAnthropicAdapter
 from ..configuration import read_dotenv
 from ..context.compactor import RunContextCompactor
 from ..context.summarizer import LLMContextSummaryClient
@@ -82,9 +83,17 @@ class RuntimeAssembly:
                 close()
 
 
+def auxiliary_model_client(llm: LLMClient, environment: Mapping[str, str]) -> LLMClient:
+    model = environment.get("RENTALMIND_AUXILIARY_MODEL", "").strip()
+    if model and isinstance(llm, DeepSeekAnthropicAdapter):
+        return DeepSeekAnthropicAdapter(replace(llm.config, model=model))
+    return llm
+
+
 def build_application(
     *,
     llm: LLMClient,
+    auxiliary_llm: LLMClient | None = None,
     repository: ListingRepository | None = None,
     memory_mode: str = "local",
     environment: Mapping[str, str] | None = None,
@@ -111,6 +120,7 @@ def build_application(
     if memory_mode == "remote":
         values.setdefault("CHROMA_MODE", "remote")
     memory_config = MemoryConfig.from_env(values)
+    summary_llm = auxiliary_llm if auxiliary_llm is not None else auxiliary_model_client(llm, values)
 
     knowledge_store, default_retriever = _build_knowledge(
         memory_config,
@@ -134,7 +144,7 @@ def build_application(
         stores = local_stores(memory_config, HashEmbeddingProvider())
     if stores is not None:
         memory_reader = memory_reader or DefaultMemoryReader(stores, config=memory_config)
-        memory_writer = memory_writer or DefaultMemoryWriter(stores, config=memory_config, llm=llm)
+        memory_writer = memory_writer or DefaultMemoryWriter(stores, config=memory_config, llm=summary_llm)
     if case_store is None:
         case_store = (RedisRentalCaseStore(redis_client, memory_config.memory_namespace)
                       if memory_mode == "remote" else InMemoryRentalCaseStore())
@@ -168,7 +178,12 @@ def build_application(
               'explicitly invites alternatives, and label any matches as exploratory. Use an ordinary final text reply for '
               'routine clarification, no-match negotiations, advice and warnings. When budget is far below inventory, state '
               'the inventory facts, give two or three practical alternatives and warn about bait listings and advance deposits. '
-              'Use recall_memory when asked about previous sessions or why a listing was excluded. Use the plan only when useful. '
+              'The system extracts and updates durable rental preferences after a completed conversation response, so confirm preference-only requests in ordinary text without calling manage_rental_case or ask_user just to record them. '
+              'Read current durable preferences from the profile field of the Memory reference data; recall_memory only searches historical decisions and reasons, so no_match says nothing about the active profile. '
+              'Use the plan only when useful. '
+              'For general rule questions, use search_rental_knowledge directly. Load a Skill only to perform a concrete '
+              'workflow, such as reviewing a specific contract, vetting a listing, or preparing a viewing checklist. '
+              'Combine closely related topics when useful and search again only for missing evidence that affects the answer. '
               'Load the relevant guide on demand:\n' + skills.catalog_summary())
 
     runtime = Runtime(
@@ -184,7 +199,7 @@ def build_application(
         snapshot_store=snapshot_store,
         active_run_store=active_run_store,
         run_lock=run_lock,
-        context_compactor=context_compactor or RunContextCompactor(summary_client=LLMContextSummaryClient(llm)),
+        context_compactor=context_compactor or RunContextCompactor(summary_client=LLMContextSummaryClient(summary_llm)),
     )
     return RuntimeAssembly(
         runtime=runtime,
@@ -243,8 +258,11 @@ def _build_knowledge(
             chunks=chunks, vector_threshold=config.knowledge_threshold(provider.provider_name),
         )
 
-    provider = HashEmbeddingProvider(dimension=1024)
-    seeded = [(chunk, provider.encode_sync(chunk.content)) for chunk in chunks]
-    store = InMemoryKnowledgeStore(seeded)
+    provider = (build_embedding_provider(config) if memory_mode == "local" and config.embedding_provider
+                in {"bge", "sentence_transformers", "openai_compatible"} else HashEmbeddingProvider(dimension=1024))
+    if isinstance(provider, HashEmbeddingProvider):
+        store = InMemoryKnowledgeStore((chunk, provider.encode_sync(chunk.content)) for chunk in chunks)
+    else:
+        store = InMemoryKnowledgeStore(seed_chunks=chunks, provider=provider)
     return store, KnowledgeRetriever(store, provider, chunks=chunks,
                                      vector_threshold=config.knowledge_threshold(provider.provider_name))

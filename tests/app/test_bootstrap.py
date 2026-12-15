@@ -83,3 +83,52 @@ def test_bootstrap_can_select_normalized_validation_fixture() -> None:
 
     assert result["total_matches"] > 0
     assert all(item["source_type"] == "external_validation" for item in result["listings"])
+
+
+def test_local_knowledge_uses_explicit_semantic_provider(monkeypatch):
+    from rentalmind.app import bootstrap
+
+    class Embedding:
+        provider_name = "openai_compatible"
+        dimension = 8
+        calls = 0
+
+        async def embed_documents(self, texts):
+            self.calls += 1
+            assert len(texts) == 20
+            return [(1.0,) + (0.0,) * 7 for _ in texts]
+
+        async def embed_query(self, text):
+            return (1.0,) + (0.0,) * 7
+
+    provider = Embedding()
+    monkeypatch.setattr(bootstrap, "build_embedding_provider", lambda config: provider)
+
+    async def run():
+        result = bootstrap.build_application(llm=ScriptedFakeLLM(), memory_mode="local",
+            environment={"EMBEDDING_PROVIDER": "openai_compatible"})
+        rows = await result.knowledge_store.query(
+            query_embedding=(1.0,) + (0.0,) * 7, top_k=1)
+        assert rows and rows[0][0].effective_date
+        await result.knowledge_store.query(query_embedding=(1.0,) + (0.0,) * 7, top_k=1)
+        assert provider.calls == 1
+
+    asyncio.run(run())
+
+
+def test_auxiliary_model_configuration_keeps_main_adapter_for_agent_turns():
+    from rentalmind.llm.providers.deepseek import DeepSeekAnthropicAdapter
+
+    llm = DeepSeekAnthropicAdapter.from_env(
+        env={"DEEPSEEK_API_KEY": "fixture", "DEEPSEEK_MODEL": "main", "DEEPSEEK_BASE_URL": "https://example.test"},
+        dotenv_path="missing-test-env",
+    )
+    default = build_application(llm=llm, environment={"RENTALMIND_AUXILIARY_MODEL": ""})
+    assert default.runtime.context_compactor.summary_client.llm is llm
+    configured = build_application(llm=llm, environment={"RENTALMIND_AUXILIARY_MODEL": "light"})
+    runtime = configured.runtime
+    auxiliary = runtime.context_compactor.summary_client.llm
+    assert runtime.llm is llm
+    assert runtime.memory_writer.extractor.llm is auxiliary
+    assert runtime.memory_writer.compactor.client.llm is auxiliary
+    assert auxiliary.config.model == "light" and auxiliary.config.base_url == llm.config.base_url

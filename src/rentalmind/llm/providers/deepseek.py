@@ -116,6 +116,8 @@ class DeepSeekAnthropicAdapter:
     ) -> ModelResponse:
         options = options or {}
         max_tokens = _positive_int(options.get("max_tokens"), self.config.max_tokens)
+        if purpose in {"memory_extract", "memory_summary", "context_compaction"}:
+            max_tokens = max(max_tokens, self.config.max_tokens)
         request_payload = serialize_anthropic_request(
             messages=messages,
             context=context,
@@ -123,7 +125,18 @@ class DeepSeekAnthropicAdapter:
             max_tokens=max_tokens,
             system=options.get("system", self.config.system_prompt),
         )
-        raw = await self._request_with_transport_retry(request_payload, purpose=purpose)
+        if options.get("thinking") == {"type": "disabled"}:
+            request_payload["thinking"] = {"type": "disabled"}
+        try:
+            raw = await self._request_with_transport_retry(request_payload, purpose=purpose)
+        except ProviderRequestError as exc:
+            cause = exc.__cause__
+            if ("thinking" not in request_payload or not isinstance(cause, HTTPError)
+                    or cause.code not in {400, 422} or "thinking" not in str(exc).lower()):
+                raise
+            _LOGGER.info("Gateway rejected the thinking option for %s; retrying without it", purpose)
+            request_payload.pop("thinking")
+            raw = await self._request_with_transport_retry(request_payload, purpose=purpose)
         try:
             return parse_anthropic_response(raw, purpose=purpose)
         except ProviderResponseError as exc:

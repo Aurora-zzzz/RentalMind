@@ -72,6 +72,7 @@ class ContextAssembler:
                 continue
             if (
                 apply_budget
+                and provider.name != "capability_catalog"
                 and not (preserve_transcript and provider.name == "transcript")
                 and self.token_budget is not None
                 and used_tokens + block.estimated_tokens > self.token_budget

@@ -1,5 +1,6 @@
 """Synchronous view over workspace data preloaded for the current execution."""
 
+import copy
 import json
 import logging
 from contextvars import ContextVar
@@ -62,7 +63,43 @@ class RentalCaseContextProvider:
         return bool(self.snapshot.get() and any(self.snapshot.get().values()))
 
     def collect(self, context):
-        text = "Workspace reference data only:\n" + json.dumps(self.snapshot.get(), ensure_ascii=False)
+        data = copy.deepcopy(self.snapshot.get())
+        active = data.get("active") or {}
+        constraints = active.get("constraints", {})
+        prefix = "Workspace reference data only:\n"
+
+        def render():
+            return prefix + json.dumps(data, ensure_ascii=False)
+
+        for group in (data.get("other_cases"), active.get("external_listings"),
+                      active.get("excluded"), active.get("favorites")):
+            while group and len(render()) // 3 > self.token_budget:
+                if isinstance(group, list):
+                    group.pop()
+                else:
+                    group.pop(next(reversed(group)))
+                data["omitted"] = True
+        if len(render()) // 3 > self.token_budget:
+            constraints.pop("notes", None)
+            data["omitted"] = True
+        if len(render()) // 3 > self.token_budget:
+            core = {key: active.get(key) for key in ("case_id", "constraints", "selected_listing_id", "last_search_refs")}
+            data["active"] = core
+            for key, value in constraints.items():
+                if isinstance(value, str) and len(value) > 160:
+                    constraints[key] = value[:160] + "…"
+            refs = core.get("last_search_refs") or {}
+            while refs and len(render()) // 3 > self.token_budget:
+                if isinstance(refs, dict):
+                    refs.pop(next(reversed(refs)))
+                else:
+                    refs.pop()
+            while constraints and len(render()) // 3 > self.token_budget:
+                constraints.pop(next(reversed(constraints)))
+            for key in ("case_id", "selected_listing_id"):
+                if len(render()) // 3 > self.token_budget and isinstance(core[key], str):
+                    core[key] = core[key][:256] + "…"
+        text = render()
         return ContextBlock(self.name, {"messages": (Message.user(text),), "reference_only": True},
                             priority=self.priority, estimated_tokens=len(text) // 3,
                             sensitivity=self.sensitivity)

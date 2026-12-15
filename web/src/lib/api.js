@@ -28,14 +28,16 @@ export function getReadyHealth() {
   return requestJson('/health/ready')
 }
 
-export function sendChat({ message, userId, sessionId }) {
+export function sendChat({ message, userId, sessionId, requestId, runId }) {
   return requestJson('/v1/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       message,
       user_id: userId || 'anonymous',
-      session_id: sessionId || undefined
+      session_id: sessionId || undefined,
+      request_id: requestId || undefined,
+      run_id: runId || undefined
     })
   })
 }

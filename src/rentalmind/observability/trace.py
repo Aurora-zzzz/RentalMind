@@ -121,6 +121,8 @@ class TraceProjector:
             elif event_type == EventType.RUN_COMPLETED:
                 status = "completed"
                 final_message = str(payload.get("final_message") or "")
+            elif event_type == EventType.RUN_RESUMED:
+                status = "running"
             elif event_type == EventType.RUN_WAITING_FOR_USER:
                 status = "waiting_user"
             elif event_type == EventType.RUN_FAILED:
